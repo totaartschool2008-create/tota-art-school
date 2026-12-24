@@ -6,6 +6,19 @@
   let currentUser = null;
   let lastAdmission = null;
 
+  // OFFICIAL SCHOOL CONTACT DETAILS
+  const SCHOOL_CONTACTS = [
+    "7001959346",
+    "9609451341",
+    "9064540748",
+    "7384461752"
+  ];
+
+  const SCHOOL_ADDRESS =
+    "Jibantala Bazar, Ghatakpukur Road, Canning-II, South 24 Parganas, West Bengal - 743502";
+
+  const SCHOOL_EMAIL = "totaartschool2008@gmail.com";
+
   const toast = m => {
     const t = $("#toast");
     if (!t) return;
@@ -79,7 +92,6 @@
 
     rows.unshift(row);
     localStorage.setItem(key, JSON.stringify(rows));
-
     return row;
   }
 
@@ -106,12 +118,11 @@
     const btn = admissionForm.querySelector('[type="submit"]');
     const msg = $("#admissionMsg");
 
-    btn.disabled = true;
-    msg.textContent = "Submitting your application...";
+    if (btn) btn.disabled = true;
+    if (msg) msg.textContent = "Submitting your application...";
 
     try {
       const d = formData(admissionForm);
-
       const applicationRef = ref();
 
       const payload = {
@@ -146,7 +157,9 @@
         admissionForm.classList.add("hidden");
       }
 
-      msg.textContent = "Application submitted successfully.";
+      if (msg) {
+        msg.textContent = "Application submitted successfully.";
+      }
 
       toast(
         db
@@ -156,10 +169,12 @@
 
     } catch (err) {
       console.error(err);
-      msg.textContent =
-        "Application could not be saved. Please try again or contact the school.";
+      if (msg) {
+        msg.textContent =
+          "Application could not be saved. Please try again or contact the school.";
+      }
     } finally {
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
     }
   });
 
@@ -171,7 +186,6 @@
     }
 
     const d = lastAdmission;
-
     const printWindow = window.open("", "_blank");
 
     if (!printWindow) {
@@ -198,49 +212,143 @@
       </tr>
     `).join("");
 
+    const contactNumbers = SCHOOL_CONTACTS
+      .map((number, index) =>
+        <span class="contact-number">${index + 1}. ${number}</span>
+      ).join("");
+
     printWindow.document.open();
 
     printWindow.document.write(`
       <!DOCTYPE html>
-      <html>
+      <html lang="en">
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Admission Application</title>
+        <title>Tota Art School - Admission Application</title>
+
         <style>
+          * { box-sizing: border-box; }
+
           body {
             font-family: Arial, sans-serif;
-            padding: 25px;
+            padding: 24px;
             color: #17233f;
+            max-width: 850px;
+            margin: auto;
           }
+
           .header {
             text-align: center;
-            border-bottom: 2px solid #17233f;
-            padding-bottom: 15px;
+            border: 2px solid #17233f;
+            padding: 18px 12px;
+            border-radius: 9px;
           }
-          h1 { margin-bottom: 5px; }
+
+          .school-name {
+            color: #123c79;
+            font-size: 25px;
+            font-weight: 800;
+            margin: 0 0 7px;
+          }
+
+          .estd {
+            color: #b47a00;
+            font-weight: bold;
+            margin: 7px;
+          }
+
+          .tagline {
+            color: #16815b;
+            font-weight: bold;
+          }
+
+          .address {
+            color: #087e91;
+            font-weight: bold;
+            margin: 10px 0;
+          }
+
+          .contacts {
+            background: #edf3ff;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+          }
+
+          .contact-number {
+            display: inline-block;
+            margin: 4px 8px;
+            color: #173d80;
+            font-weight: bold;
+          }
+
+          .email {
+            color: #6740a1;
+            font-weight: bold;
+          }
+
+          .affiliation {
+            background: #eaf4ff;
+            color: #17568b;
+            padding: 9px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+          }
+
+          .recognition {
+            background: #fff5df;
+            color: #9a6200;
+            padding: 9px;
+            margin-top: 7px;
+            border-radius: 5px;
+            font-size: 12px;
+          }
+
+          h2 {
+            color: #17233f;
+            margin: 17px 0 5px;
+          }
+
           .ref {
             text-align: center;
             margin: 20px 0;
             font-weight: bold;
+            color: #087e91;
           }
+
           table {
             width: 100%;
             border-collapse: collapse;
           }
+
           th, td {
             border: 1px solid #aaa;
             padding: 11px;
             text-align: left;
             overflow-wrap: anywhere;
           }
-          th { width: 38%; background: #f0f3fa; }
-          .note { margin-top: 25px; font-size: 13px; }
+
+          th {
+            width: 38%;
+            background: #edf3ff;
+            color: #173d80;
+          }
+
+          .note {
+            margin-top: 22px;
+            font-size: 13px;
+            background: #f5f7fb;
+            padding: 12px;
+          }
+
           .signature {
             margin-top: 65px;
             display: flex;
             justify-content: space-between;
           }
+
           button {
             padding: 12px 22px;
             margin: 20px 0;
@@ -249,20 +357,54 @@
             border: 0;
             border-radius: 5px;
           }
+
           @media print {
             button { display: none; }
+            body { padding: 8px; }
           }
         </style>
       </head>
+
       <body>
         <div class="header">
-          <h1>Tota Art School & Cultural Academy</h1>
-          <p>Education That Lights Up Rural Bengal</p>
-          <h2>Admission Application Form</h2>
+          <h1 class="school-name">
+            TOTA ART SCHOOL & CULTURAL ACADEMY
+          </h1>
+
+          <p class="estd">ESTD: 2008</p>
+
+          <p class="tagline">
+            Education That Lights Up Rural Bengal
+          </p>
+
+          <p class="address">
+            ${escapeHtml(SCHOOL_ADDRESS)}
+          </p>
+
+          <div class="contacts">
+            <strong>CONTACT DETAILS</strong><br>
+            ${contactNumbers}
+            <p class="email">
+              Email: ${escapeHtml(SCHOOL_EMAIL)}
+            </p>
+          </div>
+
+          <div class="affiliation">
+            Accredited Creative Institute of<br>
+            Suro Bharati Sangeet Kala Kendra (SBSKK)
+          </div>
+
+          <div class="recognition">
+            Recognized by the Ministry of MSME, Government of India
+            & Society Registration, Government of India
+          </div>
+
+          <h2>ADMISSION APPLICATION FORM</h2>
         </div>
 
         <div class="ref">
-          Application Reference: ${escapeHtml(d.application_ref)}
+          Application Reference:
+          ${escapeHtml(d.application_ref)}
         </div>
 
         <table>${rows}</table>
@@ -273,8 +415,8 @@
             admission application. Final admission is subject to
             confirmation by the school.
           </p>
-          <p>Admission Fee: ₹650</p>
-          <p>Monthly Fee: ₹120</p>
+          <p><strong>Admission Fee:</strong> ₹650</p>
+          <p><strong>Monthly Fee:</strong> ₹120</p>
         </div>
 
         <div class="signature">
@@ -282,7 +424,9 @@
           <span>School Authority</span>
         </div>
 
-        <button onclick="window.print()">Print / Save as PDF</button>
+        <button onclick="window.print()">
+          Print / Save as PDF
+        </button>
       </body>
       </html>
     `);
@@ -295,7 +439,7 @@
     }, 700);
   });
 
-  // INSTITUTE APPLICATION
+  // COMMON FORM HANDLER
   function wire(formId, table, msgId, mapper) {
     const f = $(formId);
     if (!f) return;
@@ -304,29 +448,36 @@
       e.preventDefault();
 
       const btn = f.querySelector('[type="submit"]');
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
 
       try {
         const payload = mapper(formData(f));
         const row = await save(table, payload);
 
-        $(msgId).textContent =
-          `Submitted successfully. Reference: ${
-            row.id || row.application_ref || "Received"
-          }. Keep this reference for follow-up.`;
+        const msg = $(msgId);
+        if (msg) {
+          msg.textContent =
+            `Submitted successfully. Reference: ${
+              row.id || row.application_ref || "Received"
+            }. Keep this reference for follow-up.`;
+        }
 
         f.reset();
 
       } catch (err) {
         console.error(err);
-        $(msgId).textContent =
-          "Submission could not be saved. Please check the backend setup.";
+        const msg = $(msgId);
+        if (msg) {
+          msg.textContent =
+            "Submission could not be saved. Please check the backend setup.";
+        }
       } finally {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     });
   }
 
+  // INSTITUTE APPLICATION
   wire(
     "#instituteForm",
     "institute_applications",
@@ -406,7 +557,7 @@
         .order("created_at", { ascending: false })
         .limit(30);
 
-      html += <h4>${t.replaceAll("_", " ")}</h4>;
+      html += <h4>${escapeHtml(t.replaceAll("_", " "))}</h4>;
 
       if (error) {
         html += <p>Could not load: ${escapeHtml(error.message)}</p>;
@@ -437,12 +588,6 @@
     location.protocol.startsWith("http")
   ) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
-
-  if (!db) {
-    document.querySelectorAll(".form-message").forEach(el => {
-      if (!el.textContent) {}
-    });
   }
 
 })();
