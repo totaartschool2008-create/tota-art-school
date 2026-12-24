@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c42">
+  <meta name="description" content="Tota Art School & Cultural Academy — art, culture and creative education since 2008.">
+  <title>Tota Art School & Cultural Academy</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="contact-mini"><a id="topPhone" href="tel:7001959346">☎ 7001959346</a><a id="topEmail" href="mailto:totaartschool2008@gmail.com">✉ totaartschool2008@gmail.com</a></div>
+  <div class="top-actions"><button id="themeBtn" class="small-btn">☾ Theme</button><a href="#portal">Admin / Login</a><a href="#fees">Pay Fees</a><a href="#location">Campus Tour</a></div>
+</header>
+<nav class="nav">
+  <a class="brand" href="#home"><img src="assets/tota-art-school-logo.png" alt="Tota Art School logo"><span>TOTA ART SCHOOL<br><small>& CULTURAL ACADEMY</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <div class="navlinks" id="navlinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#academics">Academics</a><a href="#students">Students</a><a href="#gallery">Gallery</a><a href="#documents">Documents</a><a href="#diploma">Diploma Exam</a><a href="#affiliate">Affiliate Your Institute</a><a href="#events">Events</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+<main>
+<section id="home" class="hero">
+  <div class="hero-copy"><span class="eyebrow">ESTABLISHED 2008</span><h1>Tota Art School<br><em>& Cultural Academy</em></h1>
+  <h2>Education That Lights Up Rural Bengal</h2>
+  <p>Art, creativity and cultural learning for a brighter tomorrow.</p>
+  <div class="hero-actions"><a class="btn gold" href="#admission">Explore Admission</a><a class="btn ghost" href="#affiliate">Affiliate Your Institute</a></div>
+  <p class="affiliation">Affiliation information: <strong>Suro Bharati Sangeet Kala Kendra</strong><br><small>Certificate / approval details will be published after official documentation is received and verified.</small></p>
+  </div>
+  <div class="hero-logo"><img src="assets/tota-art-school-logo.png" alt="Official Tota Art School emblem"></div>
+</section>
+<div class="ticker"><strong>Latest Updates</strong><marquee>Admissions and course updates • Cultural examination information • Institute affiliation applications — contact the school for details.</marquee></div>
+
+<section class="section" id="about"><div class="section-head"><span class="eyebrow">OUR INSTITUTION</span><h2>About Tota Art School</h2></div>
+<div class="two-col"><div><p>Established in 2008, Tota Art School & Cultural Academy encourages artistic expression, creative learning and cultural education.</p><p><b>Tagline:</b> Education That Lights Up Rural Bengal</p><p><b>Affiliation partner name supplied by the institution:</b> Suro Bharati Sangeet Kala Kendra. The exact scope and status will be displayed according to the issued certificate.</p></div>
+<div class="info-card"><h3>Institution at a glance</h3><p><b>Established:</b> 2008</p><p><b>Address:</b> Jibantala, South 24 Parganas, West Bengal – 743502</p><p><b>Email:</b> totaartschool2008@gmail.com</p><p><b>Phone:</b> 7001959346 / 9064540748</p></div></div></section>
+
+<section class="section alt" id="recognition"><div class="section-head"><span class="eyebrow">INSTITUTIONAL RECORDS</span><h2>Registration & Documents</h2><p>Document status is shown transparently. Only verified certificates and permitted claims will be published.</p></div>
+<div class="cards four">
+ <article class="tile"><h3>Udyam / MSME</h3><p>Udyam registration information available.</p><span class="status ok">Information available</span></article>
+ <article class="tile"><h3>Trade Licence</h3><p>Trade licence completed; copy can be added to the document archive.</p><span class="status ok">Completed</span></article>
+ <article class="tile"><h3>Society Registration</h3><p>Certificate awaited. Number and certificate upload will be enabled.</p><span class="status pending">Certificate awaited</span></article>
+ <article class="tile"><h3>Affiliation</h3><p>Suro Bharati Sangeet Kala Kendra documentation will be added after issue.</p><span class="status pending">Certificate awaited</span></article>
+</div><p class="note">Udyam/MSME registration, trade licence, society registration and an affiliation certificate are not by themselves proof of school-board recognition or government university affiliation.</p></section>
+
+<section class="section" id="academics"><div class="section-head"><span class="eyebrow">LEARNING PATHWAYS</span><h2>Academics & Courses</h2></div>
+<div class="cards three">
+ <article class="tile"><h3>Drawing & Sketching</h3><p>Drawing fundamentals, pencil work, shading and creative sketching.</p></article>
+ <article class="tile"><h3>Painting & Colour</h3><p>Pastel, watercolour, acrylic, canvas and colour techniques.</p></article>
+ <article class="tile"><h3>Art & Craft</h3><p>Design, craft and creative project-based learning.</p></article>
+</div>
+<h3 class="subheading">Course progression</h3><div class="cards five">
+ <article class="tile"><b>Stage 1</b><h3>3 Years</h3></article><article class="tile"><b>Stage 2</b><h3>2 Years</h3></article><article class="tile"><b>Stage 3</b><h3>1 Year</h3></article><article class="tile"><b>Stage 4</b><h3>6 Months</h3></article><article class="tile"><b>Final & Master</b><h3>6 Months</h3></article>
+</div></section>
+
+<section class="section alt" id="admission"><div class="section-head"><span class="eyebrow">JOIN OUR SCHOOL</span><h2>Admission Enquiry</h2><p>Submit an enquiry. The school will contact you to confirm admission details.</p></div>
+<form id="admissionForm" class="form-card"><div class="form-grid">
+<label>Student Name<input name="student_name" required></label><label>Date of Birth<input type="date" name="dob"></label>
+<label>Guardian Name<input name="guardian_name" required></label><label>Phone Number<input name="phone" inputmode="tel" required></label>
+<label>Email<input name="email" type="email"></label><label>Course / Subject<input name="course"></label>
+<label class="wide">Address<textarea name="address" rows="3"></textarea></label>
+</div><button class="btn primary" type="submit">Submit Enquiry</button><p class="form-message" id="admissionMsg"></p></form></section>
+
+<section class="section" id="students"><div class="section-head"><span class="eyebrow">STUDENT SERVICES</span><h2>Students & Parents</h2></div>
+<div class="cards three"><a class="tile linktile" href="#portal"><h3>Student / Parent Login</h3><p>Student records and future portal access.</p></a><a class="tile linktile" href="#fees"><h3>Online Fees</h3><p>QR and UPI payment instructions.</p></a><a class="tile linktile" href="#documents"><h3>Certificates & Documents</h3><p>School documents and certificate information.</p></a></div></section>
+
+<section class="section alt" id="fees"><div class="section-head"><span class="eyebrow">SECURE PAYMENT PROCESS</span><h2>Pay Fees / Institute Application</h2><p>Choose either UPI ID or scan the supplied QR. Confirm the payee name in your UPI app before paying.</p></div>
+<div class="payment-layout"><div class="payment-card"><h3>Pay using UPI ID</h3><div class="upi-option"><b>UPI ID 1</b><code>totaartschool2008@ybl</code><button class="copy-btn" data-copy="totaartschool2008@ybl">Copy</button><a class="btn small primary" href="upi://pay?pa=totaartschool2008%40ybl&pn=IQBAL%20HOSSAIN%20TARAFDAR">Open UPI App</a></div>
+<div class="upi-option"><b>UPI ID 2 (QR-linked)</b><code>totaartschool2008@axl</code><button class="copy-btn" data-copy="totaartschool2008@axl">Copy</button><a class="btn small primary" href="upi://pay?pa=totaartschool2008%40axl&pn=IQBAL%20HOSSAIN%20TARAFDAR">Open UPI App</a></div>
+<p class="note">UPI ID 2 was read from the QR image. Use only if your UPI app confirms the payee details.</p></div>
+<div class="payment-card qr-card"><h3>Scan QR Code</h3><img src="assets/payment-qr.png" alt="School payment QR code"><p><b>Payee:</b> IQBAL HOSSAIN TARAFDAR</p></div></div>
+<form id="paymentForm" class="form-card"><h3>Submit Payment Reference</h3><div class="form-grid"><label>Payment For<select name="purpose" required><option value="">Select</option><option>Admission</option><option>Monthly Fee</option><option>Institute Affiliation Application</option><option>Student ID</option><option>Other</option></select></label><label>Applicant / Student Name<input name="payer_name" required></label><label>Amount (₹)<input name="amount" type="number" min="1" step="0.01" required></label><label>UPI Transaction / UTR ID<input name="utr" required></label><label>UPI used<select name="upi_used" required><option value="">Select</option><option>totaartschool2008@ybl</option><option>totaartschool2008@axl</option></select></label><label>Phone<input name="phone" required></label></div><button class="btn primary" type="submit">Submit for Verification</button><p class="form-message" id="paymentMsg"></p><p class="note">Submitting a UTR does not automatically confirm payment. Status remains Pending until the school verifies the transaction.</p></form></section>
+
+<section class="section" id="affiliate"><div class="affiliate-hero"><span class="eyebrow">GROW TOGETHER</span><h2>Affiliate Your Institute</h2><h3>Are You a Teacher Wanting to Grow Your Career?</h3><p>Join us and let your cultural vision take flight.</p><p class="bigline">We Are the Teachers of the Cultural World Future.</p><div class="hero-actions"><a class="btn gold" href="#instituteForm">Register Your Institute</a><a class="btn ghost" href="#contact">Contact Us</a></div></div>
+<div class="cards three impact"><article class="tile"><h3>Impact</h3><p>Leading Organization</p></article><article class="tile"><h3>Support</h3><p>Diversity & Inclusion</p></article><article class="tile"><h3>Community</h3><p>Community Engagement</p></article></div>
+<div class="cards three"><article class="tile"><h3>Are You an Institute?</h3><p>Affiliate Your Institute</p><a href="#instituteForm">Register Now →</a></article><article class="tile"><h3>Are You a Teacher?</h3><p>Join us and grow your cultural teaching journey.</p><a href="#contact">Contact Us →</a></article><article class="tile"><h3>Are You a Student?</h3><p>Go to our website to join us.</p><a href="#admission">Join Us →</a></article></div>
+<form id="instituteForm" class="form-card"><div class="form-title"><img src="assets/tota-art-school-logo.png" alt=""><div><h2>Institute Affiliation Application</h2><p>Register Your Institute With Us</p></div></div><div class="form-grid">
+<label>Institute Name<input name="institute_name" required></label><label>Principal Name<input name="principal_name" required></label>
+<label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></label><label>Date of Birth<input type="date" name="dob"></label>
+<label>Phone Number<input name="phone" inputmode="tel" required></label><label>Email ID<input name="email" type="email" required></label>
+<label>Number of Students<input name="student_count" type="number" min="0" required></label><label>Recommended By<input name="recommended_by" placeholder="Person / source"></label>
+<label class="wide">Institute Address<textarea name="institute_address" rows="3" required></textarea></label>
+</div><div class="form-actions"><button class="btn primary" type="submit">Apply</button><button class="btn secondary" type="reset">Reset</button></div><p class="form-message" id="instituteMsg"></p><p class="note">After submitting, an application reference will be shown. Payment is handled separately using the QR or UPI ID above. Approval follows document and payment verification.</p></form></section>
+
+<section class="section alt" id="diploma"><div class="section-head"><span class="eyebrow">CULTURAL EXAMINATION</span><h2>Diploma Exam</h2></div><div class="cards five">
+ <a class="tile linktile" href="#diplomaInfo"><h3>Diploma</h3><p>Programme information</p></a><a class="tile linktile" href="#rules"><h3>Rules & Regulations</h3><p>Examination rules</p></a><a class="tile linktile" href="#courseInfo"><h3>Course</h3><p>Course structure</p></a><a class="tile linktile" href="#subjectInfo"><h3>Subject</h3><p>Subject information</p></a><a class="tile linktile" href="#examInfo"><h3>Examination</h3><p>Exam and results</p></a>
+</div><div class="info-card" id="diplomaInfo"><h3>Diploma</h3><p>Detailed diploma information will be published after the official syllabus and examination rules are supplied.</p></div><div class="info-card" id="rules"><h3>Rules & Regulations</h3><p>Official rules and regulations will be uploaded after confirmation by the examining organization.</p></div><div class="info-card" id="courseInfo"><h3>Course</h3><p>Course list and duration will be added from approved course documents.</p></div><div class="info-card" id="subjectInfo"><h3>Subject</h3><p>Subject list will be published after official confirmation.</p></div><div class="info-card" id="examInfo"><h3>Examination</h3><p>Examination schedule, evaluation and results information will be added when available.</p></div></section>
+
+<section class="section" id="documents"><div class="section-head"><span class="eyebrow">DOCUMENT ARCHIVE</span><h2>School Documents</h2><p>Public documents will be shown only after the school authorizes publication. Sensitive identifiers remain private.</p></div><div class="cards three"><article class="tile"><h3>Trade Licence</h3><p>Licence copy and details</p></article><article class="tile"><h3>Udyam / MSME</h3><p>Udyam certificate</p></article><article class="tile"><h3>Society Registration</h3><p>Certificate awaited</p></article><article class="tile"><h3>Suro Bharati Affiliation</h3><p>Certificate upload after issue</p></article><article class="tile"><h3>NGO Documents</h3><p>Registration and related records</p></article><article class="tile"><h3>Other Institutional Documents</h3><p>Additional records</p></article></div></section>
+
+<section class="section alt" id="gallery"><div class="section-head"><span class="eyebrow">CREATIVITY</span><h2>School Gallery</h2><p>School photos, student artwork, exhibitions and events will appear here after authorized upload.</p></div><div class="gallery-placeholder">Artwork & Event Gallery — Content will be added by the school.</div></section>
+<section class="section" id="events"><div class="section-head"><span class="eyebrow">WHAT'S NEXT</span><h2>Upcoming Events</h2></div><div class="cards three"><article class="tile"><h3>Our Convocation</h3><p>Date and details to be announced.</p></article><article class="tile"><h3>Art Exhibition</h3><p>Date and details to be announced.</p></article><article class="tile"><h3>Journal Meeting</h3><p>Date and details to be announced.</p></article></div></section>
+
+<section class="section alt" id="portal"><div class="section-head"><span class="eyebrow">MANAGEMENT ACCESS</span><h2>Admin & User Portal</h2><p>Secure staff and student accounts will be enabled after backend configuration.</p></div><form id="loginForm" class="form-card compact"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn primary" type="submit">Sign In</button><p id="loginMsg" class="form-message"></p><p class="note">Do not use a shared/default password. Create accounts through Supabase Auth after setup.</p></form><div id="adminArea" class="form-card hidden"><h3>Admin: Recent Submissions</h3><button id="refreshAdmin" class="btn secondary">Refresh</button><div id="adminResults"></div></div></section>
+
+<section class="section" id="location"><div class="section-head"><span class="eyebrow">FIND US</span><h2>Campus Location</h2><p>Jibantala, South 24 Parganas, West Bengal – 743502</p></div><div class="map-frame"><iframe title="Tota Art School location" loading="lazy" src="https://www.google.com/maps?q=22.2517,88.3938&z=15&output=embed"></iframe></div><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps?q=22.2517,88.3938">Get Directions</a></section>
+
+<section class="section contact" id="contact"><div><span class="eyebrow">GET IN TOUCH</span><h2>Contact Tota Art School</h2><p>For admission, institute affiliation and cultural examination enquiries, contact us.</p></div><div class="contact-grid"><a href="tel:7001959346">☎ 7001959346</a><a href="tel:9064540748">☎ 9064540748</a><a href="mailto:totaartschool2008@gmail.com">✉ totaartschool2008@gmail.com</a></div></section>
+</main>
+<footer class="footer">
+ <div class="footer-cta"><h2>Preserving Indian Classical Arts and Culture</h2><h3>Join India's Largest Cultural Examination Network</h3><a class="btn gold" href="#affiliate">Affiliate Your Institute</a><a href="#contact">Contact Us</a></div>
+ <div class="footer-brand"><img src="assets/tota-art-school-logo.png" alt=""><div><h2>Tota Art School & Cultural Academy</h2><b>Under Suro Bharati Sangeet Kala Kendra</b><p>Cultural Examination Organization</p></div></div>
+ <div class="footer-cols"><div><h3>About Us</h3><a href="#home">Home</a><a href="#about">Organization</a><a href="#about">About Us</a><a href="#events">Events</a><a href="#gallery">Event Gallery</a><a href="#about">Aims and Objectives</a><a href="#affiliate">Our Collaboration</a></div><div><h3>Diploma Exam</h3><a href="#diplomaInfo">Diploma</a><a href="#rules">Rules & Regulations</a><a href="#courseInfo">Course</a><a href="#subjectInfo">Subject</a><a href="#examInfo">Examination</a></div><div><h3>Useful Links</h3><a href="#contact">Career and Solution</a><a href="#contact">Contact Us</a><a href="#terms">Terms and Conditions</a><a href="#portal">Admin Login</a></div><div><h3>Upcoming Events</h3><a href="#events">Our Convocation</a><a href="#events">Art Exhibition</a><a href="#events">Journal Meeting</a><h3>Our App</h3><a href="#" id="appDownload">Download Our App — Coming Soon</a></div></div>
+ <div class="footer-contact"><span>Jibantala, South 24 Parganas, West Bengal – 743502</span><span>22.2517 N, 88.3938 E</span><span>7001959346 / 9064540748</span><span>totaartschool2008@gmail.com</span></div>
+ <p class="copyright">© 2026 Tota Art School & Cultural Academy. All Rights Reserved.</p>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
