@@ -16,5 +16,5 @@ window.TAS_CONFIG = {
   supabaseUrl: "https://rwrmlwrpowwcvikejawq.supabase.co",
   supabaseAnonKey: "sb_publishable_gSuxC8uXO_yp6rn2MOCvGA_1ueTBsqJ",
   // Set true only after configuring Supabase and running supabase/schema.sql.
-  useSupabase: false
+  useSupabase: true
 };
