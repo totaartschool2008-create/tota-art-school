@@ -275,3 +275,218 @@
     font-size: 9px;
   }
 }
+
+/* ==========================================
+   TOTA ART SCHOOL - ADMISSION PREVIEW
+   ========================================== */
+
+.admission-preview {
+  width: 100%;
+  max-width: 900px;
+  margin: 25px auto;
+  overflow-x: auto;
+  background: #e9edf5;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.tas-document {
+  width: 100%;
+  max-width: 794px;
+  min-height: 1123px;
+  margin: auto;
+  padding: 32px;
+  background: #fff;
+  color: #18233d;
+  box-shadow: 0 5px 25px rgba(0,0,0,.13);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.tas-document * {
+  box-sizing: border-box;
+}
+
+.doc-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 3px solid #172b55;
+  padding-bottom: 14px;
+}
+
+.doc-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.doc-school {
+  flex: 1;
+  text-align: center;
+}
+
+.doc-school h1 {
+  color: #142957;
+  font-size: 23px;
+  margin: 0 0 5px;
+  font-weight: 800;
+}
+
+.doc-school p {
+  margin: 3px 0;
+}
+
+.doc-student-photo {
+  width: 95px;
+  height: 115px;
+  object-fit: cover;
+  border: 2px solid #172b55;
+}
+
+.doc-affiliation,
+.doc-recognition {
+  text-align: center;
+  font-size: 10px;
+  margin: 7px 0;
+}
+
+.doc-title {
+  text-align: center;
+  color: #fff;
+  background: #172b55;
+  padding: 9px;
+  margin: 14px 0;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.doc-reference {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #eef3ff;
+  padding: 9px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.doc-section {
+  margin: 12px 0;
+}
+
+.doc-section h3,
+.doc-section-heading {
+  color: #fff;
+  background: #1766a5;
+  padding: 7px 9px;
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.doc-section.green h3 { background: #18835d; }
+.doc-section.teal h3 { background: #087f8c; }
+.doc-section.rose h3 { background: #a64266; }
+.doc-section.purple h3 { background: #6744a0; }
+.doc-section.blue h3 { background: #1766a5; }
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+}
+
+.doc-field {
+  border-bottom: 1px solid #cbd3e0;
+  padding: 5px 2px;
+  min-height: 25px;
+}
+
+.doc-field strong {
+  color: #263d68;
+}
+
+.doc-address-box {
+  border: 1px solid #cbd3e0;
+  padding: 9px;
+  min-height: 48px;
+}
+
+.doc-signature-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.doc-upload {
+  max-width: 130px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.doc-sign-line {
+  border-top: 1px solid #333;
+  padding-top: 5px;
+  margin-top: 28px;
+  min-width: 130px;
+}
+
+.doc-declaration,
+.doc-fees {
+  padding: 9px;
+  margin-top: 12px;
+  background: #f0f5fc;
+  border-left: 4px solid #1766a5;
+}
+
+.doc-office {
+  border: 1.5px dashed #69758a;
+  padding: 12px;
+  margin-top: 16px;
+  min-height: 95px;
+}
+
+.doc-authority {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  gap: 15px;
+}
+
+.doc-footer {
+  border-top: 1px solid #9ca9bd;
+  text-align: center;
+  padding-top: 8px;
+  margin-top: 20px;
+  font-size: 10px;
+  color: #526078;
+}
+
+@media (max-width: 600px) {
+  .admission-preview {
+    padding: 8px;
+  }
+
+  .tas-document {
+    min-width: 650px;
+    padding: 20px;
+  }
+}
+
+@media print {
+  .admission-preview {
+    background: #fff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tas-document {
+    box-shadow: none;
+    margin: 0 auto;
+  }
+}
