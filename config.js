@@ -13,8 +13,8 @@ window.TAS_CONFIG = {
   payeeName: "IQBAL HOSSAIN TARAFDAR",
   // Supabase: Settings -> API -> Project URL and anon/public key.
   // Never put a service_role key in this public file.
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://rwrmlwrpowwcvikejawq.supabase.co",
+  supabaseAnonKey: "sb_publishable_gSuxC8uXO_yp6rn2MOCvGA_1ueTBsqJ",
   // Set true only after configuring Supabase and running supabase/schema.sql.
   useSupabase: false
 };
