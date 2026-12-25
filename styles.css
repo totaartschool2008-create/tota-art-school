@@ -504,3 +504,30 @@
     margin: 0 auto;
   }
 }
+
+
+/* Exact PDF artwork admission form overlay — scoped to #admission only */
+#admission .pdf-admission-form{max-width:900px;margin:0 auto}
+#admission .pdf-form-sheet,#admission .pdf-preview-sheet{position:relative;width:100%;aspect-ratio:595.2756/841.8898;background:#fff;overflow:hidden;box-shadow:0 8px 28px rgba(12,28,60,.14)}
+#admission .pdf-form-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+#admission .pdf-field{position:absolute;z-index:2;display:flex;align-items:center;min-width:0}
+#admission .pdf-field input:not([type=file]),#admission .pdf-field select,#admission .pdf-field textarea{width:100%;height:100%;min-width:0;margin:0;padding:0 2px;border:0;border-radius:0;background:rgba(255,255,255,.03);font:clamp(7px,1.05vw,12px) Arial,sans-serif;color:#101828;outline:none}
+#admission .pdf-field textarea{resize:none;white-space:pre-wrap}
+#admission .pdf-field input:focus,#admission .pdf-field select:focus,#admission .pdf-field textarea:focus{background:rgba(255,248,210,.75);outline:1px solid #c38a19}
+#admission .pdf-field select{appearance:auto}
+#admission .pdf-field .file-overlay{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#admission .upload-hint{font:clamp(6px,.85vw,10px) Arial,sans-serif;color:#173d80;text-align:center;width:100%;pointer-events:none}
+#admission .pdf-form-consent{position:absolute;left:4%;top:88.2%;z-index:3;font:clamp(7px,.9vw,10px) Arial,sans-serif;color:#17233f;background:rgba(255,255,255,.85)}
+#admission .pdf-form-consent input{vertical-align:middle}
+#admission .pdf-form-note{font-size:13px;color:#45536b;margin:12px 0}
+#admission .pdf-result-actions{max-width:900px;margin:18px auto;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#admission .pdf-next-payment{text-align:center;margin:20px auto}
+#admission .pdf-preview-sheet{max-width:900px;margin:0 auto}
+#admission .pdf-printed-value{position:absolute;z-index:3;display:flex;align-items:center;overflow:hidden;padding:0 2px;font:clamp(7px,1.05vw,12px) Arial,sans-serif;color:#111;white-space:nowrap}
+#admission .pdf-printed-value.multiline{white-space:pre-wrap;align-items:flex-start}
+#admission .pdf-app-ref{font-weight:700;font-size:clamp(6px,.9vw,10px)}
+#admission .pdf-preview-photo{position:absolute;z-index:4;left:83%;top:2.9%;width:13%;height:10.3%;object-fit:cover}
+#admission .pdf-preview-signature{position:absolute;z-index:4;top:63.8%;width:43%;height:6%;object-fit:contain}
+#admission .pdf-preview-signature.guardian{left:4%}#admission .pdf-preview-signature.student{left:51%}
+@media(max-width:600px){#admission .pdf-field input:not([type=file]),#admission .pdf-field select,#admission .pdf-field textarea{font-size:7px}#admission .pdf-form-consent{font-size:6px}}
+@media print{#admission .pdf-result-actions,#admission .pdf-next-payment{display:none}}
