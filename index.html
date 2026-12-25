@@ -1,3 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c42">
+  <meta name="description" content="Tota Art School & Cultural Academy — drawing, painting and creative learning since 2008.">
+  <title>Tota Art School & Cultural Academy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="contact-mini">
+    <a href="tel:7001959346">☎ 7001959346</a>
+    <a href="mailto:totaartschool2008@gmail.com">✉ totaartschool2008@gmail.com</a>
+  </div>
+  <div class="top-actions">
+    <button id="themeBtn" class="small-btn" type="button">☾ Theme</button>
+    <a href="#portal">Admin / Login</a><a href="#fees">Pay Fees</a><a href="#location">Campus Tour</a>
+  </div>
+</header>
+
+<nav class="nav">
+  <a class="brand" href="#home">
+    <img src="assets/tota-art-school-logo.png" alt="Tota Art School official logo">
+    <span>তোতা আর্ট স্কুল<br><small>& CULTURAL ACADEMY</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+  <div class="navlinks" id="navlinks">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#recognition">Administration</a>
+    <a href="#academics">Academics</a><a href="#admission">Admission</a><a href="#students">Students</a>
+    <a href="#fees">Pay Fees</a><a href="#gallery">Gallery</a><a href="#events">Events</a>
+    <a href="#documents">Documents</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">ESTABLISHED 2008 · ADMISSIONS OPEN</span>
+    <h1>তোতা আর্ট স্কুল<br><em>অ্যান্ড কালচারাল অ্যাকাডেমি</em></h1>
+    <h2>Education That Lights Up Rural Bengal</h2>
+    <p>শিশুদের সৃজনশীলতা, কল্পনাশক্তি ও শিল্পীসত্তার বিকাশে যত্নসহকারে ছবি আঁকা শেখানো হয়।</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="#admission">ভর্তির আবেদন করুন</a>
+      <a class="btn ghost" href="#gallery">স্কুলের ছবি দেখুন</a>
+    </div>
+    <div class="hero-points">
+      <span>ভর্তি ফি ₹৬৫০</span><span>মাসিক ফি ₹১২০</span><span>স্কলারশিপের সুযোগ</span>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="assets/school-campus-front-1.png" alt="Tota Art School campus exterior">
+    <div class="hero-logo"><img src="assets/tota-art-school-logo.png" alt="Official school logo"></div>
+  </div>
+</section>
+
+<div class="ticker"><strong>Latest Updates</strong><marquee>২০২৬–২৭ ও ২০২৭–২৮ শিক্ষাবর্ষে ভর্তি চলছে • কোর্স শেষে সার্টিফিকেট • বার্ষিক পরীক্ষার মার্কশিট • ড্রয়িং প্রতিযোগিতায় অংশগ্রহণের সুযোগ</marquee></div>
+
+<section class="section" id="about">
+  <div class="section-head"><span class="eyebrow">OUR INSTITUTION</span><h2>About Tota Art School</h2>
+    <p>একটি আধুনিক, বিজ্ঞানসম্মত, আদর্শ ও বিশ্বস্ত ছবি আঁকার শিক্ষা প্রতিষ্ঠান।</p></div>
+  <div class="two-col">
+    <div>
+      <p>২০০৮ সাল থেকে তোতা আর্ট স্কুল শিশুদের ছবি আঁকা, রং, নকশা ও সৃজনশীল শিল্পচর্চার সুযোগ করে আসছে। অভিজ্ঞ শিক্ষক-শিক্ষিকাদের তত্ত্বাবধানে যত্নসহকারে শিক্ষাদান করা হয়।</p>
+      <p>বর্তমান প্রতিযোগিতামূলক শিক্ষা ব্যবস্থায় শিশুদের ছবি আঁকা শেখা তাদের কল্পনাশক্তি, মনোযোগ ও সৃজনশীলতা বিকাশে সহায়ক।</p>
+      <p><b>আমাদের অঙ্গীকার:</b> কম খরচে মানসম্মত শিল্পশিক্ষা এবং মেধাবী ও আর্থিকভাবে অসচ্ছল শিক্ষার্থীদের পাশে থাকা।</p>
+    </div>
+    <div class="info-card"><h3>Institution at a glance</h3>
+      <p><b>প্রতিষ্ঠিত:</b> ২০০৮</p><p><b>প্রিন্সিপাল:</b> তোতা</p><p><b>সেক্রেটারি:</b> আশিক ইকবাল</p>
+      <p><b>ঠিকানা:</b> Jibantala Bazar, Ghatakpukur Road, Canning-II, South 24 Parganas, WB – 743502</p>
+      <p><b>Email:</b> totaartschool2008@gmail.com</p><p><b>Phone:</b> 7001959346 / 9609451341</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="recognition">
+  <div class="section-head"><span class="eyebrow">ADMINISTRATION & INSTITUTIONAL INFORMATION</span><h2>প্রতিষ্ঠানের পরিচিতি ও প্রশাসন</h2></div>
+  <div class="cards three">
+    <article class="tile"><h3>প্রতিষ্ঠানের পরিচয়</h3><p>তোতা আর্ট স্কুল অ্যান্ড কালচারাল অ্যাকাডেমি — প্রতিষ্ঠা ২০০৮।</p></article>
+    <article class="tile"><h3>অনুমোদন ও নথিপত্র</h3><p>সুর ভারতী সঙ্গীত কলা কেন্দ্রের অনুমোদন ও MSME/Udyam সংক্রান্ত তথ্য প্রতিষ্ঠানের নথি অনুযায়ী প্রদর্শিত হবে।</p></article>
+    <article class="tile"><h3>শিক্ষা পরিচালনা</h3><p>প্রিন্সিপাল: তোতা। সেক্রেটারি: আশিক ইকবাল।</p></article>
+  </div>
+  <h3 class="subheading">পরিচালনায়</h3>
+  <div class="committee-list">
+    <span>মোমিন আলি খান</span><span>সিরাজউদ্দিন খান</span><span>আশিক ইকবাল</span>
+    <span>আশরাফুল লস্কর</span><span>জিয়ারুল মোল্যা</span><span>রউপ আলি সাহা</span>
+  </div>
+  <p class="note">স্বীকৃতি, অনুমোদন ও সরকারি নথি-সংক্রান্ত বক্তব্য সংশ্লিষ্ট জারি করা শংসাপত্র/নথির সঙ্গে মিলিয়ে প্রকাশ করতে হবে।</p>
+</section>
+
+<section class="section" id="academics">
+  <div class="section-head"><span class="eyebrow">LEARNING PATHWAYS</span><h2>Academics & Courses</h2><p>Drawing, painting, sketching and creative art learning.</p></div>
+  <div class="cards three">
+    <article class="tile"><h3>Drawing & Sketching</h3><p>পেন্সিল ড্রয়িং, শেডিং, রেখাচিত্র ও পর্যবেক্ষণমূলক আঁকা।</p></article>
+    <article class="tile"><h3>Painting & Colour</h3><p>জলরং, প্যাস্টেল, রং মেশানো ও বিভিন্ন মাধ্যমের চর্চা।</p></article>
+    <article class="tile"><h3>Art & Craft</h3><p>সৃজনশীল কাজ, নকশা, কাগজের কাজ ও হাতে-কলমে প্রকল্প।</p></article>
+  </div>
+  <h3 class="subheading">Course progression</h3>
+  <div class="cards five">
+    <article class="tile"><b>Stage 1</b><h3>3 Years</h3></article><article class="tile"><b>Stage 2</b><h3>2 Years</h3></article>
+    <article class="tile"><b>Stage 3</b><h3>1 Year</h3></article><article class="tile"><b>Stage 4</b><h3>6 Months</h3></article>
+    <article class="tile"><b>Final & Master</b><h3>6 Months</h3></article>
+  </div>
+  <div class="cards three feature-cards">
+    <article class="tile"><h3>সার্টিফিকেট</h3><p>প্রত্যেক কোর্স সম্পূর্ণ করার পর সার্টিফিকেট প্রদানের ব্যবস্থা।</p></article>
+    <article class="tile"><h3>বার্ষিক পরীক্ষা</h3><p>বার্ষিক পরীক্ষার পর মার্কশিট দেওয়া হবে।</p></article>
+    <article class="tile"><h3>প্রতিযোগিতা</h3><p>ড্রয়িং প্রতিযোগিতায় অংশগ্রহণ এবং স্থানাধিকারীদের ট্রফি ও মেডেল।</p></article>
+  </div>
+</section>
+
 <!-- COMPLETE ADMISSION APPLICATION -->
 
 <section class="section alt" id="admission">
@@ -179,3 +293,102 @@
   </div>
 
 </section>
+
+<section class="section alt" id="students">
+  <div class="section-head"><span class="eyebrow">STUDENT SERVICES</span><h2>Students & Parents</h2></div>
+  <div class="cards three">
+    <a class="tile linktile" href="#portal"><h3>Student / Parent Login</h3><p>Student records and future portal access.</p></a>
+    <a class="tile linktile" href="#fees"><h3>Online Fees</h3><p>UPI payment and fee information.</p></a>
+    <a class="tile linktile" href="#documents"><h3>Certificates & Documents</h3><p>School documents and certificate information.</p></a>
+  </div>
+</section>
+
+<section class="section" id="fees">
+  <div class="section-head"><span class="eyebrow">PAYMENT</span><h2>Pay Fees</h2><p>পেমেন্ট করার আগে UPI অ্যাপে প্রাপকের নাম যাচাই করে নেবেন।</p></div>
+  <div class="payment-layout">
+    <div class="payment-card"><h3>Pay using UPI ID</h3>
+      <div class="upi-option"><b>UPI ID 1</b><code>totaartschool2008@ybl</code><button class="copy-btn" data-copy="totaartschool2008@ybl" type="button">Copy</button></div>
+      <div class="upi-option"><b>UPI ID 2</b><code>totaartschool2008@axl</code><button class="copy-btn" data-copy="totaartschool2008@axl" type="button">Copy</button></div>
+      <p class="note">UPI অ্যাপে প্রদর্শিত payee name ও পরিমাণ যাচাই করে তবেই পেমেন্ট করবেন।</p>
+    </div>
+    <div class="payment-card qr-card"><h3>Scan QR Code</h3><img src="assets/payment-qr.png" alt="School payment QR code"><p><b>Payee:</b> IQBAL HOSSAIN TARAFDAR</p></div>
+  </div>
+  <form id="paymentForm" class="form-card"><h3>Submit Payment Reference</h3><div class="form-grid">
+    <label>Payment For<select name="purpose" required><option value="">Select</option><option>Admission</option><option>Monthly Fee</option><option>Other</option></select></label>
+    <label>Applicant / Student Name<input name="payer_name" required></label><label>Amount (₹)<input name="amount" type="number" min="1" required></label>
+    <label>UPI Transaction / UTR ID<input name="utr" required></label><label>UPI used<select name="upi_used" required><option value="">Select</option><option>totaartschool2008@ybl</option><option>totaartschool2008@axl</option></select></label>
+    <label>Phone<input name="phone" required></label>
+  </div><button class="btn primary" type="submit">Submit for Verification</button><p class="form-message" id="paymentMsg"></p>
+  <p class="note">UTR জমা দিলেই পেমেন্ট নিশ্চিত হয় না। স্কুল যাচাই করার পর স্ট্যাটাস নিশ্চিত হবে।</p></form>
+</section>
+
+<section class="section alt" id="gallery">
+  <div class="section-head"><span class="eyebrow">OUR CAMPUS & CREATIVITY</span><h2>School Gallery</h2><p>আমাদের স্কুলের বাস্তব পরিবেশ ও ক্যাম্পাসের ছবি।</p></div>
+  <div class="gallery-grid">
+    <figure class="gallery-card"><img src="assets/school-classroom.png" alt="Tota Art School classroom"><figcaption>আমাদের আর্ট ক্লাসরুম</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/school-banner-close.png" alt="Tota Art School signboard"><figcaption>স্কুলের পরিচিতি ও সাইনবোর্ড</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/school-campus-front-1.png" alt="Tota Art School front view"><figcaption>স্কুলের সামনের দৃশ্য</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/school-campus-front-2.png" alt="Tota Art School campus view"><figcaption>ক্যাম্পাসের বাইরের দৃশ্য</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/school-campus-roadside.png" alt="Tota Art School roadside view"><figcaption>রাস্তার পাশ থেকে স্কুল</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/school-campus-sign.png" alt="Tota Art School signboard view"><figcaption>স্কুলের সাইনবোর্ড</figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="events">
+  <div class="section-head"><span class="eyebrow">WHAT'S NEXT</span><h2>Events & Achievements</h2></div>
+  <div class="cards three">
+    <article class="tile"><h3>Drawing Competition</h3><p>বিভিন্ন অঙ্কন প্রতিযোগিতায় অংশগ্রহণের সুযোগ।</p></article>
+    <article class="tile"><h3>Annual Examination</h3><p>বার্ষিক পরীক্ষা ও মার্কশিট প্রদানের ব্যবস্থা।</p></article>
+    <article class="tile"><h3>Awards & Recognition</h3><p>প্রথম, দ্বিতীয় ও তৃতীয় স্থানাধিকারীদের ট্রফি ও মেডেল।</p></article>
+  </div>
+</section>
+
+<section class="section alt" id="documents">
+  <div class="section-head"><span class="eyebrow">DOCUMENT ARCHIVE</span><h2>School Documents</h2><p>প্রতিষ্ঠানের অনুমোদিত ও প্রকাশযোগ্য নথি এখানে যুক্ত করা হবে।</p></div>
+  <div class="cards three">
+    <article class="tile"><h3>Trade Licence</h3><p>লাইসেন্সের তথ্য ও কপি।</p></article>
+    <article class="tile"><h3>Udyam / MSME</h3><p>Udyam সংক্রান্ত নথি।</p></article>
+    <article class="tile"><h3>Suro Bharati</h3><p>অনুমোদন/অ্যাফিলিয়েশন সংক্রান্ত নথি।</p></article>
+  </div>
+</section>
+
+<section class="section alt" id="portal">
+  <div class="section-head"><span class="eyebrow">MANAGEMENT ACCESS</span><h2>Admin & User Portal</h2><p>অনুমোদিত কর্মীদের জন্য সুরক্ষিত লগইন।</p></div>
+  <form id="loginForm" class="form-card compact">
+    <label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label>
+    <button class="btn primary" type="submit">Sign In</button><p id="loginMsg" class="form-message"></p>
+  </form>
+  <div id="adminArea" class="form-card hidden"><h3>Admin: Recent Submissions</h3><button id="refreshAdmin" class="btn secondary" type="button">Refresh</button><div id="adminResults"></div></div>
+</section>
+
+<section class="section" id="location">
+  <div class="section-head"><span class="eyebrow">FIND US</span><h2>Campus Location</h2>
+    <p>Jibantala Bazar, Ghatakpukur Road, Canning-II, South 24 Parganas, West Bengal – 743502</p></div>
+  <div class="map-frame"><iframe title="Tota Art School location" loading="lazy" src="https://www.google.com/maps?q=Jibantala+Bazar,+Canning,+West+Bengal&z=14&output=embed"></iframe></div>
+  <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps?q=Jibantala+Bazar,+Canning,+West+Bengal">Get Directions</a>
+</section>
+
+<section class="section contact" id="contact">
+  <div><span class="eyebrow">GET IN TOUCH</span><h2>Contact Tota Art School</h2><p>ভর্তি, কোর্স ও অন্যান্য তথ্যের জন্য যোগাযোগ করুন।</p></div>
+  <div class="contact-grid">
+    <a href="tel:7001959346">☎ 7001959346</a><a href="tel:9609451341">☎ 9609451341</a>
+    <a href="tel:9064540748">☎ 9064540748</a><a href="tel:7384461752">☎ 7384461752</a>
+    <a href="mailto:totaartschool2008@gmail.com">✉ totaartschool2008@gmail.com</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand"><img src="assets/tota-art-school-logo.png" alt=""><div><h2>Tota Art School & Cultural Academy</h2><b>Education That Lights Up Rural Bengal</b><p>Established 2008</p></div></div>
+  <div class="footer-cols">
+    <div><h3>About Us</h3><a href="#home">Home</a><a href="#about">About</a><a href="#recognition">Administration</a><a href="#gallery">Gallery</a></div>
+    <div><h3>Academics</h3><a href="#academics">Courses</a><a href="#admission">Admission</a><a href="#events">Events</a></div>
+    <div><h3>Students</h3><a href="#students">Student Services</a><a href="#fees">Pay Fees</a><a href="#documents">Documents</a></div>
+    <div><h3>Contact</h3><a href="#location">Campus Location</a><a href="#contact">Contact Us</a><a href="#portal">Admin Login</a></div>
+  </div>
+  <div class="footer-contact"><span>Jibantala Bazar, Canning-II, South 24 Parganas – 743502</span><span>7001959346 / 9609451341</span><span>totaartschool2008@gmail.com</span></div>
+  <p class="copyright">© 2026 Tota Art School & Cultural Academy. All Rights Reserved.</p>
+</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
