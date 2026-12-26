@@ -1,0 +1,49 @@
+TOTA ART SCHOOL — SAFE MERGE REVIEW
+===================================
+
+এই প্যাকেজে দুটি আপলোড করা ZIP পরীক্ষা করে নিরাপদভাবে একত্রে রাখা হয়েছে।
+
+কী রাখা হয়েছে
+-------------
+1) ZIP-এর root-এ আগের GitHub/static website-এর ফাইলগুলো অপরিবর্তিত রাখা হয়েছে:
+   index.html, app.js, config.js, styles.css, assets/, manifest.webmanifest, sw.js.
+2) নতুন Next.js + Supabase starter আলাদা backend-nextjs/ ফোল্ডারে রাখা হয়েছে।
+3) নতুন backend-এর migration, API routes, role definitions, README এবং setup files রাখা হয়েছে।
+4) নতুন backend-এর tsconfig.tsbuildinfo build-cache ফাইল বাদ দেওয়া হয়েছে।
+
+কেন আলাদা রাখা হয়েছে
+-------------------
+পুরোনো সাইটটি plain HTML/CSS/JavaScript এবং তার app.js সরাসরি Supabase-এর
+admission_enquiries, payment_submissions ইত্যাদি টেবিল ব্যবহার করে। নতুন Next.js
+migration-এ profiles, students, payments, content_items ইত্যাদি আলাদা schema আছে;
+পুরোনো টেবিলগুলোর schema সেখানে তৈরি করা হয়নি। নতুন backend-এর API-ও পুরোনো
+app.js থেকে এখনো call করা হয় না। তাই ফাইলগুলো একে অপরের ওপর overwrite করলে
+সাইট/ফর্ম/ডেটাবেস ভেঙে যেতে পারে।
+
+গুরুত্বপূর্ণ যাচাইয়ের ফল
+-----------------------
+- দুই ZIP-এর archive integrity: PASS.
+- পুরোনো app.js JavaScript syntax check: PASS (Node --check).
+- পুরোনো সাইটের local asset references: যাচাই করা হয়েছে; কোনো missing local asset নেই।
+- Next.js production build: এই প্যাকেজে PASS হিসেবে দাবি করা হচ্ছে না; dependency install/build
+  চালিয়ে যাচাই করা হয়নি।
+- পুরোনো Supabase project settings config.js-এ আছে; live database, RLS, Storage ও form
+  submission বাস্তবে সংযুক্ত/সফল কি না এই ZIP থেকে নিশ্চিত করা যায়নি।
+
+GitHub-এ আপডেটের নির্দেশ
+-----------------------
+A) আগে বর্তমান GitHub repository-র backup/branch তৈরি করুন।
+B) এই ZIP-এর root-এর index.html, app.js, config.js, styles.css, assets/ ইত্যাদি
+   আপনার repository-র একই জায়গায় কপি করুন। এগুলো এই প্যাকেজে পুরোনো ZIP থেকে অপরিবর্তিত।
+C) backend-nextjs/ ফোল্ডারটি চাইলে repository-তে আলাদা করে যোগ করতে পারেন; এটি এখনই
+   live static website-এর backend হিসেবে wired-up নয়।
+D) Netlify/static hosting-এর existing publish directory/build settings পরিবর্তন করবেন না।
+E) Next.js backend চালু করতে চাইলে আলাদা করে backend-nextjs/ এর README.md অনুসারে
+   Supabase schema, environment variables, build, security testing এবং hosting setup করতে হবে।
+
+সতর্কতা
+-------
+এই ZIP-কে “পুরোনো live site + নতুন backend সম্পূর্ণ integrated/production tested” বলা যাবে না।
+এটি নিরাপদ additive merge package: বর্তমান সাইট অক্ষত, নতুন backend starter আলাদা।
+প্রকাশের আগে live form/payment/login পরীক্ষা করুন। UPI transaction ID জমা দিলেই payment
+verified হবে না; ব্যাংক/merchant statement মিলিয়ে Admin/CEO/Cashier-কে যাচাই করতে হবে।

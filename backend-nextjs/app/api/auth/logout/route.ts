@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server"; import {createServerClient} from "@supabase/ssr"; import {cookies} from "next/headers";
+export async function POST(){const jar=await cookies();const auth=createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{cookies:{getAll:()=>jar.getAll(),setAll:(xs)=>xs.forEach(({name,value,options})=>jar.set(name,value,options))}});await auth.auth.signOut();return NextResponse.json({ok:true});}

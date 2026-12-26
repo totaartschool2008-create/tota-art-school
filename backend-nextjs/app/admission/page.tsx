@@ -1,0 +1,2 @@
+import { PaymentForm } from "../components";
+export default function Admission(){return <main><div className="form-wrap"><a href="/">← Home</a><h1>Student Admission Application</h1><p><a className="button" href="/admission-application">Open Official Admission Form →</a></p><p>Registration 2026–2027 · Tota Art School</p><div className="notice">Admission Fee: ₹650. Submit your application first. QR payment and transaction reference are collected for manual verification.</div><PaymentForm purpose="Admission Fee" amount="650" /></div></main>}
