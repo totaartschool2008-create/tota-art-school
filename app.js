@@ -245,14 +245,14 @@
   function admissionPreviewHTML(d) {
     const esc = escapeHtml;
     const positions = {
-      student_name:[3.1,18.1,31.4,2.5], dob:[34.6,18.1,31.4,2.5], gender:[66.1,18.1,12.8,2.5],
-      blood_group:[3.1,22.8,31.4,2.5], category:[34.6,22.8,31.4,2.5], religion:[66.1,22.8,30.8,2.5],
-      whatsapp_number:[3.1,27.6,31.4,2.5], nationality:[34.6,27.6,31.4,2.5], phone:[66.1,27.6,30.8,2.5],
-      aadhaar_number:[3.1,32.3,31.4,2.5], email:[34.6,32.3,31.4,2.5], session:[16.2,40.5,18,2.5],
-      desired_class:[58.2,40.5,38.6,2.5], last_class:[16.2,45.3,18,2.5], last_school_name:[47.5,45.3,48,2.5],
-      address:[16.2,51,79,5], father_name:[15,61,31,2.5], mother_name:[60,61,35,2.5],
-      guardian_name:[15,65.8,31,2.5], relation:[60,65.8,35,2.5], annual_income:[15,70.5,31,2.5],
-      guardian_is:[60,70.5,35,2.5], guardian_email:[15,75.3,31,2.5], course:[60,75.3,35,2.5]
+      student_name:[15.0,18.1,19.5,2.5], dob:[47.4,18.1,18.6,2.5], gender:[78.0,18.1,18.8,2.5],
+      blood_group:[15.0,22.8,19.5,2.5], category:[47.4,22.8,18.6,2.5], religion:[78.0,22.8,18.8,2.5],
+      whatsapp_number:[15.0,27.6,19.5,2.5], nationality:[47.4,27.6,18.6,2.5], phone:[78.0,27.6,18.8,2.5],
+      aadhaar_number:[15.0,32.3,19.5,2.5], email:[47.4,32.3,18.6,2.5], session:[16.2,32.3,18,2.5],
+      desired_class:[58.2,32.3,38.6,2.5], last_class:[16.2,35.0,18,2.5], last_school_name:[47.5,35.0,48,2.5],
+      address:[16.2,40.0,82,5], father_name:[15,47.4,31.4,2.5], mother_name:[60,47.4,35,2.5],
+      guardian_name:[15,50.3,31.4,2.5], relation:[60,50.3,35,2.5], annual_income:[15,53.2,31.4,2.5],
+      guardian_is:[60,53.2,35,2.5], guardian_email:[15,56.1,31.4,2.5], course:[60,56.1,23,2.5], course_part:[83.3,56.1,13.3,2.5]
     };
     const fields = Object.entries(positions).map(([key,p]) => {
       const value = d[key] || '';
@@ -332,12 +332,7 @@
     );
 
     try {
-      if (!db) {
-        throw new Error(
-          "Database connection is unavailable. Please try again later."
-        );
-      }
-
+      const demoOnly = !db;
       const d = formData(admissionForm);
 
       const studentPhoto = admissionForm
@@ -369,26 +364,12 @@
 
       setMessage(
         "#admissionMsg",
-        "Uploading photographs and signatures..."
+        demoOnly ? "Saving application in this browser demo..." : "Uploading photographs and signatures..."
       );
 
-      const photoPath = await uploadAdmissionFile(
-        studentPhoto,
-        applicationRef,
-        "student-photo.jpg"
-      );
-
-      const guardianSignaturePath = await uploadAdmissionFile(
-        guardianSignature,
-        applicationRef,
-        "guardian-signature.jpg"
-      );
-
-      const studentSignaturePath = await uploadAdmissionFile(
-        studentSignature,
-        applicationRef,
-        "student-signature.jpg"
-      );
+      const photoPath = demoOnly ? null : await uploadAdmissionFile(studentPhoto, applicationRef, "student-photo.jpg");
+      const guardianSignaturePath = demoOnly ? null : await uploadAdmissionFile(guardianSignature, applicationRef, "guardian-signature.jpg");
+      const studentSignaturePath = demoOnly ? null : await uploadAdmissionFile(studentSignature, applicationRef, "student-signature.jpg");
 
       setMessage(
         "#admissionMsg",
@@ -428,12 +409,15 @@
         created_at: new Date().toISOString()
       };
 
-      // Public RLS permits INSERT. Do not request SELECT here.
-      const { error } = await db
-        .from("admission_enquiries")
-        .insert(payload);
-
-      if (error) throw error;
+      if (demoOnly) {
+        const demoRows = (() => { try { return JSON.parse(localStorage.getItem("tota_admission_demo_v1") || "[]"); } catch { return []; } })();
+        demoRows.unshift(payload);
+        localStorage.setItem("tota_admission_demo_v1", JSON.stringify(demoRows));
+      } else {
+        // Public RLS permits INSERT. Do not request SELECT here.
+        const { error } = await db.from("admission_enquiries").insert(payload);
+        if (error) throw error;
+      }
 
       const studentPhotoData = await fileToDataURL(studentPhoto);
       const localLedger = (() => { try { return JSON.parse(localStorage.getItem("tota_students_local_v1") || "[]"); } catch { return []; } })();
@@ -445,13 +429,29 @@
         application_ref: applicationRef,
         student_name: d.student_name,
         dob: d.dob || "",
-        course: d.course || "",
-        course_part: d.course_part || "",
-        session: d.session || "",
+        gender: d.gender || "",
+        blood_group: d.blood_group || "",
+        category: d.category || "",
+        religion: d.religion || "",
+        nationality: "Indian",
+        aadhaar_number: d.aadhaar_number || "",
         phone: d.phone || "",
         whatsapp_number: d.whatsapp_number || "",
         email: d.email || d.guardian_email || "",
+        address: d.address || "",
+        session: d.session || "",
+        desired_class: d.desired_class || "",
+        last_class: d.last_class || "",
+        last_school_name: d.last_school_name || "",
+        father_name: d.father_name || "",
+        mother_name: d.mother_name || "",
         guardian_name: d.guardian_name || "",
+        guardian_is: d.guardian_is || "",
+        relation: d.relation || "",
+        annual_income: d.annual_income || "",
+        guardian_email: d.guardian_email || "",
+        course: d.course || "",
+        course_part: d.course_part || "",
         photoData: studentPhotoData,
         created_at: new Date().toISOString()
       };
@@ -484,7 +484,7 @@
 
       setMessage(
         "#admissionMsg",
-        "Application submitted successfully."
+        demoOnly ? "Application saved in this browser demo. Connect Supabase for central school records." : "Application submitted successfully."
       );
 
       toast("Admission application saved successfully.");

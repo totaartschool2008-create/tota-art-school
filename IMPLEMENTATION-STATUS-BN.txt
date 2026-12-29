@@ -51,3 +51,15 @@ CRITICAL DEMO LIMITATIONS:
 - These new ledger records, role credentials, student/parent credentials, uploaded document backgrounds, school documents and template settings are stored in the current browser localStorage. They do not synchronize between devices and are not secure authentication or a production database.
 - Admission application itself still depends on the configured Supabase admission_enquiries table and storage bucket. Student ID/Roll/Registration creation is currently a browser-side demo hand-off after successful Supabase admission insert; it is not yet an atomic database transaction or central student record.
 - Never store real student personal data or use these demo passwords in a public production environment. Production needs Supabase tables, server-side authentication, RLS, secure file storage and audited role permissions.
+
+
+UPDATE v6 – ADMISSION / ADMIN STUDIO / STUDENT FLOW
+- Admission A4 overlay fields repositioned to match the actual blank cells in the supplied background: name, DOB, gender, blood group, category, religion, WhatsApp, nationality, mobile, education, address and guardian details.
+- Nationality is fixed to Indian and read-only; DOB uses date selection; gender and blood group use dropdowns.
+- Admission submission now supports a browser-demo fallback when Supabase is not configured. Demo admissions and student data remain in the current browser only.
+- Student & Document Management Studio is hidden from public navigation and only shown after the Admin demo role signs in.
+- Student Entry starts with entry purpose/template selection and Student ID lookup; student details are auto-loaded from the admission-created local record, with optional photo replacement.
+- Document Generator supports Monthly, Half-Yearly and Annual Examination, date, Tota Art School or other centre, auto-filled subject/course, total/obtained marks, percentage and grade.
+- Admin can upload Principal, Secretary and Affiliated Authority signatures once; generated documents reuse the saved signatures automatically.
+- All local demo data, uploaded signature images and template backgrounds remain in browser localStorage. This is not central secure storage or production authentication. Supabase / secure backend integration is still required for shared multi-device records and production privacy.
+- Browser interactive end-to-end test was not completed; JavaScript syntax and static HTML checks passed.
