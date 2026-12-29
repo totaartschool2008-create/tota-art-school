@@ -245,11 +245,11 @@
   function admissionPreviewHTML(d) {
     const esc = escapeHtml;
     const positions = {
-      student_name:[15.1,18.1,19.4,2.5], dob:[47,18.1,18.2,2.5], gender:[77.8,18.1,18,2.5],
-      blood_group:[5.3,22.8,29,2.5], category:[47,22.8,18.2,2.5], religion:[77.8,22.8,18,2.5],
-      whatsapp_number:[5.3,27.6,29,2.5], nationality:[47,27.6,18.2,2.5], phone:[77.8,27.6,18,2.5],
-      aadhaar_number:[5.3,32.3,29,2.5], email:[47,32.3,18.2,2.5], session:[16.2,40.5,18,2.5],
-      desired_class:[47.5,40.5,48,2.5], last_class:[16.2,45.3,18,2.5], last_school_name:[47.5,45.3,48,2.5],
+      student_name:[3.1,18.1,31.4,2.5], dob:[34.6,18.1,31.4,2.5], gender:[66.1,18.1,12.8,2.5],
+      blood_group:[3.1,22.8,31.4,2.5], category:[34.6,22.8,31.4,2.5], religion:[66.1,22.8,30.8,2.5],
+      whatsapp_number:[3.1,27.6,31.4,2.5], nationality:[34.6,27.6,31.4,2.5], phone:[66.1,27.6,30.8,2.5],
+      aadhaar_number:[3.1,32.3,31.4,2.5], email:[34.6,32.3,31.4,2.5], session:[16.2,40.5,18,2.5],
+      desired_class:[58.2,40.5,38.6,2.5], last_class:[16.2,45.3,18,2.5], last_school_name:[47.5,45.3,48,2.5],
       address:[16.2,51,79,5], father_name:[15,61,31,2.5], mother_name:[60,61,35,2.5],
       guardian_name:[15,65.8,31,2.5], relation:[60,65.8,35,2.5], annual_income:[15,70.5,31,2.5],
       guardian_is:[60,70.5,35,2.5], guardian_email:[15,75.3,31,2.5], course:[60,75.3,35,2.5]
