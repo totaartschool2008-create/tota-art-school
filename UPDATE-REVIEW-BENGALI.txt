@@ -1,49 +1,67 @@
-TOTA ART SCHOOL — SAFE MERGE REVIEW
-===================================
+TOTA ART SCHOOL — আপডেট ও যাচাই রিপোর্ট
+=====================================
 
-এই প্যাকেজে দুটি আপলোড করা ZIP পরীক্ষা করে নিরাপদভাবে একত্রে রাখা হয়েছে।
+এই ZIP হলো ব্যবহারকারীর নতুন করে দেওয়া tota-art-school-main(2).zip-এর উপর
+ভিত্তি করে তৈরি Enhanced Frontend Package। আগের ওয়েবসাইটের মূল Static HTML,
+CSS, JavaScript, assets এবং Supabase public config রাখা হয়েছে; প্রয়োজনীয় জায়গায়
+পরিবর্তন করা হয়েছে। backend-nextjs/ আলাদা starter হিসেবেই রাখা হয়েছে।
 
-কী রাখা হয়েছে
--------------
-1) ZIP-এর root-এ আগের GitHub/static website-এর ফাইলগুলো অপরিবর্তিত রাখা হয়েছে:
-   index.html, app.js, config.js, styles.css, assets/, manifest.webmanifest, sw.js.
-2) নতুন Next.js + Supabase starter আলাদা backend-nextjs/ ফোল্ডারে রাখা হয়েছে।
-3) নতুন backend-এর migration, API routes, role definitions, README এবং setup files রাখা হয়েছে।
-4) নতুন backend-এর tsconfig.tsbuildinfo build-cache ফাইল বাদ দেওয়া হয়েছে।
-
-কেন আলাদা রাখা হয়েছে
--------------------
-পুরোনো সাইটটি plain HTML/CSS/JavaScript এবং তার app.js সরাসরি Supabase-এর
-admission_enquiries, payment_submissions ইত্যাদি টেবিল ব্যবহার করে। নতুন Next.js
-migration-এ profiles, students, payments, content_items ইত্যাদি আলাদা schema আছে;
-পুরোনো টেবিলগুলোর schema সেখানে তৈরি করা হয়নি। নতুন backend-এর API-ও পুরোনো
-app.js থেকে এখনো call করা হয় না। তাই ফাইলগুলো একে অপরের ওপর overwrite করলে
-সাইট/ফর্ম/ডেটাবেস ভেঙে যেতে পারে।
-
-গুরুত্বপূর্ণ যাচাইয়ের ফল
+ব্যবহারকারীর নিশ্চিত তথ্য
 -----------------------
-- দুই ZIP-এর archive integrity: PASS.
-- পুরোনো app.js JavaScript syntax check: PASS (Node --check).
-- পুরোনো সাইটের local asset references: যাচাই করা হয়েছে; কোনো missing local asset নেই।
-- Next.js production build: এই প্যাকেজে PASS হিসেবে দাবি করা হচ্ছে না; dependency install/build
-  চালিয়ে যাচাই করা হয়নি।
-- পুরোনো Supabase project settings config.js-এ আছে; live database, RLS, Storage ও form
-  submission বাস্তবে সংযুক্ত/সফল কি না এই ZIP থেকে নিশ্চিত করা যায়নি।
+- প্রথম যোগাযোগ নম্বর: 7001959346
+- দ্বিতীয় যোগাযোগ নম্বর: 9609451341
+- বাকি নম্বর: 9064540748 এবং 7384461752
+- PIN: 743502
+- Secretary: Iqbal Hossain Tarafdar
+- Student Ledger: Digital Student Database
 
-GitHub-এ আপডেটের নির্দেশ
------------------------
-A) আগে বর্তমান GitHub repository-র backup/branch তৈরি করুন।
-B) এই ZIP-এর root-এর index.html, app.js, config.js, styles.css, assets/ ইত্যাদি
-   আপনার repository-র একই জায়গায় কপি করুন। এগুলো এই প্যাকেজে পুরোনো ZIP থেকে অপরিবর্তিত।
-C) backend-nextjs/ ফোল্ডারটি চাইলে repository-তে আলাদা করে যোগ করতে পারেন; এটি এখনই
-   live static website-এর backend হিসেবে wired-up নয়।
-D) Netlify/static hosting-এর existing publish directory/build settings পরিবর্তন করবেন না।
-E) Next.js backend চালু করতে চাইলে আলাদা করে backend-nextjs/ এর README.md অনুসারে
-   Supabase schema, environment variables, build, security testing এবং hosting setup করতে হবে।
+এই সংস্করণে করা পরিবর্তন
+----------------------
+1. Homepage Hero-তে ফুল-উইডথ ব্যাকগ্রাউন্ড স্লাইডশো যুক্ত হয়েছে। সরবরাহ করা স্কুলের
+   ছবিগুলো ডিফল্ট স্লাইড হিসেবে ব্যবহৃত হয়। Admin Studio থেকে অতিরিক্ত ছবি আপলোডের
+   প্রাথমিক browser-local ব্যবস্থা আছে।
+2. ইংরেজি স্কুলের নাম বড় Gradient Typography-তে এবং বাংলা নাম নিচে দেখানো হয়েছে।
+3. প্রধান Navigation এখন hash-based page view বদলায়; নির্বাচিত section-এ স্ক্রল না
+   করে অন্য section-গুলো লুকিয়ে নির্দিষ্ট view দেখায়।
+4. Top action bar থেকে Pay Fees সরানো হয়েছে; Navigation menu থেকে Fees page খোলা যায়।
+5. Management তালিকা নিশ্চিত দায়িত্ব অনুযায়ী সাজানো হয়েছে; দুইটি অতিরিক্ত সদস্যের
+   placeholder এবং profile detail panel রয়েছে। সদস্যদের ছবি, email ও phone এখনো
+   Admin-এর দ্বারা পূরণ করতে হবে।
+6. Course Stage 1-এ D1/D2/D3 এবং Stage 2-এ A1/A2 নির্বাচন দেখানোর ব্যবস্থা হয়েছে।
+7. Admission form artwork-এর সঙ্গে Basic Information row-এর input overlay position
+   মিলিয়ে সংশোধন করা হয়েছে। Admission header contact line-এ নম্বরের ক্রমও ঠিক করা হয়েছে।
+8. Student Entry / Ledger, ID Card / Admit Card / Marksheet preview, print/PDF,
+   basic template style controls এবং dynamic-field drag/drop preview যুক্ত হয়েছে।
 
-সতর্কতা
--------
-এই ZIP-কে “পুরোনো live site + নতুন backend সম্পূর্ণ integrated/production tested” বলা যাবে না।
-এটি নিরাপদ additive merge package: বর্তমান সাইট অক্ষত, নতুন backend starter আলাদা।
-প্রকাশের আগে live form/payment/login পরীক্ষা করুন। UPI transaction ID জমা দিলেই payment
-verified হবে না; ব্যাংক/merchant statement মিলিয়ে Admin/CEO/Cashier-কে যাচাই করতে হবে।
+যাচাই
+-----
+- app.js এবং enhancements.js: Node syntax check PASS.
+- index.html: duplicate ID পাওয়া যায়নি।
+- HTML-এর local script/style/image references: missing local reference পাওয়া যায়নি।
+- ZIP integrity: তৈরি করার পরে unzip -t দিয়ে যাচাই করতে হবে।
+- Live Supabase, Netlify, Cashfree এবং Next.js production build এই environment-এ
+  যাচাই করা হয়নি।
+
+Production সীমাবদ্ধতা — অবশ্যই পড়ুন
+----------------------------------
+- Student Ledger, uploaded student photo, slideshow images এবং template settings
+  বর্তমানে browser localStorage-এ থাকে। এগুলো shared database নয় এবং browser data
+  clear হলে মুছে যেতে পারে। বাস্তব শিক্ষার্থীর সংবেদনশীল তথ্য production-এ এখানে
+  সংরক্ষণ করবেন না।
+- নতুন Student Ledger এবং Document Generator এখনো Supabase-এর সঙ্গে wired-up নয়।
+  বিদ্যমান app.js admission flow তার আগের admission_enquiries টেবিল ব্যবহার করে;
+  Next.js backend starter-এর schema আলাদা।
+- Document Generator-এর preview/PDF/print client-side। পূর্ণাঙ্গ audit trail,
+  central template catalogue CRUD, duplicate/delete/default template এবং secure
+  role permissions এখনো production-ready নয়।
+- Cashfree live checkout এই ZIP-এ সক্রিয় নয়। Merchant secret server-side রাখা,
+  order creation, signed webhook verification এবং payment reconciliation প্রয়োজন।
+- Browser UI-তে permission hide করলেই security হয় না; Supabase RLS ও server API-তে
+  role enforcement করতে হবে।
+
+পরবর্তী Production কাজ
+---------------------
+Supabase schema ও RLS তৈরি করে students, student_documents, exam_records, marks,
+templates, template_fields, management_profiles এবং role_permissions যুক্ত করতে হবে;
+তারপর frontend-কে secure API-র সঙ্গে সংযুক্ত করতে হবে। Cashfree integration এবং
+webhook verification আলাদা server-side ধাপে করতে হবে।

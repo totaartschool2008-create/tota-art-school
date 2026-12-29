@@ -263,7 +263,8 @@
     const photo = d.studentPhotoData ? `<img class="pdf-preview-photo" src="${d.studentPhotoData}" alt="Student photo">` : '';
     const gs = d.guardianSignatureData ? `<img class="pdf-preview-signature guardian" src="${d.guardianSignatureData}" alt="Guardian signature">` : '';
     const ss = d.studentSignatureData ? `<img class="pdf-preview-signature student" src="${d.studentSignatureData}" alt="Student signature">` : '';
-    return `<div class="pdf-preview-sheet"><img class="pdf-form-background" src="assets/admission-form-template.png" alt="Original admission form design">${fields}<div class="pdf-printed-value pdf-app-ref" style="left:72.5%;top:13.85%;width:22%;height:2.4%">${esc(d.application_ref)}</div>${photo}${gs}${ss}</div>`;
+    const admissionArtwork = new URL("assets/admission-form-template.png", window.location.href).href;
+    return `<div class="pdf-preview-sheet"><img class="pdf-form-background" src="${admissionArtwork}" alt="Original admission form design">${fields}<div class="pdf-printed-value pdf-app-ref" style="left:72.5%;top:13.85%;width:22%;height:2.4%">${esc(d.application_ref)}</div><div class="pdf-printed-value" style="left:3%;top:91%;width:94%;height:2.2%;font-weight:bold">Student ID: ${esc(d.student_id||"Pending")} · Roll: ${esc(d.roll_number||"Pending")} · Registration: ${esc(d.registration_number||d.application_ref)}</div>${photo}${gs}${ss}</div>`;
   }
 
   // ---------- PRINT / PDF ----------
@@ -273,10 +274,11 @@
     const printWindow = window.open("", "_blank");
     if (!printWindow) { toast("Please allow pop-ups in your browser."); return; }
     const html = admissionPreviewHTML(lastAdmission);
+    const watermarkUrl = new URL("assets/tota-art-school-logo.png", window.location.href).href;
     printWindow.document.open();
     printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Tota Art School Admission Application</title><style>
       @page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;width:210mm;height:297mm;background:#fff}
-      .pdf-preview-sheet{position:relative;width:210mm;height:297mm;overflow:hidden}.pdf-form-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+      .pdf-preview-sheet{position:relative;width:210mm;height:297mm;overflow:hidden}.pdf-preview-sheet:after{content:"";position:absolute;z-index:1;inset:18%;background:url("${watermarkUrl}") center/contain no-repeat;opacity:.055;pointer-events:none}.pdf-form-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
       .pdf-printed-value{position:absolute;display:flex;align-items:center;overflow:hidden;padding:0 1mm;font:9pt Arial,sans-serif;color:#111;white-space:nowrap}
       .pdf-printed-value.multiline{white-space:pre-wrap;align-items:flex-start;font-size:8pt}.pdf-app-ref{font-size:8pt;font-weight:bold}
       .pdf-preview-photo{position:absolute;left:83%;top:2.9%;width:13%;height:10.3%;object-fit:cover}
@@ -433,14 +435,39 @@
 
       if (error) throw error;
 
+      const studentPhotoData = await fileToDataURL(studentPhoto);
+      const localLedger = (() => { try { return JSON.parse(localStorage.getItem("tota_students_local_v1") || "[]"); } catch { return []; } })();
+      const sequence = String(localLedger.length + 1).padStart(5, "0");
+      const generatedStudent = {
+        student_id: `TAS-STU-${new Date().getFullYear()}-${sequence}`,
+        roll_number: `TAS-R-${new Date().getFullYear()}-${sequence}`,
+        registration_number: applicationRef,
+        application_ref: applicationRef,
+        student_name: d.student_name,
+        dob: d.dob || "",
+        course: d.course || "",
+        course_part: d.course_part || "",
+        session: d.session || "",
+        phone: d.phone || "",
+        whatsapp_number: d.whatsapp_number || "",
+        email: d.email || d.guardian_email || "",
+        guardian_name: d.guardian_name || "",
+        photoData: studentPhotoData,
+        created_at: new Date().toISOString()
+      };
       lastAdmission = {
         ...d,
         application_ref: applicationRef,
+        student_id: generatedStudent.student_id,
+        roll_number: generatedStudent.roll_number,
+        registration_number: generatedStudent.registration_number,
         created_at: new Date().toLocaleDateString("en-IN"),
-        studentPhotoData: await fileToDataURL(studentPhoto),
+        studentPhotoData,
         guardianSignatureData: await fileToDataURL(guardianSignature),
         studentSignatureData: await fileToDataURL(studentSignature)
       };
+      // Local demo hand-off for the Student Ledger / Document Generator.
+      window.dispatchEvent(new CustomEvent("tas:admission-saved", { detail: { ...generatedStudent } }));
 
       const preview = $("#admissionPreview");
 
@@ -516,6 +543,8 @@
 
   $("#loginForm")?.addEventListener("submit", async event => {
     event.preventDefault();
+    // Demo role/student/parent login is handled by enhancements.js in this package.
+    if (event.currentTarget.elements.login_type) return;
 
     if (!db) {
       setMessage(

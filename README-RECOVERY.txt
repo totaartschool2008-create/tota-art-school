@@ -1,21 +1,31 @@
-TOTA ART SCHOOL WEBSITE — RECOVERY BUILD
+TOTA ART SCHOOL WEBSITE — ENHANCED FRONTEND PACKAGE
+==================================================
 
-What was fixed:
-- Restored a complete homepage and the main website sections.
-- Kept the current full admission application and A4 preview IDs expected by app.js.
-- Kept the current app.js, config.js Supabase settings, payment QR and official logo.
-- Added the six real school photos to assets/ and used them on the homepage/gallery.
-- Updated the public contact list and current school address in config.js.
-- Bumped the service-worker cache name so deployed browsers request the restored homepage.
+This package is based on the newly supplied tota-art-school-main(2).zip.
+It keeps the existing static website, original assets, app.js admission flow,
+Supabase public configuration, and the separate backend-nextjs starter.
 
-Deploy:
-1. Extract this ZIP.
-2. In Netlify, import the GitHub repository or deploy this folder.
-3. Publish directory: the folder containing index.html (tota-art-school-main).
-4. Build command: leave blank for this static site.
-5. Do not replace config.js or app.js with older versions.
+Added / updated in this version:
+- Full-width homepage background slideshow using the supplied school photos.
+- English school title with Bengali title below it.
+- Page-like client navigation: selecting a main menu destination displays that
+  section as its own view rather than scrolling down the long homepage.
+- Pay Fees removed from the top action links; it remains reachable from the menu.
+- Confirmed management committee list and profile placeholders.
+- Course stages and D1/D2/D3, A1/A2 dependent selection.
+- Corrected admission form field overlay positions against the supplied artwork.
+- Updated admission artwork contact order to 7001959346, 9609451341,
+  9064540748, 7384461752.
+- Added a browser-local student ledger, document preview generator, print/PDF
+  actions, initial template styling controls, dynamic-field drag/drop preview,
+  and slideshow image upload.
 
-Important:
-- Supabase settings were preserved, not tested against the live project.
-- Check Supabase Storage/RLS and form submission in the deployed site before public launch.
-- Check the MSME/affiliation wording against issued certificates before publishing.
+Deploy the static website from this folder using the existing Netlify publish
+folder settings. Keep index.html, app.js, enhancements.js, config.js, styles.css,
+manifest.webmanifest, sw.js and assets/ together.
+
+IMPORTANT: Read IMPLEMENTATION-STATUS-BN.txt before deployment. Student ledger,
+slideshow uploads and template settings are browser-local prototypes, not a
+shared production database. Cashfree live checkout and secure server-side
+payment verification are not enabled. Production Supabase schema/RLS, server
+integration, role enforcement and payment webhooks remain required.
