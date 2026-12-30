@@ -2,6 +2,9 @@
 
 This package retains the V3 website pages, supplied school photographs, homepage hero image, gallery, admission form and navigation structure, and adds a secure-backend integration layer.
 
+## Final role structure (Option 3)
+Four primary role families are Admin, Manager, Teacher and Staff. Specialist identities remain separate: CEO & Managing Director, Cashier, Student, Parent/Guardian, and Social Media & Admission Promotion. See `ROLE-STRUCTURE-AND-RELEASE-STATUS-BN.md` for permission boundaries and deployment limitations.
+
 ## Technology
 - Next.js 15 / React 19 (server routes enabled; no static export)
 - Supabase Auth for login and password management
@@ -19,14 +22,7 @@ This package retains the V3 website pages, supplied school photographs, homepage
 7. Deploy to Vercel or another Node.js host. This is no longer a static-only export because secure backend APIs are required.
 
 ## Temporary demo credentials
-All initial passwords match their IDs. Seed script provisions:
-- `admin@1234` / `admin@1234`
-- `ceo@1234` / `ceo@1234`
-- `cashier@1234` / `cashier@1234`
-- `teacher@1234` / `teacher@1234`
-- `student@1234` / `student@1234`
-- `parents@1234` / `parents@1234`
-- `socialmedia@1234` / `socialmedia@1234`
+All initial passwords match their IDs. Seed script provisions Admin, Manager, Teacher, Staff, CEO, Cashier, Student, Parent and Social Media test accounts. Usernames and passwords are defined in `scripts/seed-demo-users.mjs`.
 
 **Important:** these are publicly guessable demo credentials. Seed them only in a private test project, change them immediately, and never keep them enabled on a public website. The first-login password-change flag is set on every seeded account. Use individual named accounts, strong passwords and MFA for production.
 
@@ -67,3 +63,7 @@ The Social Media role can save and list post drafts. It does not directly publis
 - Confirm payment, privacy, retention, backup and institutional policy requirements.
 
 The ZIP is backend-integration-ready, but it cannot be a live connected production service until the school's own external project credentials and account setup are supplied and configured.
+
+
+## ERP catalogue and implementation status
+The `/erp` route lists the 30 requested modules and filters visibility by the signed-in role permission set. This is a catalogue/navigation foundation, not a claim that all 30 module workflows are operational. The role extension migration is `supabase/migrations/002_role_framework.sql`. Read `ROLE-STRUCTURE-AND-RELEASE-STATUS-BN.md` before deployment.

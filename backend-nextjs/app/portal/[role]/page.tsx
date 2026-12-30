@@ -2,6 +2,8 @@
 import Link from "next/link";
 import {useState} from "react";
 const roles:Record<string,{title:string;desc:string;features:string[]}> = {
+ manager:{title:"Manager Panel",desc:"Institutional operations and academic management.",features:["Admission and student profiles","Student and staff attendance","Fees monitoring and examination","Results, notices, events and leave approvals"]},
+ staff:{title:"Staff Panel",desc:"Assigned department and administrative support workspace.",features:["Assigned department tasks","Permitted student information","Fee receipt assistance when authorized","Own attendance, leave and staff profile"]},
  admin:{title:"Admin Panel",desc:"Super Admin — complete school, website and user administration.",features:["All panels and all student/staff records","Website CMS, navigation content and gallery","Admissions, courses, fees and payment verification","User creation, role permissions and audit logs"]},
  ceo:{title:"CEO & Managing Director",desc:"Institutional management with no website-code or deployment permissions.",features:["Admissions, students, staff and academics","Operational approvals and institutional reports","Finance and payment oversight","Not allowed to edit website code, deployment or core configuration"]},
  cashier:{title:"Cashier Panel",desc:"Finance and fee collection only.",features:["Admission and monthly fee records","Payment review, receipts and accounting","Income, expense and finance reports"]},

@@ -1,5 +1,5 @@
 create extension if not exists pgcrypto;
-create type public.app_role as enum ('admin','ceo','cashier','teacher','student','parents','social_media');
+create type public.app_role as enum ('admin','manager','teacher','staff','ceo','cashier','student','parents','social_media');
 create table public.profiles(
  id uuid primary key references auth.users(id) on delete cascade,
  username text unique not null, display_name text not null, role public.app_role not null,
