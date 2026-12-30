@@ -71,6 +71,7 @@
       cfg.supabaseUrl,
       cfg.supabaseAnonKey
     );
+    window.TAS_SUPABASE = db;
   }
 
   // ---------- NAVIGATION ----------
