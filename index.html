@@ -12,6 +12,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+.hero{background-image:url('assets/school-campus-front-1.png')!important;background-size:cover!important;background-position:center!important}
+.hero::before{background:linear-gradient(100deg,rgba(0,0,0,.12),rgba(0,0,0,.04) 55%,rgba(0,0,0,.02))!important}
+.hero-copy .hero-title,.hero-copy .hero-english,.hero-copy .tota-tagline,.hero-copy .tota-description{color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:1.1px #000!important;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000!important}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -33,7 +40,7 @@
   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
   <div class="navlinks" id="navlinks">
     <a href="#home">Home</a><a href="#about">About</a><a href="#recognition">Administration</a>
-    <a href="#academics">Academics</a><a href="#admission">Admission</a><a href="#students">Students</a>
+    <a href="#academics">Academics</a><a href="#school-classes">Classes</a><a href="#admission">Admission</a><a href="#students">Students</a>
     <a href="#fees">Pay Fees</a><a href="#gallery">Gallery</a><a href="#events">Events</a>
     <a href="#documents">Documents</a><a href="#contact">Contact</a>
   </div>
@@ -121,8 +128,7 @@
 </p>
 
 <h2 class="tota-tagline">
-  <span>Education That Lights Up</span>
-  <span>Rural Bengal</span>
+  <span>Make a Bright Future for Your Child</span>
 </h2>
 
 <p class="tota-description">
@@ -133,7 +139,7 @@
   প্রতিভা, আত্মবিশ্বাস ও নান্দনিক বোধ গড়ে তুলতে
   আমরা প্রতিশ্রুতিবদ্ধ।
 </p>
-    <div class="hero-commitment"><strong>Make a Bright Future for Your Child</strong><span>Creativity today, confidence tomorrow.</span><span>We nurture young artists through imagination, learning and practice.</span></div>
+    <div class="hero-commitment"><strong>Make a Bright Future for Your Child</strong><span>Creativity today, confidence tomorrow.</span><span>We nurture young artists through imagination, learning and practice.</span><span>Every child has the potential to create something extraordinary.</span></div>
 
     <div class="hero-actions">
       <a class="btn gold" href="#admission">ভর্তির আবেদন করুন</a>
@@ -211,7 +217,7 @@
   </div>
 </section>
 
-<section class="section" id="academics"><div class="section-head"><span class="eyebrow">OUR CLASSES</span><h2>School Classes</h2><p>Our school has five active classes and offers quality education with flexible admission not based on age. We place students in classes according to their knowledge level.</p></div><div class="cards three course-cards">
+<section class="section" id="school-classes"><div class="section-head"><span class="eyebrow">OUR CLASSES</span><h2>School Classes</h2><p>Our school has five active classes and offer the twice cost education with flexible admission not based on age. We place student in classes according to their knowledge level.</p></div><div class="cards three course-cards">
 <article class="tile"><img src="assets/school-classroom.png" alt="Three year art course"><h3>3 Years Course</h3><p>Parts: D1, D2, D3</p><p>Duration: 3 Years</p></article>
 <article class="tile"><img src="assets/school-campus-front-1.png" alt="Two year art course"><h3>2 Years Course</h3><p>Parts: A1, A2</p><p>Duration: 2 Years</p></article>
 <article class="tile"><img src="assets/school-campus-front-2.png" alt="One year art course"><h3>1 Year Course</h3><p>Duration: 1 Year</p></article>
@@ -248,7 +254,7 @@
       </header>
       <div class="admission-form-heading">
         <strong>ADMISSION APPLICATION FORM</strong>
-        <label>SESSION: <select name="session" required><option value="2026-2027" selected>26–27</option><option value="2027-2028">27–28</option><option value="2028-2029">28–29</option><option value="2029-2030">29–30</option><option value="2030-2031">30–31</option><option value="2031-2032">31–32</option><option value="2032-2033">32–33</option><option value="2033-2034">33–34</option><option value="2034-2035">34–35</option><option value="2035-2036">35–36</option><option value="2036-2037">36–37</option><option value="2037-2038">37–38</option><option value="2038-2039">38–39</option><option value="2039-2040">39–40</option><option value="2040-2041">40–41</option><option value="2041-2042">41–42</option><option value="2042-2043">42–43</option></select></label>
+        <label>SESSION: <select name="session" required><option value="2026-2027" selected>2026–27</option><option value="2027-2028">2027–28</option><option value="2028-2029">2028–29</option><option value="2029-2030">2029–30</option><option value="2030-2031">2030–31</option><option value="2031-2032">2031–32</option><option value="2032-2033">2032–33</option><option value="2033-2034">2033–34</option><option value="2034-2035">2034–35</option><option value="2035-2036">2035–36</option><option value="2036-2037">2036–37</option><option value="2037-2038">2037–38</option><option value="2038-2039">2038–39</option><option value="2039-2040">2039–40</option><option value="2040-2041">2040–41</option><option value="2041-2042">2041–42</option><option value="2042-2043">2042–43</option></select></label>
         <strong>Application No.: <span id="admissionApplicationNo">Generated after submission</span></strong>
       </div>
 
@@ -272,8 +278,12 @@
       <section class="admission-box">
         <h2>2. EDUCATIONAL INFORMATION</h2>
         <div class="admission-fields two-col">
-          <label>Desired Class of Admission *<input name="desired_class" required></label>
-          <label>Last Class<input name="last_class"></label>
+          <label>Desired Class of Admission *<select name="desired_class" id="desiredClass" required>
+            <option value="">Choose course</option><option>3 Years Course</option><option>2 Years Course</option><option>1 Year Course</option><option>6 Months Course</option><option>Final &amp; Master Art</option><option>Course of Art &amp; Craft</option>
+          </select></label>
+          <label id="coursePartField" class="hidden">Course Selection / Part *<select name="course_part" id="coursePart"><option value="">Choose part</option></select></label>
+          <label id="coursePartAutoField" class="hidden">Course Selection / Part<input name="course_part_auto" id="coursePartAuto" readonly></label>
+          <label>Last Class Name<input name="last_class"></label>
           <label>Last School Name<input name="last_school_name"></label>
         </div>
       </section>
@@ -291,7 +301,7 @@
           <label>Guardian Name<input name="guardian_name"></label>
           <label>Relation with Student<input name="relation"></label>
           <label>Annual Family Income<input name="annual_income" inputmode="numeric"></label>
-          <label>Guardian Is<select name="guardian_is"><option value="">Select guardian</option><option>Father</option><option>Mother</option><option>Other Guardian</option></select></label><label class="span-2">Main Subject / Course *<select name="course" id="admissionCourse" required><option value="">Choose course</option><option value="3 Years Course">3 Years Course</option><option value="2 Years Course">2 Years Course</option><option value="1 Year Course">1 Year Course</option><option value="6 Months Course">6 Months Course</option><option value="Final & Master Art">Final &amp; Master Art</option></select></label><label id="admissionPartWrap" class="hidden">Choose Part *<select name="course_part" id="admissionPart"><option value="">Choose part</option></select></label>
+          <label>Guardian Is<select name="guardian_is"><option value="">Select guardian</option><option>Father</option><option>Mother</option><option>Other Guardian</option></select></label><label class="span-2">Main Subject / Course *<select name="course" id="admissionCourse" required><option value="">Choose course</option><option value="Course of Drawing">Course of Drawing</option><option value="Course of Art & Craft">Course of Art &amp; Craft</option></select></label>
           
         </div>
       </section>
@@ -384,7 +394,7 @@
   <div class="section-head"><span class="eyebrow">MANAGEMENT ACCESS</span><h2>Admin & User Portal</h2><p>অনুমোদিত কর্মীদের জন্য সুরক্ষিত লগইন।</p></div>
   <form id="loginForm" class="form-card compact">
     <label>Login Type<select name="login_type" id="loginType"><option value="management">Management / Staff</option><option value="student">Student</option><option value="parent">Parent</option></select></label>
-    <label>Role<select name="role" id="loginRole"><option>Admin</option><option>Manager</option><option>Teacher</option><option>Staff</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Joint Secretary</option><option>Accounts Manager</option><option>Social Media Handling & Promotion</option><option>Executive Member 1</option><option>Executive Member 2</option><option>Executive Member 3</option></select></label>
+    <label>Role<select name="role" id="loginRole"><option>Admin</option><option>Manager</option><option>Teacher</option><option>Staff</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Joint Secretary</option><option>Account Manager</option><option>Social Media Handling</option><option>Promotion</option><option>Executive Member 1</option><option>Executive Member 2</option><option>Executive Member 3</option></select></label>
     <label>Login ID / Student ID / Roll Number<input name="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
     <button class="btn primary" type="submit">Sign In</button>
     <p class="form-message"><button id="forgotPasswordBtn" class="text-link" type="button">Forgot Password?</button></p>
@@ -407,11 +417,41 @@
     <p id="recoveryPasswordMsg" class="form-message" aria-live="polite"></p>
   </form>
   <form id="firstLoginSetup" class="form-card compact hidden"><h3>Update Demo Login</h3><p>প্রথমবার প্রবেশের পরে নিজের Login ID, Email ও Password সেট করুন।</p><label>Your Name<input name="display_name" required></label><label>Email Address<input name="email" type="email" required></label><label>New Login ID<input name="login_id" required minlength="4"></label><label>New Password<input name="password" type="password" required minlength="8"></label><label>Confirm Password<input name="confirm_password" type="password" required minlength="8"></label><button class="btn primary" type="submit">Save New Login Details</button><p id="setupMsg" class="form-message"></p></form>
-  <div id="signedInPanel" class="form-card hidden"><h3 id="signedInTitle">Signed in</h3><p id="signedInInfo"></p><button id="logoutDemo" class="btn secondary" type="button">Sign Out</button></div>
+  
   <div id="adminArea" class="form-card hidden"><h3>Admin: Recent Submissions</h3><button id="refreshAdmin" class="btn secondary" type="button">Refresh</button><div id="adminResults"></div></div>
 </section>
 
 <section class="section alt hidden" id="studio">
+  <div id="signedInPanel" class="admin-dashboard hidden">
+    <div class="admin-dashboard-head"><h2 id="signedInTitle">Admin Dashboard</h2><div><button id="myProfileBtn" class="btn secondary" type="button">My Profile</button> <button id="logoutDemo" class="btn secondary" type="button">Sign Out / Logout</button></div></div>
+    <p id="signedInInfo"></p>
+    <div id="myProfilePanel" class="form-card hidden">
+      <h3>My Profile</h3>
+      <form id="myProfileForm"><div class="form-grid">
+        <label>Full Name<input name="full_name" required></label>
+        <label>Email Address<input name="email" type="email" required></label>
+        <label>Mobile Number<input name="mobile" type="tel"></label>
+        <label>Change Password (optional)<input name="password" type="password" minlength="12" autocomplete="new-password" placeholder="Leave blank to keep current"></label>
+        <label>Profile Photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      </div><div class="form-actions"><button class="btn primary" type="submit">Update My Profile</button><button id="closeMyProfile" class="btn secondary" type="button">Close</button></div><p id="myProfileMsg" class="form-message"></p></form>
+    </div>
+    <section class="admin-staff-panel"><h3>Management Staff</h3><p>13 Designations · Admin controlled staff profiles</p>
+      <div class="admin-staff-toolbar"><button id="addStaffProfile" class="btn primary" type="button">Add / Edit Staff Profile</button><button id="refreshStaffProfiles" class="btn secondary" type="button">Refresh Staff</button></div>
+      <div id="staffProfileEditor" class="form-card hidden">
+        <form id="staffProfileForm"><input type="hidden" name="id"><div class="form-grid">
+          <label>Designation<select name="designation" required><option>Manager</option><option>Teacher</option><option>Staff</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Joint Secretary</option><option>Account Manager</option><option>Social Media Handling</option><option>Promotion</option><option>Executive Member 1</option><option>Executive Member 2</option><option>Executive Member 3</option></select></label>
+          <label>Full Name<input name="full_name" required></label><label>Login ID<input name="login_id" required></label><label>Email Address<input name="email" type="email"></label>
+          <label>Supabase Auth User UID<input name="auth_user_id" placeholder="Paste the Auth UID from Supabase"></label><label class="checkbox-inline"><input name="active" type="checkbox" checked> Active Login</label><label>Mobile Number<input name="mobile"></label><label>Profile Photo<input name="photo" type="file" accept="image/*"></label>
+          <label class="span-2">Personal Details<textarea name="personal_details" rows="2"></textarea></label></div>
+          <div class="form-actions"><button class="btn primary" type="submit">Save Profile</button><button id="cancelStaffEdit" class="btn secondary" type="button">Cancel</button></div><p id="staffProfileMsg" class="form-message"></p>
+        </form>
+      </div>
+      <div id="staffProfilesList" class="admin-staff-list"></div>
+      <p class="form-message">Password কখনো এখানে দেখা বা সংরক্ষণ করা হয় না। Auth user তৈরি, Login ID/email পরিবর্তন এবং password reset-এর জন্য secure Supabase Edge Function / Admin API প্রয়োজন।</p>
+    </section>
+    
+    <section class="admin-staff-panel"><h3>Student &amp; Document Management Studio</h3><p>Student Entry · Ledger · Document Generator · Template Design · System Settings</p></section>
+  </div>
   <div class="section-head"><span class="eyebrow">ADMINISTRATIVE WORKSPACE</span><h2>Student &amp; Document Management Studio</h2><p>Student database, document templates, preview, PDF and print workspace.</p></div>
   <div class="studio-notice"><b>Important:</b> This ZIP includes a browser-based working prototype. Student records and template settings are stored in this browser only until the Supabase schema and secure server integration are configured. Do not use it as the production student database yet.</div>
   <div class="studio-tabs"><button class="btn primary" data-studio-tab="students">Student Entry &amp; Ledger</button><button class="btn secondary" data-studio-tab="documents">Document Generator</button><button class="btn secondary" data-studio-tab="designer">Template Design</button><button class="btn secondary" data-studio-tab="settings">System Settings</button></div>
@@ -450,7 +490,11 @@
     <div class="designer-layout"><div class="designer-controls form-card"><label>Template<select id="designTemplate"><option value="id">Identity Card</option><option value="admit">Admit Card</option><option value="marksheet">Marksheet</option></select></label><label>Font Family<select id="designFont"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option></select></label><label>Font Size<input id="designFontSize" type="range" min="10" max="24" value="14"></label><label>Primary Colour<input id="designColour" type="color" value="#172b5b"></label><label>Background Colour<input id="designBackground" type="color" value="#ffffff"></label><label>Border Colour<input id="designBorder" type="color" value="#c8d2e3"></label><label>School Logo Upload<input id="designLogo" type="file" accept="image/*"></label><label>Student ID Card Background<input id="idBackgroundUpload" type="file" accept="image/*"></label><label>Admit Card Background<input id="admitBackgroundUpload" type="file" accept="image/*"></label><label>Marksheet Background<input id="marksheetBackgroundUpload" type="file" accept="image/*"></label><label>Principal Signature Upload<input id="principalSignatureUpload" type="file" accept="image/*"></label><label>Secretary Signature Upload<input id="secretarySignatureUpload" type="file" accept="image/*"></label><label>Affiliated / Affiliation Signature Upload<input id="affiliationSignatureUpload" type="file" accept="image/*"></label><label>Hero slideshow image upload<input id="heroImages" type="file" accept="image/*" multiple></label><button class="btn primary" type="button" id="saveDesign">Save Template Settings</button><p class="note">প্রতিটি Document-এর Background আলাদাভাবে Admin আপলোড করতে পারবেন।</p><p id="designMsg" class="form-message"></p></div>
       <div class="designer-preview"><h4>Dynamic Field Palette (drag to preview)</h4><div class="field-palette"><span draggable="true" data-field="Student Name">Student Name</span><span draggable="true" data-field="Student ID">Student ID</span><span draggable="true" data-field="Roll Number">Roll Number</span><span draggable="true" data-field="Course">Course</span><span draggable="true" data-field="Session">Session</span><span draggable="true" data-field="Student Photo">Student Photo</span><span draggable="true" data-field="Registration Number">Registration Number</span></div><div id="designerDrop" class="designer-drop"><b>Drop dynamic fields here</b><p>Logo, text and dynamic field layout preview area.</p><img src="assets/tota-art-school-logo.png" alt="School logo"></div></div></div>
   </div>
-  <div class="studio-panel hidden" id="studio-settings"><h3>System Settings &amp; Role Permissions</h3><div class="form-card" id="adminFeeEditor"><h4>Class Wise Fee Settings (Admin Only)</h4><p>এখানে Admin প্রতিটি কোর্সের চার ধরনের ফি বসাতে ও আপডেট করতে পারবেন।</p><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Course</th><th>New Admission Fee (₹)</th><th>Old Student Admission Fee (₹)</th><th>Monthly Fee (₹)</th><th>Monthly Fee After Discount (₹)</th></tr></thead><tbody id="adminFeeRows"></tbody></table></div><button class="btn primary" type="button" id="saveAdminFees">Save Fee Structure</button><p id="adminFeeMsg" class="form-message"></p></div><div class="form-card"><h4>School Document Upload (Admin Demo)</h4><label>Document Title<input id="schoolDocTitle" placeholder="Registration Certificate / Trade Licence"></label><label>Upload Document<input id="schoolDocFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></label><button class="btn primary" type="button" id="saveSchoolDoc">Save School Document</button><p id="schoolDocMsg" class="form-message"></p><div id="schoolDocList"></div></div><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Role</th><th>Template Design</th><th>Template Catalog</th><th>Student Entry</th><th>Marks Entry</th><th>Document Entry</th><th>System Settings</th></tr></thead><tbody><tr><th>Admin</th><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><th>Manager</th><td>View</td><td>View</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th>Teacher / Staff</th><td>By Admin</td><td>View</td><td>By Admin</td><td>By Admin</td><td>By Admin</td><td>No</td></tr></tbody></table></div><p class="note">Production permissions must be enforced in Supabase Row Level Security and server routes; hiding a button in the browser is not security.</p></div>
+  <div class="studio-panel hidden" id="studio-settings"><h3>System Settings &amp; Role Permissions</h3><section class="admin-staff-panel"><h3>Class Wise Fee Structure — Session 2027–28</h3><p>প্রতিটি Course-এর চারটি Fee Supabase Database-এ সংরক্ষিত হবে।</p>
+      <div id="adminFeeEditor" class="table-wrap"><table><thead><tr><th>Course</th><th>New Admission</th><th>Old Student Admission</th><th>Monthly Fee</th><th>Monthly After Discount</th></tr></thead><tbody id="adminFeeRows"></tbody></table></div>
+      <button id="saveAdminFees" class="btn primary" type="button">Save Fee Structure</button><p id="adminFeeMsg" class="form-message"></p>
+      <p><b>SPECIAL DISCOUNT</b><br>* RS 50 rupees discount applicable if monthly fee is paid between 1st to 10th of the month.</p>
+    </section><div class="form-card"><h4>School Document Upload (Admin Demo)</h4><label>Document Title<input id="schoolDocTitle" placeholder="Registration Certificate / Trade Licence"></label><label>Upload Document<input id="schoolDocFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></label><button class="btn primary" type="button" id="saveSchoolDoc">Save School Document</button><p id="schoolDocMsg" class="form-message"></p><div id="schoolDocList"></div></div><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Role</th><th>Template Design</th><th>Template Catalog</th><th>Student Entry</th><th>Marks Entry</th><th>Document Entry</th><th>System Settings</th></tr></thead><tbody><tr><th>Admin</th><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><th>Manager</th><td>View</td><td>View</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th>Teacher / Staff</th><td>By Admin</td><td>View</td><td>By Admin</td><td>By Admin</td><td>By Admin</td><td>No</td></tr></tbody></table></div><p class="note">Production permissions must be enforced in Supabase Row Level Security and server routes; hiding a button in the browser is not security.</p></div>
 </section>
 
 <section class="section" id="location">
