@@ -673,22 +673,3 @@ body.route-mode main>section{display:none}body.route-mode main>section.route-act
 .fee-structure{margin:20px 0 30px;padding:20px;background:#f3f6fb;border:1px solid #c9d2e2;border-radius:16px;color:#17213b}.fee-structure h3{margin-top:0}.fee-discount{margin:16px 0 0;padding:14px;background:#fff1c9;border:1px solid #d7a92e;border-radius:10px;font-weight:800;color:#513900}
 #publicFeeTable td,#publicFeeTable th{white-space:normal;min-width:130px}
 .fee-input-label{display:flex;flex-direction:column;gap:5px;min-width:125px}.fee-input-label span{font-size:12px}.fee-input-label input{width:100%;min-width:90px;padding:8px;border:1px solid #aab5c7;border-radius:7px}
-
-/* Admin dashboard layout and responsive controls */
-.admin-dashboard{background:#f4f7fc;border:1px solid #cbd5e1;border-radius:18px;padding:22px;margin:0 0 28px;color:#17213b}
-.admin-dashboard-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.admin-dashboard-head h2{margin:0;font-size:clamp(24px,3vw,34px)}
-.admin-staff-panel{background:#fff;border:1px solid #d8e0ec;border-radius:14px;padding:18px;margin:18px 0}
-.admin-staff-panel h3{margin-top:0}
-.admin-staff-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.admin-staff-list{overflow-x:auto;margin:14px 0}
-.admin-staff-list table,.admin-staff-panel table{width:100%;border-collapse:collapse;min-width:720px}
-.admin-staff-list th,.admin-staff-list td,.admin-staff-panel th,.admin-staff-panel td{padding:9px;border:1px solid #dbe2ec;text-align:left;vertical-align:middle}
-.admin-staff-list th,.admin-staff-panel th{background:#eef3fa}
-.staff-thumb{width:48px;height:48px;object-fit:cover;border-radius:50%}
-#adminFeeRows input{width:112px;max-width:100%;padding:7px;border:1px solid #aab5c7;border-radius:7px}
-#staffProfileEditor{margin:16px 0}
-.hero{background-image:url('assets/school-campus-front-1.png')!important;background-size:cover!important;background-position:center!important}
-.hero::before{background:linear-gradient(100deg,rgba(0,0,0,.12),rgba(0,0,0,.04) 55%,rgba(0,0,0,.02))!important}
-.hero-copy .hero-title,.hero-copy .hero-english,.hero-copy .tota-tagline,.hero-copy .tota-description,.hero-copy .hero-commitment{color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:1.1px #000!important;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000!important}
-.hero-copy .tota-tagline span{display:block}

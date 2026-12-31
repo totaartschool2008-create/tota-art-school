@@ -73,27 +73,10 @@ UPDATE v6 – ADMISSION / ADMIN STUDIO / STUDENT FLOW
 - Manager / Teacher / Staff and Student / Parent accounts in this static ZIP remain browser-local demo credentials. They do not have secure email-based password reset; contact the school administrator to reset/re-provision them. Do not use this demo login for real student data.
 - Checks performed: JavaScript syntax check passed for app.js and enhancements.js; HTML parser check passed. No live Supabase credentials or deployed-site end-to-end login test was available, so email delivery and actual login are not claimed as verified.
 
-
---- UPDATE v8 — ADMIN DASHBOARD / STAFF / ADMISSION / FEES (2026-12-31) ---
-Applied in source package:
-- Admin success now opens the Admin Dashboard directly; the intermediate Studio button step is removed.
-- Dashboard contains Management Staff first, followed by Student & Document Management Studio. My Profile controls are included.
-- Added the 13 requested staff designations and database-backed management profile metadata editor.
-- Staff login no longer seeds browser-local default management passwords. Staff authentication uses Supabase Auth and requires a linked active management_profiles row.
-- Added Class Wise Fee Structure editor for Session 2027–28 backed by class_fee_structure.
-- Admission form now includes all 17 sessions, fixed Indian nationality, six desired-class options, conditional D1/D2/D3 and A1/A2 parts, separate last class/school fields, and Drawing / Art & Craft subject choices.
-- Added migration 003 for user_roles, management_profiles, class_fee_structure, admission_enquiries and admission/profile Storage buckets + RLS policies.
-- Added setup guide and Next.js environment-variable example.
-
-Checks:
-- Node syntax checks: app.js, enhancements.js, fee-structure.js PASS.
-- HTML duplicate-ID check PASS.
-- Local static asset reference check PASS.
-- Admission session option count: 17; management designations: 13.
-- Live Supabase migration/auth/storage, real staff account provisioning, password reset email, browser end-to-end test and Netlify deployment were NOT run.
-
-Remaining production work:
-- Staff Auth users must be provisioned in Supabase Auth and linked to their profile Auth UID; email/Login ID synchronization and Staff password reset still use Supabase Auth Admin workflow, not a custom in-dashboard Edge Function.
-- Student Ledger, Document Generator, Template Design and System Settings retain browser-local prototype parts and are not yet a complete central secure student database.
-- Apply migration 003 and test against the actual Supabase project before public deployment.
-- Staff profile rows now include an Admin-triggered Supabase password-reset email request; Redirect URLs must be allow-listed in Supabase.
+UPDATE 2026-12-31 — HERO + 13 MANAGEMENT AUTH FOUNDATION
+- Homepage hero typography and contrast updated with responsive desktop/mobile sizing.
+- The 13 Management designations now use Supabase Auth sign-in and active role-row verification; browser-local demo credentials for Management have been removed.
+- Admin/Super Admin dashboard includes a Management account creation form backed by the `manage-management-user` Supabase Edge Function.
+- Added `supabase/migrations/003_management_auth_13_roles.sql` and Edge Function source.
+- IMPORTANT: SQL migration and Edge Function must be deployed in the user's Supabase project. The 13 real accounts must then be created by Admin. Live Supabase/Netlify authentication and email delivery have not been tested from this build environment.
+- Individual module-level permission matrix, account edit/deactivation, and full staff operational dashboards remain future work; do not treat these as complete.

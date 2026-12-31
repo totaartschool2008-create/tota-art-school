@@ -71,7 +71,7 @@
   // =====================================================
 
   const routeIds = [
-    "home", "about", "recognition", "academics", "school-classes", "admission",
+    "home", "about", "recognition", "academics", "admission",
     "students", "fees", "gallery", "events", "documents",
     "studio", "portal", "location", "contact"
   ];
@@ -80,13 +80,12 @@
 
   // This remains false until Supabase confirms the Admin session.
   let adminSessionVerified = false;
-  let staffSessionVerified = false;
 
   function showRoute(id, update = true) {
     if (!routeIds.includes(id)) id = "home";
 
     // Admin Studio is blocked until the real Supabase session is verified.
-    if (id === "studio" && !adminSessionVerified && !staffSessionVerified) {
+    if (id === "studio" && !adminSessionVerified) {
       id = "portal";
     }
 
@@ -200,29 +199,13 @@
     select.required = parts.length > 0;
   }
 
-  const desiredCourse = $("#desiredClass");
-  const coursePartField = $("#coursePartField");
-  const coursePart = $("#coursePart");
-  const coursePartAutoField = $("#coursePartAutoField");
-  const coursePartAuto = $("#coursePartAuto");
-  function updateAdmissionCoursePart() {
-    const value = desiredCourse?.value || "";
-    const parts = value === "3 Years Course" ? ["D1","D2","D3"]
-      : value === "2 Years Course" ? ["A1","A2"] : [];
-    const autoValue = value === "1 Year Course" ? "1 Year"
-      : value === "6 Months Course" ? "6 Months"
-      : value === "Final & Master Art" ? "Final & Master Level" : "";
-    if (coursePart) {
-      coursePart.innerHTML = '<option value="">Choose part</option>' + parts.map(p => `<option value="${p}">${p}</option>`).join("");
-      coursePart.required = parts.length > 0;
-      coursePart.value = "";
-    }
-    if (coursePartField) coursePartField.classList.toggle("hidden", !parts.length);
-    if (coursePartAuto) coursePartAuto.value = autoValue;
-    if (coursePartAutoField) coursePartAutoField.classList.toggle("hidden", !autoValue);
-  }
-  desiredCourse?.addEventListener("change", updateAdmissionCoursePart);
-  updateAdmissionCoursePart();
+  const ac = $("#admissionCourse");
+  const apw = $("#admissionPartWrap");
+  const ap = $("#admissionPart");
+
+  ac?.addEventListener("change", () =>
+    setParts(ac.value, apw, ap)
+  );
 
   const lc = $("#ledgerCourse");
   const lp = $("#ledgerPart");
@@ -244,6 +227,23 @@
     )
   );
 
+  function syncAdmissionClass() {
+    const desired = $("#admissionForm [name=desired_class]");
+
+    if (desired && ac) {
+      desired.value =
+        ac.value + (ap?.value ? " / " + ap.value : "");
+    }
+  }
+
+  ac?.addEventListener("change", syncAdmissionClass);
+  ap?.addEventListener("change", syncAdmissionClass);
+
+  $("#admissionForm")?.addEventListener(
+    "submit",
+    syncAdmissionClass,
+    true
+  );
 
 
   // =====================================================
@@ -1077,10 +1077,19 @@
   // =====================================================
 
   const roleNames = [
-    "Admin","Manager","Teacher","Staff","President","Vice President","Secretary",
-    "Joint Secretary","Account Manager","Social Media Handling","Promotion",
-    "Executive Member 1","Executive Member 2","Executive Member 3"
+    "Admin", "Manager", "Teacher", "Staff", "President", "Vice President",
+    "Secretary", "Joint Secretary", "Account Manager", "Social Media Handling",
+    "Promotion", "Executive Member 1", "Executive Member 2", "Executive Member 3"
   ];
+
+  const managementRoleSlugs = {
+    "Manager": "manager", "Teacher": "teacher", "Staff": "staff",
+    "President": "president", "Vice President": "vice_president",
+    "Secretary": "secretary", "Joint Secretary": "joint_secretary",
+    "Account Manager": "account_manager", "Social Media Handling": "social_media_handling",
+    "Promotion": "promotion", "Executive Member 1": "executive_member_1",
+    "Executive Member 2": "executive_member_2", "Executive Member 3": "executive_member_3"
+  };
 
   const demoUsersKey = "tas_demo_login_users_v2";
 
@@ -1096,14 +1105,8 @@
     localStorage.setItem(demoUsersKey, JSON.stringify(users));
   }
 
-  function seedUsers() {
-    // Legacy browser-stored management credentials are intentionally disabled.
-    const users = readUsers();
-    Object.keys(users).filter(key => key.startsWith("management:")).forEach(key => delete users[key]);
-    writeUsers(users);
-  }
-
-  seedUsers();
+  // Management accounts are NEVER seeded in browser Local Storage.
+  // All 13 Management designations authenticate only through Supabase Auth.
 
 
   // =====================================================
@@ -1250,116 +1253,52 @@
 
   function clearAdminSession() {
     adminSessionVerified = false;
-    staffSessionVerified = false;
 
     localStorage.removeItem(sessionKey);
 
     $("#signedInPanel")?.classList.add("hidden");
+    $("#managementAdminControls")?.classList.add("hidden");
+    $("#loginForm")?.classList.remove("hidden");
     $("#studio")?.classList.add("hidden");
     $("#openAdminStudio")?.classList.add("hidden");
   }
 
   function showAdminDashboard(active, validRole) {
     const actualRole = validRole.role;
-    const displayName = validRole.full_name || active.display_name || active.login_id || "Admin";
-    $("#signedInTitle").textContent = actualRole === "super_admin" ? "Admin Dashboard — Super Admin" : "Admin Dashboard";
-    $("#signedInInfo").textContent = "Signed in as " + displayName + ".";
+    const displayName =
+      validRole.full_name ||
+      active.display_name ||
+      active.login_id ||
+      "Admin";
+
+    $("#signedInTitle").textContent =
+      actualRole === "super_admin"
+        ? "Super Admin Dashboard"
+        : "Admin Dashboard";
+
+    $("#signedInInfo").textContent =
+      "Signed in as " + displayName + ".";
+
     $("#signedInPanel")?.classList.remove("hidden");
-    $("#signedInPanel")?.querySelectorAll(".admin-staff-panel").forEach(panel=>panel.classList.remove("hidden"));
-    $("#studio .section-head, #studio .studio-notice, #studio .studio-tabs, #studio .studio-panel").forEach(el=>el.classList.remove("hidden"));
+    $("#loginForm")?.classList.add("hidden");
+    $("#managementAdminControls")?.classList.remove("hidden");
     $("#studio")?.classList.remove("hidden");
-    $("#adminArea")?.classList.remove("hidden");
-    staffSessionVerified = false;
-    showRoute("studio", true);
-    loadManagementProfiles();
-    loadAdminFees();
-  }
 
-  const managementDesignations = [
-    "Manager","Teacher","Staff","President","Vice President","Secretary",
-    "Joint Secretary","Account Manager","Social Media Handling","Promotion",
-    "Executive Member 1","Executive Member 2","Executive Member 3"
-  ];
-  async function loadManagementProfiles() {
-    const box = $("#staffProfilesList"); if (!box) return;
-    const db = window.TAS_SUPABASE;
-    if (!db || !adminSessionVerified) { box.innerHTML = "<p>Admin verification required.</p>"; return; }
-    box.textContent = "Loading management staff…";
-    const {data,error} = await db.from("management_profiles").select("*").order("designation");
-    if (error) { box.innerHTML = `<p>Profile table unavailable: ${esc(error.message)}. Apply migration 003.</p>`; return; }
-    const rows=data||[];
-    box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Photo</th><th>Designation</th><th>Name</th><th>Login ID</th><th>Email</th><th>Mobile</th><th>Action</th></tr></thead><tbody>${managementDesignations.map(role=>{const p=rows.find(x=>x.designation===role);return `<tr><td>${p?.photo_url?`<img class="staff-thumb" src="${esc(p.photo_url)}" alt="">`:"—"}</td><td>${esc(role)}</td><td>${esc(p?.full_name||"Not added")}</td><td>${esc(p?.login_id||"—")}</td><td>${esc(p?.email||"—")}</td><td>${esc(p?.mobile||"—")}</td><td><button class="btn secondary" type="button" data-edit-staff="${esc(p?.id||"")}" data-role="${esc(role)}">Edit</button> ${p?.email?`<button class="btn secondary" type="button" data-reset-staff="${esc(p.email)}">Reset Password</button>`:""}</td></tr>`}).join("")}</tbody></table></div>`;
-    box.querySelectorAll("[data-reset-staff]").forEach(btn=>btn.addEventListener("click",async()=>{
-      const email=btn.dataset.resetStaff;
-      if(!email||!window.confirm("Send a Supabase password-reset email to "+email+"?"))return;
-      const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
-      $("#staffProfileMsg").textContent=error?"Reset email failed: "+error.message:"Password reset email requested for "+email+".";
-    }));
-    box.querySelectorAll("[data-edit-staff]").forEach(btn=>btn.addEventListener("click",()=>{
-      const p=rows.find(x=>x.id===btn.dataset.editStaff)||{designation:btn.dataset.role};
-      const form=$("#staffProfileForm"); form.reset(); form.elements.id.value=p.id||"";
-      ["designation","full_name","login_id","email","mobile","personal_details","auth_user_id"].forEach(k=>{if(form.elements[k])form.elements[k].value=p[k]||""});
-      if(form.elements.active)form.elements.active.checked=p.active!==false;
-      $("#staffProfileEditor")?.classList.remove("hidden");
-    }));
-  }
-  $("#addStaffProfile")?.addEventListener("click",()=>{$("#staffProfileForm")?.reset();$("#staffProfileForm").elements.id.value="";$("#staffProfileEditor")?.classList.remove("hidden")});
-  $("#cancelStaffEdit")?.addEventListener("click",()=>$("#staffProfileEditor")?.classList.add("hidden"));
-  $("#refreshStaffProfiles")?.addEventListener("click",loadManagementProfiles);
-  $("#staffProfileForm")?.addEventListener("submit",async event=>{
-    event.preventDefault(); if(!adminSessionVerified)return;
-    const db=window.TAS_SUPABASE, form=event.currentTarget, fd=new FormData(form);
-    const payload={designation:String(fd.get("designation")||""),full_name:String(fd.get("full_name")||"").trim(),login_id:String(fd.get("login_id")||"").trim(),email:String(fd.get("email")||"").trim()||null,auth_user_id:String(fd.get("auth_user_id")||"").trim()||null,active:fd.has("active"),mobile:String(fd.get("mobile")||"").trim()||null,personal_details:String(fd.get("personal_details")||"").trim()||null,updated_at:new Date().toISOString()};
-    const msg=$("#staffProfileMsg"),btn=form.querySelector('[type="submit"]');btn.disabled=true;
-    try{
-      const photo=fd.get("photo");
-      if(photo&&photo.size){const safeName=`${crypto.randomUUID()}.${(photo.name.split(".").pop()||"jpg").toLowerCase()}`;const {error:upErr}=await db.storage.from("management-profiles").upload(safeName,photo,{upsert:true,contentType:photo.type});if(upErr)throw upErr;payload.photo_url=db.storage.from("management-profiles").getPublicUrl(safeName).data.publicUrl;}
-      const id=String(fd.get("id")||"");
-      const result=id?await db.from("management_profiles").update(payload).eq("id",id):await db.from("management_profiles").upsert(payload,{onConflict:"designation"});
-      if(result.error)throw result.error;
-      msg.textContent="Profile saved. Auth account/password changes require the secure Supabase Auth admin workflow; passwords are never stored or displayed here.";
-      $("#staffProfileEditor")?.classList.add("hidden");await loadManagementProfiles();
-    }catch(error){msg.textContent="Save failed: "+(error.message||"Unknown error")}finally{btn.disabled=false}
-  });
-  $("#myProfileBtn")?.addEventListener("click",async()=>{
-    const db=window.TAS_SUPABASE,form=$("#myProfileForm");if(!db||!form)return;
-    const {data}=await db.auth.getUser();const user=data?.user;if(!user)return;
-    form.elements.full_name.value=user.user_metadata?.full_name||"";
-    form.elements.email.value=user.email||"";
-    form.elements.mobile.value=user.user_metadata?.mobile||"";
-    form.elements.password.value="";
-    $("#myProfilePanel")?.classList.remove("hidden");
-    $("#myProfilePanel")?.scrollIntoView({behavior:"smooth",block:"center"});
-  });
-  $("#closeMyProfile")?.addEventListener("click",()=>$("#myProfilePanel")?.classList.add("hidden"));
-  $("#myProfileForm")?.addEventListener("submit",async event=>{
-    event.preventDefault();const db=window.TAS_SUPABASE,form=event.currentTarget,fd=new FormData(form);
-    const update={data:{full_name:String(fd.get("full_name")||"").trim(),mobile:String(fd.get("mobile")||"").trim()}};
-    const email=String(fd.get("email")||"").trim(),password=String(fd.get("password")||"");
-    if(email)update.email=email;if(password)update.password=password;
-    const msg=$("#myProfileMsg"),btn=form.querySelector('[type="submit"]');btn.disabled=true;
-    try{
-      const photo=fd.get("photo");
-      if(photo&&photo.size){const fileName=`admin-${crypto.randomUUID()}.${(photo.name.split(".").pop()||"jpg").toLowerCase()}`;const {error:upErr}=await db.storage.from("management-profiles").upload(fileName,photo,{upsert:true,contentType:photo.type});if(upErr)throw upErr;update.data.photo_url=db.storage.from("management-profiles").getPublicUrl(fileName).data.publicUrl;}
-      const {error}=await db.auth.updateUser(update);if(error)throw error;
-      msg.textContent=email!==((await db.auth.getUser()).data.user?.email||"")?"Update submitted. Confirm the new email from your inbox.":"Profile updated. Password is managed securely by Supabase Auth.";
-    }catch(error){msg.textContent="Update failed: "+(error.message||"Try again.")}finally{btn.disabled=false;form.elements.password.value=""}
-  });
+    let link = $("#openAdminStudio");
 
-  const feeCourses=["3 Years Course","2 Years Course","1 Year Course","6 Months Course","Final & Master Art"];
-  async function loadAdminFees(){
-    const tbody=$("#adminFeeRows"),db=window.TAS_SUPABASE;if(!tbody||!db||!adminSessionVerified)return;
-    const {data,error}=await db.from("class_fee_structure").select("*").eq("session","2027-28");
-    if(error){$("#adminFeeMsg").textContent="Fee table unavailable: "+error.message;return}
-    tbody.innerHTML=feeCourses.map(course=>{const r=(data||[]).find(x=>x.course===course)||{};return `<tr><td>${esc(course)}</td>${["new_admission_fee","old_student_admission_fee","monthly_fee","monthly_after_discount"].map(f=>`<td><input type="number" min="0" step="0.01" data-fee-course="${esc(course)}" data-fee-field="${f}" value="${r[f]??""}"></td>`).join("")}</tr>`}).join("");
+    if (!link) {
+      link = document.createElement("a");
+      link.id = "openAdminStudio";
+      link.className = "btn primary";
+      link.href = "#studio";
+      link.textContent =
+        "Open Student & Document Management Studio";
+
+      $("#signedInPanel")?.append(link);
+    }
+
+    link.classList.remove("hidden");
   }
-  $("#saveAdminFees")?.addEventListener("click",async()=>{
-    const db=window.TAS_SUPABASE;if(!db||!adminSessionVerified)return;
-    const rows=feeCourses.map(course=>{const row={session:"2027-28",course};$("#adminFeeRows")?.querySelectorAll("[data-fee-course]").forEach(input=>{if(input.dataset.feeCourse===course)row[input.dataset.feeField]=input.value===""?null:Number(input.value)});return row});
-    const {error}=await db.from("class_fee_structure").upsert(rows,{onConflict:"session,course"});
-    $("#adminFeeMsg").textContent=error?"Save failed: "+error.message:"Fee structure saved successfully.";
-    if(!error)window.dispatchEvent(new Event("tas:fees-updated"));
-  });
 
 
   // Verify the real Supabase session and active Admin role.
@@ -1597,34 +1536,60 @@
     }
 
 
-    // Management staff must authenticate with Supabase; no browser-local password fallback.
+    // ===================================================
+    // MANAGEMENT STAFF: Supabase Auth + database role check
+    // ===================================================
     if (type === "management") {
+      const expectedRole = managementRoleSlugs[role];
       const db = window.TAS_SUPABASE;
-      if (!db) { $("#loginMsg").textContent = "Secure staff login requires Supabase. Check config.js."; return; }
+      if (!expectedRole) {
+        setMessage("#loginMsg", "Please select one of the 13 Management designations.");
+        return;
+      }
+      if (!db) {
+        setMessage("#loginMsg", "Supabase is not connected. Management demo login is disabled for security.");
+        return;
+      }
+      setMessage("#loginMsg", "Verifying Management account with Supabase...");
       try {
-        const {data,error} = await db.auth.signInWithPassword({email:loginId,password});
-        if (error || !data?.user) { $("#loginMsg").textContent = "Staff login failed. Enter the registered email and password."; return; }
-        const {data:profile,error:profileError} = await db.from("management_profiles").select("id,designation,full_name,active").eq("auth_user_id",data.user.id).eq("designation",role).maybeSingle();
-        if (profileError || !profile || profile.active === false) {
-          await db.auth.signOut();
-          $("#loginMsg").textContent = "Access denied. This Supabase user is not linked to an active profile for the selected designation.";
+        const { data, error } = await db.auth.signInWithPassword({ email: loginId, password });
+        if (error || !data?.user) {
+          setMessage("#loginMsg", "Login failed. Check your registered email and password.");
           return;
         }
-        const staffSession={type:"management",role,auth_type:"supabase",login_id:loginId,display_name:profile.full_name};
-        localStorage.setItem(sessionKey,JSON.stringify(staffSession));
-        staffSessionVerified=true;
-        $("#signedInPanel")?.querySelectorAll(".admin-staff-panel").forEach(panel=>panel.classList.add("hidden"));
-        $("#signedInTitle").textContent=role+" Workspace";
-        $("#signedInInfo").textContent="Signed in as "+profile.full_name+".";
-        $("#signedInPanel")?.classList.remove("hidden");
-        $("#studio .section-head, #studio .studio-notice, #studio .studio-tabs, #studio .studio-panel").forEach(el=>el.classList.add("hidden"));
-        showRoute("studio",true);
+        const { data: rows, error: roleError } = await db.from("user_roles")
+          .select("role, active, full_name, force_password_change")
+          .eq("user_id", data.user.id).eq("active", true);
+        if (roleError) throw roleError;
+        const validRole = (rows || []).find(row => row.active === true && row.role === expectedRole);
+        if (!validRole) {
+          await db.auth.signOut();
+          setMessage("#loginMsg", "Access denied: this account is not active for the selected designation.");
+          return;
+        }
+        const session = { type: "management", role, actual_role: expectedRole, auth_type: "supabase", login_id: data.user.email, display_name: validRole.full_name || data.user.email };
+        localStorage.setItem(sessionKey, JSON.stringify(session));
+        // Staff members are authenticated but are not Admins; keep the Admin-only
+        // Student & Document Studio route locked.
+        adminSessionVerified = false;
+        const panel = $("#signedInPanel");
+        $("#signedInTitle").textContent = role + " Dashboard";
+        $("#signedInInfo").textContent = "Signed in as " + session.display_name + ". Your access is limited to permissions assigned to this designation.";
+        panel?.classList.remove("hidden");
+        $("#studio")?.classList.add("hidden");
+        $("#managementAdminControls")?.classList.add("hidden");
+        loginForm?.classList.add("hidden");
+        setMessage("#loginMsg", "Management login successful.");
         return;
-      } catch(error) { $("#loginMsg").textContent="Staff login error: "+(error.message||"Try again."); return; }
+      } catch (err) {
+        await db.auth.signOut();
+        setMessage("#loginMsg", "Management login verification failed: " + (err.message || "Unknown error"));
+        return;
+      }
     }
 
     // ===================================================
-    // OTHER MANAGEMENT / STUDENT / PARENT DEMO LOGIN
+    // STUDENT / PARENT legacy flow (kept separate)
     // ===================================================
 
     const users = readUsers();
@@ -1830,6 +1795,50 @@
   });
 
 
+  // Admin-only secure account provisioning via Supabase Edge Function.
+  $("#createManagementUserForm")?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const msg = $("#createManagementUserMsg");
+    const active = (() => { try { return JSON.parse(localStorage.getItem(sessionKey) || "null"); } catch { return null; } })();
+    if (!active || active.auth_type !== "supabase" || !["admin", "super_admin"].includes(active.actual_role)) {
+      if (msg) msg.textContent = "Only an authenticated Admin or Super Admin can create Management accounts.";
+      return;
+    }
+    const values = Object.fromEntries(new FormData(form));
+    const db = window.TAS_SUPABASE;
+    if (!db) { if (msg) msg.textContent = "Supabase connection unavailable."; return; }
+    if (msg) msg.textContent = "Creating account securely...";
+    const { data, error } = await db.functions.invoke("manage-management-user", { body: { action: "create", ...values } });
+    if (error || data?.error) { if (msg) msg.textContent = "Account creation failed: " + (data?.error || error?.message || "Unknown error"); return; }
+    if (msg) msg.textContent = "Account created. Ask the member to sign in with the supplied email and temporary password, then change it.";
+    form.reset();
+  });
+
+  // Restore an authenticated Management member dashboard after page refresh.
+  async function restoreManagementDashboard() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(sessionKey) || "null"); } catch {}
+    if (!saved || saved.auth_type !== "supabase" || saved.role === "Admin") return;
+    const db = window.TAS_SUPABASE;
+    if (!db) return;
+    const { data: sessionData } = await db.auth.getSession();
+    const user = sessionData?.session?.user;
+    if (!user) { clearAdminSession(); return; }
+    const { data: rows, error } = await db.from("user_roles").select("role,active,full_name")
+      .eq("user_id", user.id).eq("active", true);
+    if (error) { console.error("Management session restore failed", error); return; }
+    const row = (rows || []).find(item => item.role === saved.actual_role && item.active);
+    if (!row) { await db.auth.signOut(); clearAdminSession(); return; }
+    $("#signedInTitle").textContent = saved.role + " Dashboard";
+    $("#signedInInfo").textContent = "Signed in as " + (row.full_name || saved.display_name || user.email) + ".";
+    $("#signedInPanel")?.classList.remove("hidden");
+    $("#loginForm")?.classList.add("hidden");
+    $("#managementAdminControls")?.classList.add("hidden");
+    $("#studio")?.classList.add("hidden");
+  }
+  restoreManagementDashboard();
+
   // =====================================================
   // LOGOUT
   // =====================================================
@@ -1856,11 +1865,12 @@
     }
 
     adminSessionVerified = false;
-    staffSessionVerified = false;
 
     localStorage.removeItem(sessionKey);
 
     $("#signedInPanel")?.classList.add("hidden");
+    $("#managementAdminControls")?.classList.add("hidden");
+    $("#loginForm")?.classList.remove("hidden");
     $("#studio")?.classList.add("hidden");
     $("#openAdminStudio")?.classList.add("hidden");
 

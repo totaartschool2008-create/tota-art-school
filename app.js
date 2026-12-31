@@ -417,7 +417,6 @@
         relation: d.relation || null,
         annual_income: d.annual_income || null,
         course: d.course || null,
-        course_part: d.course_part || d.course_part_auto || null,
         photo_path: photoPath,
         signature_path: guardianSignaturePath,
         guardian_signature_path: guardianSignaturePath,
@@ -468,7 +467,7 @@
         annual_income: d.annual_income || "",
         guardian_email: d.guardian_email || "",
         course: d.course || "",
-        course_part: d.course_part || d.course_part_auto || "",
+        course_part: d.course_part || "",
         photoData: studentPhotoData,
         created_at: new Date().toISOString()
       };

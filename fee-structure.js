@@ -1,14 +1,11 @@
 (()=>{'use strict';
 const courses=['3 Years Course','2 Years Course','1 Year Course','6 Months Course','Final & Master Art'];
-const money=v=>v===null||v===undefined?'—':'₹ '+Number(v).toLocaleString('en-IN');
-async function render(){
- const body=document.querySelector('#publicFeeTable tbody'); if(!body)return;
- const db=window.TAS_SUPABASE;
- if(!db){body.innerHTML=courses.map(c=>`<tr><th>${c}</th><td>Contact office</td><td>Contact office</td><td>Contact office</td><td>Contact office</td></tr>`).join('');return;}
- const {data,error}=await db.from('class_fee_structure').select('*').eq('session','2027-28');
- if(error){body.innerHTML=courses.map(c=>`<tr><th>${c}</th><td colspan="4">Fee details unavailable — contact school office.</td></tr>`).join('');return;}
- body.innerHTML=courses.map(c=>{const r=(data||[]).find(x=>x.course===c)||{};return `<tr><th>${c}</th><td>${money(r.new_admission_fee)}</td><td>${money(r.old_student_admission_fee)}</td><td>${money(r.monthly_fee)}</td><td>${money(r.monthly_after_discount)}</td></tr>`}).join('');
-}
-document.addEventListener('DOMContentLoaded',render);
-window.addEventListener('tas:fees-updated',render);
+const key='tas_admin_fee_structure_2027_28';
+const blank=()=>courses.map(course=>({course,newAdmission:'',oldAdmission:'',monthly:'',discounted:''}));
+function read(){try{const x=JSON.parse(localStorage.getItem(key));return Array.isArray(x)?courses.map(c=>x.find(r=>r.course===c)||{course:c,newAdmission:'',oldAdmission:'',monthly:'',discounted:''}):blank()}catch{return blank()}}
+function money(v){return v===''||v==null?'—':'₹ '+Number(v).toLocaleString('en-IN')}
+function renderPublic(){const body=document.querySelector('#publicFeeTable tbody');if(!body)return;body.innerHTML=read().map(r=>`<tr><th>${r.course}</th><td>${money(r.newAdmission)}</td><td>${money(r.oldAdmission)}</td><td>${money(r.monthly)}</td><td>${money(r.discounted)}</td></tr>`).join('')}
+function renderAdmin(){const body=document.getElementById('adminFeeRows');if(!body)return;body.innerHTML=read().map((r,i)=>`<tr><th>${r.course}</th>${[['newAdmission','New admission'],['oldAdmission','Old student'],['monthly','Monthly'],['discounted','After discount']].map(([k,label])=>`<td><label class="fee-input-label"><span>${label}</span><input type="number" min="0" step="1" data-row="${i}" data-key="${k}" value="${r[k]??''}" placeholder="₹"></label></td>`).join('')}</tr>`).join('')}
+document.addEventListener('DOMContentLoaded',()=>{renderPublic();renderAdmin();const save=document.getElementById('saveAdminFees');save?.addEventListener('click',()=>{const data=read();document.querySelectorAll('#adminFeeRows input[data-row]').forEach(el=>{data[Number(el.dataset.row)][el.dataset.key]=el.value.trim()});localStorage.setItem(key,JSON.stringify(data));renderPublic();const msg=document.getElementById('adminFeeMsg');if(msg)msg.textContent='Fee structure saved in this browser and public table updated.'});
+const course=document.getElementById('admissionCourse'),wrap=document.getElementById('admissionPartWrap'),part=document.getElementById('admissionPart');function sync(){if(!course||!wrap||!part)return;const val=course.value;const parts=val==='3 Years Course'?['D1','D2','D3']:val==='2 Years Course'?['A1','A2']:[];wrap.classList.toggle('hidden',!parts.length);part.required=!!parts.length;part.innerHTML='<option value="">Choose part</option>'+parts.map(x=>`<option>${x}</option>`).join('');}course?.addEventListener('change',sync);sync();});
 })();
