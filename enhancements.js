@@ -93,24 +93,294 @@
   $("#printStudioDoc")?.addEventListener("click",()=>{const el=$("#documentPreview .tas-generated-doc");if(!el){alert("Generate the document preview first.");return;}const w=window.open("","_blank");if(!w){alert("Allow pop-ups to print the document.");return;}const printableHtml=el.outerHTML.replace('src="assets/tota-art-school-logo.png"',`src="${new URL("assets/tota-art-school-logo.png",window.location.href).href}"`);w.document.write(`<!doctype html><html><head><title>Tota Art School Document</title><style>@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;font-family:Arial}.tas-generated-doc{width:190mm;min-height:277mm;padding:12mm;border:2px solid #c8d2e3;background-size:cover;background-position:center;color:#18233d}.generated-head{display:grid;grid-template-columns:25mm 1fr 25mm;gap:4mm;align-items:center;border-bottom:3px solid #172b5b;padding-bottom:5mm}.generated-head img{max-width:25mm;max-height:25mm;object-fit:contain}.generated-head h2{text-align:center;font-size:16pt}.doc-kind{text-align:center;margin:8mm 0;padding:3mm;background:#172b5b;color:#fff;font-weight:bold}.generated-fields{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.generated-fields p{border-bottom:1px solid #ccd3e0;padding:3mm}.generated-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:25mm;text-align:center}.generated-signatures.two-signatures{grid-template-columns:repeat(2,1fr)}.generated-signatures img{max-width:35mm;max-height:18mm;object-fit:contain;display:block;margin:auto}.generated-signatures div{border-top:1px solid #333;padding-top:2mm}</style></head><body>${printableHtml}<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);w.document.close();});
   $("#downloadStudioPdf")?.addEventListener("click",async()=>{const el=$("#documentPreview .tas-generated-doc");if(!el){alert("Generate the document preview first.");return;}if(!window.html2canvas||!window.jspdf){alert("PDF library unavailable. Use Print → Save as PDF.");return;}const canvas=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true});const pdf=new window.jspdf.jsPDF("p","mm","a4");const w=190,h=canvas.height*w/canvas.width;pdf.addImage(canvas.toDataURL("image/png"),"PNG",10,10,w,Math.min(h,277));pdf.save("Tota-Art-School-Student-Document.pdf");});
 
-  // Demo role login. Client-side only; do not use for real/private records.
+  
+  // Supabase Admin Login + existing Student/Parent Demo Login
   const roleNames=["Admin","President","Vice President","Secretary","Joint Secretary","Accounts Manager","Social Media Handling & Promotion","Executive Member 1","Executive Member 2","Executive Member 3"];
   const demoUsersKey="tas_demo_login_users_v2",sessionKey="tas_demo_session_v2";
-  function readUsers(){try{return JSON.parse(localStorage.getItem(demoUsersKey)||"{}")}catch{return {}}}
-  function writeUsers(v){localStorage.setItem(demoUsersKey,JSON.stringify(v));}
-  function seedUsers(){const u=readUsers();roleNames.forEach(role=>{const k="management:"+role;if(!u[k])u[k]={role,type:"management",login_id:"TOTA2026",password:"TOTA@1234",first_login:true};});writeUsers(u);}
+
+  function readUsers(){
+    try{return JSON.parse(localStorage.getItem(demoUsersKey)||"{}")}
+    catch{return {}}
+  }
+  function writeUsers(v){
+    localStorage.setItem(demoUsersKey,JSON.stringify(v));
+  }
+  function seedUsers(){
+    const u=readUsers();
+    roleNames.forEach(role=>{
+      const k="management:"+role;
+      if(!u[k])u[k]={role,type:"management",login_id:"TOTA2026",password:"TOTA@1234",first_login:true};
+    });
+    writeUsers(u);
+  }
   seedUsers();
-  // Restore the Admin-only workspace visibility for an already signed-in Admin on refresh.
-  try{const active=JSON.parse(localStorage.getItem(sessionKey)||"null");if(active?.type==="management"&&active.role==="Admin"){$("#studio")?.classList.remove("hidden");$("#signedInPanel")?.classList.remove("hidden");$("#signedInTitle").textContent="Admin Dashboard (Demo)";$("#signedInInfo").textContent="Signed in as "+(active.login_id||"Admin")+".";let link=$("#openAdminStudio");if(!link){link=document.createElement("a");link.id="openAdminStudio";link.className="btn primary";link.href="#studio";link.textContent="Open Student & Document Management Studio";$("#signedInPanel").append(link);}}}catch{}
-  $("#loginType")?.addEventListener("change",e=>{$("#loginRole")?.closest("label")?.classList.toggle("hidden",e.target.value!=="management");$("#loginForm [name=email]").placeholder=e.target.value==="management"?"TOTA2026":"Student ID or Roll Number";});
-  $("#loginForm")?.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget)),type=d.login_type,role=d.role;const users=readUsers();let u,student=null,accountKey="";
-    if(type==="management"){accountKey="management:"+role;u=users[accountKey];}
-    else{student=findStudent(d.email);if(!student){const match=Object.entries(users).find(([k,v])=>k.startsWith(type+":")&&v.login_id===d.email);if(match){accountKey=match[0];u=match[1];student=u.student||findStudent(accountKey.slice(type.length+1));}else{ $("#loginMsg").textContent="Student record not found. Use Student ID, Roll Number or your updated Login ID.";return;}}if(!accountKey)accountKey=type+":"+student.student_id;u=u||users[accountKey]||{type,role:type,login_id:student.student_id,password:"TAS@1234",first_login:true,student};if(!student){$("#loginMsg").textContent="Student record is not available in this browser ledger.";return;}if(d.email!==student.student_id&&d.email!==student.roll_number&&d.email!==u.login_id){$("#loginMsg").textContent="Use the Student ID, Roll Number or updated Login ID linked to this record.";return;}}
-    if(!u||d.password!==u.password){$("#loginMsg").textContent="Login failed. Check your demo ID and password.";return;}
-    if(u.first_login){localStorage.setItem("tas_demo_pending_role",accountKey);$("#firstLoginSetup").classList.remove("hidden");$("#loginMsg").textContent="Demo login successful. Update your credentials to continue.";return;}
-    const session={type,role,login_id:u.login_id,student};localStorage.setItem(sessionKey,JSON.stringify(session));$("#signedInTitle").textContent=type==="management"?role+" Dashboard (Demo)":(type==="parent"?"Parent Demo Portal":"Student Demo Portal");$("#signedInInfo").textContent=student?`${student.student_name} · ${student.student_id} · Roll ${student.roll_number}`:"Signed in as "+u.login_id+". Role-specific access rules require secure server-side authorization.";$("#signedInPanel").classList.remove("hidden");if(type==="management"&&role==="Admin"){$("#studio")?.classList.remove("hidden");let link=$("#openAdminStudio");if(!link){link=document.createElement("a");link.id="openAdminStudio";link.className="btn primary";link.href="#studio";link.textContent="Open Student & Document Management Studio";$("#signedInPanel").append(link);}link.classList.remove("hidden");}else{$("#studio")?.classList.add("hidden");$("#openAdminStudio")?.classList.add("hidden");}$("#loginMsg").textContent="Demo login successful.";});
-  $("#firstLoginSetup")?.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));if(d.password!==d.confirm_password){$("#setupMsg").textContent="Passwords do not match.";return;}if(d.password.length<8||d.login_id.length<4){$("#setupMsg").textContent="Use a login ID of at least 4 characters and password of at least 8 characters.";return;}const accountKey=localStorage.getItem("tas_demo_pending_role"),users=readUsers();if(!accountKey)return;const existing=users[accountKey]||{};users[accountKey]={...existing,display_name:d.display_name,email:d.email,login_id:d.login_id,password:d.password,first_login:false};writeUsers(users);localStorage.removeItem("tas_demo_pending_role");$("#setupMsg").textContent="Demo credentials updated in this browser.";e.currentTarget.classList.add("hidden");$("#loginMsg").textContent="Please sign in again using your new Login ID and Password.";$("#loginForm").reset();});
-  $("#logoutDemo")?.addEventListener("click",()=>{localStorage.removeItem(sessionKey);$("#signedInPanel")?.classList.add("hidden");$("#studio")?.classList.add("hidden");$("#openAdminStudio")?.classList.add("hidden");if(location.hash==="#studio")showRoute("portal");});
+
+  // Restore Admin dashboard after page refresh.
+  try{
+    const active=JSON.parse(localStorage.getItem(sessionKey)||"null");
+    if(active?.type==="management"&&active.role==="Admin"){
+      $("#studio")?.classList.remove("hidden");
+      $("#signedInPanel")?.classList.remove("hidden");
+      $("#signedInTitle").textContent=
+        active.actual_role==="super_admin"?"Super Admin Dashboard":"Admin Dashboard";
+      $("#signedInInfo").textContent="Signed in as "+(active.login_id||"Admin")+".";
+      let link=$("#openAdminStudio");
+      if(!link){
+        link=document.createElement("a");
+        link.id="openAdminStudio";
+        link.className="btn primary";
+        link.href="#studio";
+        link.textContent="Open Student & Document Management Studio";
+        $("#signedInPanel")?.append(link);
+      }
+    }
+  }catch{}
+
+  $("#loginType")?.addEventListener("change",e=>{
+    $("#loginRole")?.closest("label")?.classList.toggle("hidden",e.target.value!=="management");
+    $("#loginForm [name=email]").placeholder=
+      e.target.value==="management"?"Admin Supabase Email":"Student ID or Roll Number";
+  });
+
+  $("#loginForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+
+    const d=Object.fromEntries(new FormData(e.currentTarget));
+    const type=d.login_type;
+    const role=d.role;
+
+    // REAL SUPABASE LOGIN FOR ADMIN
+    if(type==="management"&&role==="Admin"){
+      const db=window.TAS_SUPABASE;
+
+      if(!db){
+        $("#loginMsg").textContent="Supabase connection is unavailable. Please refresh and try again.";
+        return;
+      }
+
+      $("#loginMsg").textContent="Verifying Admin login...";
+
+      try{
+        const {data,error}=await db.auth.signInWithPassword({
+          email:String(d.email||"").trim(),
+          password:d.password
+        });
+
+        if(error||!data?.user){
+          $("#loginMsg").textContent="Admin login failed. Check your Supabase email and password.";
+          return;
+        }
+
+        const {data:roleRows,error:roleError}=await db
+          .from("user_roles")
+          .select("role,active,full_name")
+          .eq("user_id",data.user.id)
+          .eq("active",true);
+
+        if(roleError){
+          await db.auth.signOut();
+          $("#loginMsg").textContent="Could not verify your Admin role: "+roleError.message;
+          return;
+        }
+
+        const validRole=(roleRows||[]).find(r=>
+          r.active===true&&["admin","super_admin"].includes(r.role)
+        );
+
+        if(!validRole){
+          await db.auth.signOut();
+          $("#loginMsg").textContent="Access denied. This account does not have an active Admin role.";
+          return;
+        }
+
+        const actualRole=validRole.role;
+        const displayName=validRole.full_name||d.email;
+
+        // Keep role as Admin because the existing Studio navigation checks this value.
+        const session={
+          type:"management",
+          role:"Admin",
+          actual_role:actualRole,
+          auth_type:"supabase",
+          login_id:d.email,
+          display_name:displayName
+        };
+
+        localStorage.setItem(sessionKey,JSON.stringify(session));
+
+        $("#signedInTitle").textContent=
+          actualRole==="super_admin"?"Super Admin Dashboard":"Admin Dashboard";
+        $("#signedInInfo").textContent="Signed in as "+displayName+".";
+        $("#signedInPanel")?.classList.remove("hidden");
+        $("#studio")?.classList.remove("hidden");
+
+        let link=$("#openAdminStudio");
+        if(!link){
+          link=document.createElement("a");
+          link.id="openAdminStudio";
+          link.className="btn primary";
+          link.href="#studio";
+          link.textContent="Open Student & Document Management Studio";
+          $("#signedInPanel")?.append(link);
+        }
+        link.classList.remove("hidden");
+
+        $("#loginMsg").textContent="Supabase Admin login successful.";
+
+        return;
+
+      }catch(err){
+        $("#loginMsg").textContent="Login error: "+(err.message||"Please try again.");
+        return;
+      }
+    }
+
+    // EXISTING DEMO LOGIN FOR OTHER MANAGEMENT, STUDENT AND PARENT
+    const users=readUsers();
+    let u,student=null,accountKey="";
+
+    if(type==="management"){
+      accountKey="management:"+role;
+      u=users[accountKey];
+    }else{
+      student=findStudent(d.email);
+
+      if(!student){
+        const match=Object.entries(users).find(([k,v])=>
+          k.startsWith(type+":")&&v.login_id===d.email
+        );
+
+        if(match){
+          accountKey=match[0];
+          u=match[1];
+          student=u.student||findStudent(accountKey.slice(type.length+1));
+        }else{
+          $("#loginMsg").textContent="Student record not found. Use Student ID, Roll Number or your updated Login ID.";
+          return;
+        }
+      }
+
+      if(!accountKey)accountKey=type+":"+student.student_id;
+
+      u=u||users[accountKey]||{
+        type,
+        role:type,
+        login_id:student.student_id,
+        password:"TAS@1234",
+        first_login:true,
+        student
+      };
+
+      if(!student){
+        $("#loginMsg").textContent="Student record is not available in this browser ledger.";
+        return;
+      }
+
+      if(d.email!==student.student_id&&d.email!==student.roll_number&&d.email!==u.login_id){
+        $("#loginMsg").textContent="Use the Student ID, Roll Number or updated Login ID linked to this record.";
+        return;
+      }
+    }
+
+    if(!u||d.password!==u.password){
+      $("#loginMsg").textContent="Login failed. Check your demo ID and password.";
+      return;
+    }
+
+    if(u.first_login){
+      localStorage.setItem("tas_demo_pending_role",accountKey);
+      $("#firstLoginSetup").classList.remove("hidden");
+      $("#loginMsg").textContent="Demo login successful. Update your credentials to continue.";
+      return;
+    }
+
+    const session={type,role,login_id:u.login_id,student};
+    localStorage.setItem(sessionKey,JSON.stringify(session));
+
+    $("#signedInTitle").textContent=
+      type==="management"?role+" Dashboard (Demo)":
+      (type==="parent"?"Parent Demo Portal":"Student Demo Portal");
+
+    $("#signedInInfo").textContent=student?
+      `${student.student_name} · ${student.student_id} · Roll ${student.roll_number}`:
+      "Signed in as "+u.login_id+".";
+
+    $("#signedInPanel").classList.remove("hidden");
+
+    if(type==="management"&&role==="Admin"){
+      $("#studio")?.classList.remove("hidden");
+      let link=$("#openAdminStudio");
+      if(!link){
+        link=document.createElement("a");
+        link.id="openAdminStudio";
+        link.className="btn primary";
+        link.href="#studio";
+        link.textContent="Open Student & Document Management Studio";
+        $("#signedInPanel").append(link);
+      }
+      link.classList.remove("hidden");
+    }else{
+      $("#studio")?.classList.add("hidden");
+      $("#openAdminStudio")?.classList.add("hidden");
+    }
+
+    $("#loginMsg").textContent="Demo login successful.";
+  });
+
+  // Existing first-login setup for demo accounts.
+  $("#firstLoginSetup")?.addEventListener("submit",e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.currentTarget));
+
+    if(d.password!==d.confirm_password){
+      $("#setupMsg").textContent="Passwords do not match.";
+      return;
+    }
+    if(d.password.length<8||d.login_id.length<4){
+      $("#setupMsg").textContent="Use a login ID of at least 4 characters and password of at least 8 characters.";
+      return;
+    }
+
+    const accountKey=localStorage.getItem("tas_demo_pending_role");
+    const users=readUsers();
+    if(!accountKey)return;
+
+    const existing=users[accountKey]||{};
+    users[accountKey]={
+      ...existing,
+      display_name:d.display_name,
+      email:d.email,
+      login_id:d.login_id,
+      password:d.password,
+      first_login:false
+    };
+
+    writeUsers(users);
+    localStorage.removeItem("tas_demo_pending_role");
+
+    $("#setupMsg").textContent="Demo credentials updated in this browser.";
+    e.currentTarget.classList.add("hidden");
+    $("#loginMsg").textContent="Please sign in again using your new Login ID and Password.";
+    $("#loginForm").reset();
+  });
+
+  // Logout: sign out from Supabase when the current session is a real Admin session.
+  $("#logoutDemo")?.addEventListener("click",async()=>{
+    let active=null;
+    try{active=JSON.parse(localStorage.getItem(sessionKey)||"null")}catch{}
+
+    if(active?.auth_type==="supabase"&&window.TAS_SUPABASE){
+      await window.TAS_SUPABASE.auth.signOut();
+    }
+
+    localStorage.removeItem(sessionKey);
+    $("#signedInPanel")?.classList.add("hidden");
+    $("#studio")?.classList.add("hidden");
+    $("#openAdminStudio")?.classList.add("hidden");
+
+    if(location.hash==="#studio")showRoute("portal");
+    $("#loginMsg").textContent="Signed out successfully.";
+  });
 
   // School document upload prototype. Files remain in this browser until secure storage is configured.
   const schoolDocsKey="tas_school_documents_demo_v1";
