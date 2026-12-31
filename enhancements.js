@@ -1279,10 +1279,10 @@
     $("#signedInInfo").textContent =
       "Signed in as " + displayName + ".";
 
-    $("#signedInPanel")?.classList.remove("hidden");
-    $("#loginForm")?.classList.add("hidden");
-    $("#managementAdminControls")?.classList.remove("hidden");
-    $("#studio")?.classList.remove("hidden");
+    // Admin/Super Admin gets a dedicated dashboard page after successful role verification.
+    // The login form remains on the public page; dashboard.html verifies the same Supabase session.
+    window.location.assign("dashboard.html");
+    return;
 
     let link = $("#openAdminStudio");
 

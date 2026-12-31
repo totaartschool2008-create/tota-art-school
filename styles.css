@@ -673,3 +673,28 @@ body.route-mode main>section{display:none}body.route-mode main>section.route-act
 .fee-structure{margin:20px 0 30px;padding:20px;background:#f3f6fb;border:1px solid #c9d2e2;border-radius:16px;color:#17213b}.fee-structure h3{margin-top:0}.fee-discount{margin:16px 0 0;padding:14px;background:#fff1c9;border:1px solid #d7a92e;border-radius:10px;font-weight:800;color:#513900}
 #publicFeeTable td,#publicFeeTable th{white-space:normal;min-width:130px}
 .fee-input-label{display:flex;flex-direction:column;gap:5px;min-width:125px}.fee-input-label span{font-size:12px}.fee-input-label input{width:100%;min-width:90px;padding:8px;border:1px solid #aab5c7;border-radius:7px}
+
+
+/* TOTA LOGIN — matched to approved Login/Admin Dashboard visual model */
+#portal{background:linear-gradient(135deg,#eaf4ff 0%,#fff8e8 52%,#e7f0ff 100%);padding:54px 20px 70px;}
+#portal>.section-head{text-align:center;margin-bottom:22px}
+#portal>.section-head .eyebrow{color:#b87500;font-weight:900;letter-spacing:.12em}
+#portal>.section-head h2{color:#082b68;font-size:clamp(27px,3vw,38px)}
+#portal #loginForm,#portal #forgotPasswordForm,#portal #recoveryPasswordForm,#portal #firstLoginSetup{max-width:470px;margin:0 auto;background:rgba(255,255,255,.97);border:2px solid #d8e5f7;border-radius:24px;padding:28px;box-shadow:0 18px 48px rgba(5,34,83,.16);}
+#portal #loginForm:before{content:"TOTA ART SCHOOL & CULTURAL ACADEMY";display:block;text-align:center;color:#092e70;font-weight:950;font-size:20px;line-height:1.35;margin:0 0 8px;text-transform:uppercase}
+#portal #loginForm:after{content:"Education That Lights Up Rural Bengal";display:block;text-align:center;background:linear-gradient(90deg,#e21b23,#ff5b16);color:#fff;font-weight:900;border-radius:30px;padding:10px 12px;margin-top:16px}
+#portal #loginForm label{display:flex;flex-direction:column;gap:7px;color:#082b68;font-weight:800;margin:12px 0}
+#portal #loginForm input,#portal #loginForm select{width:100%;box-sizing:border-box;border:1.5px solid #b9cce8;border-radius:11px;padding:13px 14px;background:#f8fbff;color:#15294d;font-size:15px}
+#portal #loginForm .btn.primary{width:100%;border:0;border-radius:12px;background:linear-gradient(100deg,#0646bd,#092b69 52%,#ff9d00);color:#fff;font-size:18px;font-weight:950;padding:14px;box-shadow:0 5px 14px #082b6840}
+#portal #loginForm .text-link{color:#0756c8;font-weight:850}
+#portal #loginMsg{font-weight:750;color:#0b4c91}
+@media(max-width:600px){#portal #loginForm,#portal #forgotPasswordForm,#portal #recoveryPasswordForm,#portal #firstLoginSetup{padding:20px 16px;border-radius:18px}}
+
+/* Approved Homepage Option A palette: gold/yellow, coral-red and deep navy */
+.hero-copy .hero-title{background:linear-gradient(180deg,#fff15a 0%,#ffbd00 48%,#f07800 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:2px #082653;text-shadow:0 4px 0 #041a3b,0 7px 16px rgba(0,0,0,.7)!important;}
+.hero-copy .hero-english{color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:1px #082653;text-shadow:0 3px 8px #061a3c!important;}
+.hero-copy .tota-tagline{color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(90deg,#e31d25,#ff4b18);display:inline-block;padding:7px 18px;border:2px solid #ffd12b;border-radius:28px;text-shadow:0 2px 3px #6d1010!important;}
+.hero-copy .tota-description{color:#fff7df!important;-webkit-text-fill-color:#fff7df!important;text-shadow:1px 2px 5px #061a3c!important;}
+.hero-commitment{background:linear-gradient(110deg,rgba(4,30,76,.97),rgba(7,49,105,.94))!important;border:2px solid #ffc400!important;color:#fff!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important;}
+.hero-commitment strong{background:linear-gradient(90deg,#ffe45e,#ffb000);-webkit-background-clip:text;background-clip:text;color:transparent!important;}
+.hero-commitment span{color:#fff!important;text-shadow:0 2px 3px #001b42!important;}
