@@ -133,6 +133,7 @@
   প্রতিভা, আত্মবিশ্বাস ও নান্দনিক বোধ গড়ে তুলতে
   আমরা প্রতিশ্রুতিবদ্ধ।
 </p>
+    <div class="hero-commitment"><strong>Make a Bright Future for Your Child</strong><span>Creativity today, confidence tomorrow.</span><span>We nurture young artists through imagination, learning and practice.</span></div>
 
     <div class="hero-actions">
       <a class="btn gold" href="#admission">ভর্তির আবেদন করুন</a>
@@ -210,12 +211,21 @@
   </div>
 </section>
 
+<section class="section" id="academics"><div class="section-head"><span class="eyebrow">OUR CLASSES</span><h2>School Classes</h2><p>Our school has five active classes and offers quality education with flexible admission not based on age. We place students in classes according to their knowledge level.</p></div><div class="cards three course-cards">
+<article class="tile"><img src="assets/school-classroom.png" alt="Three year art course"><h3>3 Years Course</h3><p>Parts: D1, D2, D3</p><p>Duration: 3 Years</p></article>
+<article class="tile"><img src="assets/school-campus-front-1.png" alt="Two year art course"><h3>2 Years Course</h3><p>Parts: A1, A2</p><p>Duration: 2 Years</p></article>
+<article class="tile"><img src="assets/school-campus-front-2.png" alt="One year art course"><h3>1 Year Course</h3><p>Duration: 1 Year</p></article>
+<article class="tile"><img src="assets/school-campus-roadside.png" alt="Six months course"><h3>6 Months Course</h3><p>Duration: 6 Months</p></article>
+<article class="tile"><img src="assets/school-banner-close.png" alt="Final and master art"><h3>Final &amp; Master Art</h3><p>Final / Master Level</p></article>
+<article class="tile"><h3>Typing</h3><p>Coming Soon</p></article></div></section>
+<section class="section alt" id="mission-vision"><div class="cards two"><article class="tile"><span class="eyebrow">OUR MISSION</span><h2>Our Mission</h2><p>Our mission is to develop creativity, confidence and artistic skills in every child. With more than 100 students, we are proud to see our young artists improve, participate in competitions and win prizes. We help every student discover their talent and use it with confidence.</p></article><article class="tile"><span class="eyebrow">OUR VISION</span><h2>Our Vision</h2><p>Our vision is to build a modern learning environment with computer-based learning, online art classes, YouTube and Facebook learning showcases, Spoken English facilities and a coaching system planned for 2027.</p></article></div></section>
+
 <!-- ADMISSION APPLICATION: original PDF artwork retained as the exact page background -->
 <section class="section alt" id="admission">
   <div class="section-head">
     <span class="eyebrow">ADMISSION 2027</span>
     <h2>Online Admission Application Form</h2>
-    <p>Last Date of Submission: 28 January 2027</p>
+    <p>Last Date of Submission: 28 April 2027</p>
   </div>
 
   <form id="admissionForm" class="admission-form-v2" enctype="multipart/form-data">
@@ -238,7 +248,7 @@
       </header>
       <div class="admission-form-heading">
         <strong>ADMISSION APPLICATION FORM</strong>
-        <label>SESSION: <select name="session" required><option value="2026-2027" selected>2026–2027</option><option value="2027-2028">2027–2028</option><option value="2028-2029">2028–2029</option></select></label>
+        <label>SESSION: <select name="session" required><option value="2026-2027" selected>26–27</option><option value="2027-2028">27–28</option><option value="2028-2029">28–29</option><option value="2029-2030">29–30</option><option value="2030-2031">30–31</option><option value="2031-2032">31–32</option><option value="2032-2033">32–33</option><option value="2033-2034">33–34</option><option value="2034-2035">34–35</option><option value="2035-2036">35–36</option><option value="2036-2037">36–37</option><option value="2037-2038">37–38</option><option value="2038-2039">38–39</option><option value="2039-2040">39–40</option><option value="2040-2041">40–41</option><option value="2041-2042">41–42</option><option value="2042-2043">42–43</option></select></label>
         <strong>Application No.: <span id="admissionApplicationNo">Generated after submission</span></strong>
       </div>
 
@@ -252,7 +262,7 @@
           <label>Category<select name="category"><option value="">Select category</option><option>General</option><option>SC</option><option>ST</option><option>OBC</option><option>Other</option></select></label>
           <label>Religion<select name="religion"><option value="">Select religion</option><option>Islam</option><option>Hinduism</option><option>Christianity</option><option>Sikhism</option><option>Buddhism</option><option>Jainism</option><option>Other</option><option>Prefer not to say</option></select></label>
           <label>WhatsApp Number<input name="whatsapp_number" type="tel" inputmode="tel"></label>
-          <label>Nationality<input name="nationality" value="Indian" readonly></label>
+          <label>Nationality<input name="nationality" value="Indian" readonly aria-readonly="true" tabindex="-1"></label>
           <label>Mobile Number *<input name="phone" type="tel" required inputmode="tel"></label>
           <label>Aadhaar Number<input name="aadhaar_number" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12 digits (optional)"></label>
           <label class="span-2">Email Address<input name="email" type="email"></label>
@@ -281,14 +291,14 @@
           <label>Guardian Name<input name="guardian_name"></label>
           <label>Relation with Student<input name="relation"></label>
           <label>Annual Family Income<input name="annual_income" inputmode="numeric"></label>
-          <label>Guardian Is<select name="guardian_is"><option value="">Select guardian</option><option>Father</option><option>Mother</option><option>Other Guardian</option></select></label>
-          <label class="span-2">Main Subject / Course *<select name="course" id="admissionCourse" required><option value="">Choose subject / course</option><option value="Stage 1 - 3 Years">Stage 1 – 3 Years</option><option value="Stage 2 - 2 Years">Stage 2 – 2 Years</option><option value="Stage 3 - 1 Year">Stage 3 – 1 Year</option><option value="Stage 4 - 6 Months">Stage 4 – 6 Months</option><option value="Final & Master Level - 6 Months">Final &amp; Master Level – 6 Months</option><option value="Typing">Typing</option></select></label>
+          <label>Guardian Is<select name="guardian_is"><option value="">Select guardian</option><option>Father</option><option>Mother</option><option>Other Guardian</option></select></label><label class="span-2">Main Subject / Course *<select name="course" id="admissionCourse" required><option value="">Choose course</option><option value="3 Years Course">3 Years Course</option><option value="2 Years Course">2 Years Course</option><option value="1 Year Course">1 Year Course</option><option value="6 Months Course">6 Months Course</option><option value="Final & Master Art">Final &amp; Master Art</option></select></label><label id="admissionPartWrap" class="hidden">Choose Part *<select name="course_part" id="admissionPart"><option value="">Choose part</option></select></label>
+          
         </div>
       </section>
 
       <section class="admission-box">
         <h2>5. NOTE &amp; SIGNATURES</h2>
-        <div class="admission-fields"><label>Note / Additional Information<textarea name="notes" rows="2" placeholder="Write any additional information here"></textarea></label></div>
+        <div class="admission-fields"><label>Note<textarea name="notes" rows="2" readonly>Note: This form must be submitted to B School Office along with Rs. 50 by 28 April 2027.</textarea></label></div>
         <div class="admission-signature-grid">
           <label>Guardian Signature<input type="file" name="guardian_signature" accept=".jpg,.jpeg,image/jpeg"></label>
           <label>Student Signature<input type="file" name="student_signature" accept=".jpg,.jpeg,image/jpeg"></label>
@@ -322,6 +332,7 @@
 
 <section class="section" id="fees">
   <div class="section-head"><span class="eyebrow">PAYMENT</span><h2>Pay Fees</h2><p>পেমেন্ট করার আগে UPI অ্যাপে প্রাপকের নাম যাচাই করে নেবেন।</p></div>
+  <div class="fee-structure"><h3>Class Wise Fee Structure — As per Session 2027–28</h3><div class="table-scroll"><table class="ledger-table" id="publicFeeTable"><thead><tr><th>Class / Course</th><th>New Admission Fee</th><th>Old Student Admission Fee</th><th>Monthly Fee</th><th>Monthly Fee After Discount</th></tr></thead><tbody></tbody></table></div><p class="fee-discount">⭐ RS 50 rupees discount applicable if monthly fee is paid between 1st to 10th of the month.</p></div>
   <div class="payment-layout">
     <div class="payment-card"><h3>Pay using UPI ID</h3>
       <div class="upi-option"><b>UPI ID 1</b><code>totaartschool2008@ybl</code><button class="copy-btn" data-copy="totaartschool2008@ybl" type="button">Copy</button></div>
@@ -439,7 +450,7 @@
     <div class="designer-layout"><div class="designer-controls form-card"><label>Template<select id="designTemplate"><option value="id">Identity Card</option><option value="admit">Admit Card</option><option value="marksheet">Marksheet</option></select></label><label>Font Family<select id="designFont"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option></select></label><label>Font Size<input id="designFontSize" type="range" min="10" max="24" value="14"></label><label>Primary Colour<input id="designColour" type="color" value="#172b5b"></label><label>Background Colour<input id="designBackground" type="color" value="#ffffff"></label><label>Border Colour<input id="designBorder" type="color" value="#c8d2e3"></label><label>School Logo Upload<input id="designLogo" type="file" accept="image/*"></label><label>Student ID Card Background<input id="idBackgroundUpload" type="file" accept="image/*"></label><label>Admit Card Background<input id="admitBackgroundUpload" type="file" accept="image/*"></label><label>Marksheet Background<input id="marksheetBackgroundUpload" type="file" accept="image/*"></label><label>Principal Signature Upload<input id="principalSignatureUpload" type="file" accept="image/*"></label><label>Secretary Signature Upload<input id="secretarySignatureUpload" type="file" accept="image/*"></label><label>Affiliated / Affiliation Signature Upload<input id="affiliationSignatureUpload" type="file" accept="image/*"></label><label>Hero slideshow image upload<input id="heroImages" type="file" accept="image/*" multiple></label><button class="btn primary" type="button" id="saveDesign">Save Template Settings</button><p class="note">প্রতিটি Document-এর Background আলাদাভাবে Admin আপলোড করতে পারবেন।</p><p id="designMsg" class="form-message"></p></div>
       <div class="designer-preview"><h4>Dynamic Field Palette (drag to preview)</h4><div class="field-palette"><span draggable="true" data-field="Student Name">Student Name</span><span draggable="true" data-field="Student ID">Student ID</span><span draggable="true" data-field="Roll Number">Roll Number</span><span draggable="true" data-field="Course">Course</span><span draggable="true" data-field="Session">Session</span><span draggable="true" data-field="Student Photo">Student Photo</span><span draggable="true" data-field="Registration Number">Registration Number</span></div><div id="designerDrop" class="designer-drop"><b>Drop dynamic fields here</b><p>Logo, text and dynamic field layout preview area.</p><img src="assets/tota-art-school-logo.png" alt="School logo"></div></div></div>
   </div>
-  <div class="studio-panel hidden" id="studio-settings"><h3>System Settings &amp; Role Permissions</h3><div class="form-card"><h4>School Document Upload (Admin Demo)</h4><label>Document Title<input id="schoolDocTitle" placeholder="Registration Certificate / Trade Licence"></label><label>Upload Document<input id="schoolDocFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></label><button class="btn primary" type="button" id="saveSchoolDoc">Save School Document</button><p id="schoolDocMsg" class="form-message"></p><div id="schoolDocList"></div></div><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Role</th><th>Template Design</th><th>Template Catalog</th><th>Student Entry</th><th>Marks Entry</th><th>Document Entry</th><th>System Settings</th></tr></thead><tbody><tr><th>Admin</th><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><th>Manager</th><td>View</td><td>View</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th>Teacher / Staff</th><td>By Admin</td><td>View</td><td>By Admin</td><td>By Admin</td><td>By Admin</td><td>No</td></tr></tbody></table></div><p class="note">Production permissions must be enforced in Supabase Row Level Security and server routes; hiding a button in the browser is not security.</p></div>
+  <div class="studio-panel hidden" id="studio-settings"><h3>System Settings &amp; Role Permissions</h3><div class="form-card" id="adminFeeEditor"><h4>Class Wise Fee Settings (Admin Only)</h4><p>এখানে Admin প্রতিটি কোর্সের চার ধরনের ফি বসাতে ও আপডেট করতে পারবেন।</p><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Course</th><th>New Admission Fee (₹)</th><th>Old Student Admission Fee (₹)</th><th>Monthly Fee (₹)</th><th>Monthly Fee After Discount (₹)</th></tr></thead><tbody id="adminFeeRows"></tbody></table></div><button class="btn primary" type="button" id="saveAdminFees">Save Fee Structure</button><p id="adminFeeMsg" class="form-message"></p></div><div class="form-card"><h4>School Document Upload (Admin Demo)</h4><label>Document Title<input id="schoolDocTitle" placeholder="Registration Certificate / Trade Licence"></label><label>Upload Document<input id="schoolDocFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></label><button class="btn primary" type="button" id="saveSchoolDoc">Save School Document</button><p id="schoolDocMsg" class="form-message"></p><div id="schoolDocList"></div></div><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Role</th><th>Template Design</th><th>Template Catalog</th><th>Student Entry</th><th>Marks Entry</th><th>Document Entry</th><th>System Settings</th></tr></thead><tbody><tr><th>Admin</th><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><th>Manager</th><td>View</td><td>View</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th>Teacher / Staff</th><td>By Admin</td><td>View</td><td>By Admin</td><td>By Admin</td><td>By Admin</td><td>No</td></tr></tbody></table></div><p class="note">Production permissions must be enforced in Supabase Row Level Security and server routes; hiding a button in the browser is not security.</p></div>
 </section>
 
 <section class="section" id="location">
@@ -473,4 +484,5 @@
 <div id="toast" class="toast" role="status"></div>
 <script src="app.js"></script>
 <script src="enhancements.js"></script>
+<script src="fee-structure.js"></script>
 </body></html>

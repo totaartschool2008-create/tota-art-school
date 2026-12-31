@@ -662,3 +662,14 @@ body.route-mode main>section{display:none}body.route-mode main>section.route-act
 .admission-print-signatures>div{height:75px;border-top:1px solid #ccd2dd;padding:8px;display:flex;flex-direction:column;gap:8px;font-size:10px}
 .admission-print-sign{max-width:150px;max-height:45px;object-fit:contain}
 .admission-print-footer{margin-top:10px;padding-top:8px;border-top:1px solid #ccd2dd;text-align:center;font-weight:bold;font-size:10px}
+
+/* TOTA 2027 homepage and fee additions */
+.hero{background-size:cover;background-position:center;}
+.hero::before{background:linear-gradient(100deg,rgba(12,18,34,.38),rgba(12,18,34,.18) 55%,rgba(12,18,34,.08))!important;}
+.hero-copy .hero-title,.hero-copy .hero-english,.hero-copy .tota-tagline,.hero-copy .tota-description{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,0 3px 12px #000!important;}
+.hero-commitment{display:flex;flex-direction:column;gap:7px;max-width:760px;margin:18px 0;padding:16px 20px;background:rgba(255,255,255,.94);border:2px solid #111;border-radius:12px;color:#111;box-shadow:0 8px 24px #0002;}
+.hero-commitment strong{font-size:clamp(20px,2.2vw,30px);color:#111}.hero-commitment span{font-weight:650;color:#222}
+.course-cards .tile img{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.fee-structure{margin:20px 0 30px;padding:20px;background:#f3f6fb;border:1px solid #c9d2e2;border-radius:16px;color:#17213b}.fee-structure h3{margin-top:0}.fee-discount{margin:16px 0 0;padding:14px;background:#fff1c9;border:1px solid #d7a92e;border-radius:10px;font-weight:800;color:#513900}
+#publicFeeTable td,#publicFeeTable th{white-space:normal;min-width:130px}
+.fee-input-label{display:flex;flex-direction:column;gap:5px;min-width:125px}.fee-input-label span{font-size:12px}.fee-input-label input{width:100%;min-width:90px;padding:8px;border:1px solid #aab5c7;border-radius:7px}

@@ -188,8 +188,8 @@
   function setParts(course, wrap, select) {
     let parts = [];
 
-    if (course.startsWith("Stage 1")) parts = ["D1", "D2", "D3"];
-    if (course.startsWith("Stage 2")) parts = ["A1", "A2"];
+    if (course.startsWith("Stage 1") || course.startsWith("3 Years")) parts = ["D1", "D2", "D3"];
+    if (course.startsWith("Stage 2") || course.startsWith("2 Years")) parts = ["A1", "A2"];
 
     select.innerHTML =
       '<option value="">Select part</option>' +
