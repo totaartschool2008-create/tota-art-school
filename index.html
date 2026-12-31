@@ -14,25 +14,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="contact-mini">
-    <a href="tel:7001959346">☎ 7001959346</a>
-    <a href="mailto:totaartschool2008@gmail.com">✉ totaartschool2008@gmail.com</a>
-  </div>
-  <div class="top-actions">
-    <button id="themeBtn" class="small-btn" type="button">☾ Theme</button>
-    <a href="#portal">Admin / Login</a><a href="#location">Campus Tour</a>
-  </div>
-</header>
-
-<nav class="nav">
+<nav class="nav reference-nav">
   <a class="brand" href="#home">
     <img src="assets/tota-art-school-logo.png" alt="Tota Art School official logo">
-    <span>TOTA ART SCHOOL<br><small>& CULTURAL ACADEMY</small><span class="brand-bengali">তোতা আর্ট স্কুল অ্যান্ড কালচারাল একাডেমি</span></span>
+    <span>TOTA ART SCHOOL<br><small>&amp; CULTURAL ACADEMY</small><span class="brand-bengali">তোতা আর্ট স্কুল অ্যান্ড কালচারাল একাডেমি</span></span>
   </a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
   <div class="navlinks" id="navlinks">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#recognition">Administration</a>
+    <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#recognition">Administration</a>
     <a href="#academics">Academics</a><a href="#admission">Admission</a><a href="#students">Students</a>
     <a href="#fees">Pay Fees</a><a href="#gallery">Gallery</a><a href="#events">Events</a>
     <a href="#documents">Documents</a><a href="#contact">Contact</a>
@@ -40,106 +29,54 @@
 </nav>
 
 <main>
-<section id="home" class="hero">
+<section id="home" class="hero reference-hero">
+  <img class="reference-hero-background" src="assets/school-campus-front-1.png" alt="Tota Art School campus">
   <div class="hero-copy">
-    
-    <p><b>প্রতিষ্ঠিত:</b> ২০০৮</p><br>
-    
-<style>
-/* TOTA HERO TYPOGRAPHY — desktop targets; responsive safeguards below */
-.hero-copy .hero-title{font-size:clamp(42px,4.9vw,94px)!important;font-weight:900!important;line-height:1.16!important;letter-spacing:0!important;white-space:normal!important;margin:15px 0 12px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:2px 2px 0 #101010,-2px -2px 0 #101010,2px -2px 0 #101010,-2px 2px 0 #101010,0 5px 18px #000!important;max-width:100%}
-.hero-copy .hero-english{font-size:clamp(20px,2vw,38px)!important;font-weight:800;letter-spacing:1px;line-height:1.3;margin:8px 0 24px;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:2px 2px 0 #101010,-2px -2px 0 #101010,2px -2px 0 #101010,-2px 2px 0 #101010,0 4px 14px #000!important}
-.hero-copy .tota-tagline{font-size:clamp(32px,3.2vw,44px)!important;font-weight:900;line-height:1.35;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;margin:20px 0 16px;text-shadow:2px 2px 0 #171717,-2px -2px 0 #171717,2px -2px 0 #171717,-2px 2px 0 #171717,0 4px 14px #000!important}
-.hero-copy .tota-tagline span{display:block}
-.hero-copy .tota-description{font-size:clamp(18px,1.45vw,22px)!important;line-height:1.75!important;font-weight:650;color:#fff!important;-webkit-text-fill-color:#fff!important;margin:18px 0;max-width:900px;text-shadow:1px 1px 2px #000,-1px -1px 2px #000,0 3px 10px #000!important}
-.hero-commitment{display:flex;flex-direction:column;gap:9px;max-width:850px;margin:20px 0;padding:16px 20px;background:rgba(9,18,40,.78);border:1px solid rgba(255,255,255,.65);border-radius:12px;color:#fff;box-shadow:0 8px 24px #0005}
-.hero-commitment strong{font-size:clamp(24px,2.3vw,36px);line-height:1.3;color:#ffe08a;text-shadow:1px 2px 3px #000}
-.hero-commitment span{font-size:clamp(16px,1.35vw,20px);line-height:1.5;font-weight:700;color:#fff;text-shadow:1px 2px 3px #000}
-@media(max-width:900px){.hero-copy .hero-title{font-size:clamp(38px,7vw,66px)!important}.hero-copy .hero-english{font-size:clamp(18px,3.2vw,28px)!important}}
-@media(max-width:600px){.hero-copy .hero-title{font-size:clamp(32px,8vw,46px)!important;line-height:1.2!important}.hero-copy .hero-english{font-size:clamp(16px,4vw,21px)!important}.hero-copy .tota-tagline{font-size:clamp(27px,6vw,34px)!important}.hero-copy .tota-description{font-size:17px!important;line-height:1.65!important}.hero-commitment strong{font-size:24px}.hero-commitment span{font-size:16px}}
-
-/* COLOURFUL HERO TYPOGRAPHY — layered jewel-tone palette for photo background */
-.hero-copy .hero-title{
-  background:linear-gradient(100deg,#fff176 0%,#ffb74d 28%,#ff80ab 58%,#80deea 100%)!important;
-  background-clip:text!important;-webkit-background-clip:text!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;
-  text-shadow:0 3px 14px rgba(0,0,0,.72),0 0 26px rgba(255,193,7,.24)!important;
-}
-.hero-copy .hero-english{
-  background:linear-gradient(90deg,#80deea,#b39ddb,#f8bbd0)!important;
-  background-clip:text!important;-webkit-background-clip:text!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;
-  text-shadow:0 3px 12px rgba(0,0,0,.85)!important;
-}
-.hero-copy .tota-tagline{
-  background:linear-gradient(90deg,#ff8a65 0%,#ffd54f 48%,#a5d6a7 100%)!important;
-  background-clip:text!important;-webkit-background-clip:text!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;
-  text-shadow:0 3px 13px rgba(0,0,0,.88)!important;
-}
-.hero-copy .tota-description{
-  color:#d8f7ff!important;-webkit-text-fill-color:#d8f7ff!important;
-  text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.55)!important;
-}
-.hero-commitment{
-  background:linear-gradient(115deg,rgba(23,35,78,.88),rgba(66,35,88,.84))!important;
-  border:1px solid rgba(255,213,79,.85)!important;
-  box-shadow:0 10px 30px rgba(0,0,0,.38),inset 0 0 20px rgba(128,222,234,.10)!important;
-}
-.hero-commitment strong{
-  background:linear-gradient(90deg,#ffe082,#ffab91,#80cbc4)!important;
-  background-clip:text!important;-webkit-background-clip:text!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;
-  text-shadow:0 2px 8px rgba(0,0,0,.72)!important;
-}
-.hero-commitment span{color:#e1f5fe!important;-webkit-text-fill-color:#e1f5fe!important;text-shadow:0 2px 5px rgba(0,0,0,.9)!important}
-@media(max-width:600px){
- .hero-copy .hero-title{font-size:clamp(32px,8vw,46px)!important}
- .hero-copy .hero-english{font-size:clamp(16px,4vw,21px)!important}
- .hero-copy .tota-tagline{font-size:clamp(27px,6vw,34px)!important}
-}
-</style>
-
-<h1 class="hero-title">
-  তোতা আর্ট স্কুল অ্যান্ড কালচারাল একাডেমি
-</h1>
-
-<p class="hero-english">
-  TOTA ART SCHOOL &amp; CULTURAL ACADEMY
-</p>
-
-<h2 class="tota-tagline">
-  <span>Education That Lights Up</span>
-  <span>Rural Bengal</span>
-</h2>
-
-<p class="tota-description">
-  শিশুদের সৃজনশীলতা, কল্পনাশক্তি ও শিল্পীসত্তার
-  বিকাশে যত্নসহকারে ছবি আঁকা, রং ও নকশার শিক্ষা
-  দেওয়া হয়। শিল্পচর্চা, সাংস্কৃতিক কর্মকাণ্ড ও
-  বিভিন্ন সৃজনশীল অভিজ্ঞতার মাধ্যমে প্রতিটি শিশুর
-  প্রতিভা, আত্মবিশ্বাস ও নান্দনিক বোধ গড়ে তুলতে
-  আমরা প্রতিশ্রুতিবদ্ধ।
-</p>
+    <h1 class="hero-title">তোতা আর্ট স্কুল অ্যান্ড<br>কালচারাল একাডেমি</h1>
+    <p class="hero-english">TOTA ART SCHOOL &amp; CULTURAL ACADEMY</p>
+    <h2 class="tota-tagline">Education That Lights Up Rural Bengal</h2>
+    <p class="tota-description">শিশুদের সৃজনশীলতা, কল্পনাশক্তি ও শিল্পীসত্তার বিকাশে যত্নসহকারে ছবি আঁকা, রং ও নকশার শিক্ষা দেওয়া হয়। শিল্পচর্চা ও সাংস্কৃতিক কর্মকাণ্ডের মাধ্যমে প্রতিটি শিশুর প্রতিভা ও আত্মবিশ্বাস গড়ে তুলতে আমরা প্রতিশ্রুতিবদ্ধ।</p>
     <div class="hero-commitment"><strong>Make a Bright Future for Your Child</strong><span>Creativity today, confidence tomorrow.</span><span>We nurture young artists through imagination, learning and practice.</span><span>Every child has the potential to create something extraordinary.</span></div>
-
-    <div class="hero-actions">
-      <a class="btn gold" href="#admission">ভর্তির আবেদন করুন</a>
-      <a class="btn ghost" href="#gallery">স্কুলের ছবি দেখুন</a>
-    </div>
-    <div class="hero-points">
-      <span>স্কলারশিপের সুযোগ</span>
-    </div>
-  </div>
-  <div class="hero-photo">
-    <img src="assets/school-campus-front-1.png" alt="Tota Art School campus exterior">
-    <div class="hero-logo"><img src="assets/tota-art-school-logo.png" alt="Official school logo"></div>
   </div>
 </section>
 
-<div class="ticker"><strong>Latest Updates</strong><marquee>২০২৬–২৭ ও ২০২৭–২৮ শিক্ষাবর্ষে ভর্তি চলছে • কোর্স শেষে সার্টিফিকেট • বার্ষিক পরীক্ষার মার্কশিট • ড্রয়িং প্রতিযোগিতায় অংশগ্রহণের সুযোগ</marquee></div>
+<section class="section reference-fees" id="fees">
+  <div class="section-head"><h2>CLASS-WISE FEE STRUCTURE</h2><p class="fee-session">Session 2027–27</p></div>
+  <div class="table-scroll"><table class="ledger-table" id="publicFeeTable">
+    <thead><tr><th>Class</th><th>New Admission Fees</th><th>Old Admission Fees</th><th>Monthly Fees</th><th>Monthly Fees After Discount</th></tr></thead>
+    <tbody>
+      <tr><td>3 Years Course — D1, D2, D3</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>2 Years Course — A1, A2</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>1 Year Course</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>6 Months Course</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>Final &amp; Master Level — 6 Months</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>Art &amp; Craft</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fee-discount">📣 Pay monthly fees between the 1st and 10th of each month and receive ₹50 discount.</p>
+</section>
 
-<section class="section" id="about">
+<section class="section reference-classes" id="academics">
+  <div class="section-head"><h2>SCHOOL CLASSES</h2><p>Our school has six active classes and offers low-cost education with flexible admission not based on age. Students are placed according to their knowledge level.</p></div>
+  <div class="cards six course-cards">
+    <article class="tile"><img src="assets/school-classroom.png" alt="Drawing class"><h3>Drawing</h3><p>Capabilities: <span>➜</span></p><p>Timetable: <span>➜</span></p></article>
+    <article class="tile"><img src="assets/school-campus-front-1.png" alt="Painting class"><h3>Painting</h3><p>Capabilities: <span>➜</span></p><p>Timetable: <span>➜</span></p></article>
+    <article class="tile"><img src="assets/school-campus-front-2.png" alt="Sculpture class"><h3>Sculpture</h3><p>Capabilities: <span>➜</span></p><p>Timetable: <span>➜</span></p></article>
+    <article class="tile"><img src="assets/school-campus-roadside.png" alt="Craft class"><h3>Craft</h3><p>Capabilities: <span>➜</span></p><p>Timetable: <span>➜</span></p></article>
+    <article class="tile"><img src="assets/school-banner-close.png" alt="Cultural art class"><h3>Cultural Art</h3><p>Capabilities: <span>➜</span></p><p>Timetable: <span>➜</span></p></article>
+    <article class="tile typing-card"><h3>Typing</h3><p>Coming Soon</p></article>
+  </div>
+</section>
+
+<section class="section reference-mission-vision" id="mission-vision">
+  <div class="cards two">
+    <article class="tile"><h2>🎯 OUR MISSION</h2><p>To provide inclusive, low-cost art education for poor, underprivileged and talented children, nurturing their creativity, confidence and artistic skills. Our students have achieved remarkable success and earned prizes through learning at our school.</p></article>
+    <article class="tile"><h2>🔭 OUR VISION</h2><p>To soon start computer-based and online learning sessions, bringing modern education to our students. We aim to expand our facilities with innovative learning features in the near future.</p></article>
+  </div>
+</section>
+
+<!-- Existing About and Administration content retained for the navigation and member-profile scripts. -->
+<section class="section hidden" id="about">
   <div class="section-head"><span class="eyebrow">OUR INSTITUTION</span><h2>About Tota Art School</h2>
     <p>একটি আধুনিক, বিজ্ঞানসম্মত, আদর্শ ও বিশ্বস্ত ছবি আঁকার শিক্ষা প্রতিষ্ঠান।</p></div>
   <div class="two-col">
@@ -155,8 +92,7 @@
     </div>
   </div>
 </section>
-
-<section class="section alt" id="recognition">
+<section class="section alt hidden" id="recognition">
   <div class="section-head"><span class="eyebrow">ADMINISTRATION & INSTITUTIONAL INFORMATION</span><h2>প্রতিষ্ঠানের পরিচিতি ও প্রশাসন</h2></div>
   <div class="cards three">
     <article class="tile"><h3>প্রতিষ্ঠানের পরিচয়</h3><p>তোতা আর্ট স্কুল অ্যান্ড কালচারাল অ্যাকাডেমি — প্রতিষ্ঠা ২০০৮।</p></article>
@@ -179,37 +115,8 @@
   <p class="note">স্বীকৃতি, অনুমোদন ও সরকারি নথি-সংক্রান্ত বক্তব্য সংশ্লিষ্ট জারি করা শংসাপত্র/নথির সঙ্গে মিলিয়ে প্রকাশ করতে হবে।</p>
 </section>
 
-<section class="section" id="academics">
-  <div class="section-head"><span class="eyebrow">LEARNING PATHWAYS</span><h2>Academics & Courses</h2><p>Drawing, painting, sketching and creative art learning.</p></div>
-  <div class="cards three">
-    <article class="tile"><h3>Drawing & Sketching</h3><p>পেন্সিল ড্রয়িং, শেডিং, রেখাচিত্র ও পর্যবেক্ষণমূলক আঁকা।</p></article>
-    <article class="tile"><h3>Painting & Colour</h3><p>জলরং, প্যাস্টেল, রং মেশানো ও বিভিন্ন মাধ্যমের চর্চা।</p></article>
-    <article class="tile"><h3>Art & Craft</h3><p>সৃজনশীল কাজ, নকশা, কাগজের কাজ ও হাতে-কলমে প্রকল্প।</p></article>
-  </div>
-  <h3 class="subheading">Course progression</h3>
-  <div class="cards five">
-    <article class="tile"><b>Stage 1 · Drawing &amp; Sketching</b><h3>3 Years</h3><p>D1 · D2 · D3</p></article><article class="tile"><b>Stage 2 · Painting &amp; Colour</b><h3>2 Years</h3><p>A1 · A2</p></article>
-    <article class="tile"><b>Stage 3 · Art &amp; Craft</b><h3>1 Year</h3></article><article class="tile"><b>Stage 4 · Certificate</b><h3>6 Months</h3></article>
-    <article class="tile"><b>Final &amp; Master · Final Art</b><h3>6 Months</h3><p>বাছাই পরীক্ষা</p></article>
-  </div>
-  <div class="cards three feature-cards">
-    <article class="tile"><h3>সার্টিফিকেট</h3><p>প্রত্যেক কোর্স সম্পূর্ণ করার পর সার্টিফিকেট প্রদানের ব্যবস্থা।</p></article>
-    <article class="tile"><h3>বার্ষিক পরীক্ষা</h3><p>বার্ষিক পরীক্ষার পর মার্কশিট দেওয়া হবে।</p></article>
-    <article class="tile"><h3>প্রতিযোগিতা</h3><p>ড্রয়িং প্রতিযোগিতায় অংশগ্রহণ এবং স্থানাধিকারীদের ট্রফি ও মেডেল।</p></article>
-  </div>
-</section>
-
-<section class="section" id="academics"><div class="section-head"><span class="eyebrow">OUR CLASSES</span><h2>School Classes</h2><p>Our school has five active classes and offers quality education with flexible admission not based on age. We place students in classes according to their knowledge level.</p></div><div class="cards three course-cards">
-<article class="tile"><img src="assets/school-classroom.png" alt="Three year art course"><h3>3 Years Course</h3><p>Parts: D1, D2, D3</p><p>Duration: 3 Years</p></article>
-<article class="tile"><img src="assets/school-campus-front-1.png" alt="Two year art course"><h3>2 Years Course</h3><p>Parts: A1, A2</p><p>Duration: 2 Years</p></article>
-<article class="tile"><img src="assets/school-campus-front-2.png" alt="One year art course"><h3>1 Year Course</h3><p>Duration: 1 Year</p></article>
-<article class="tile"><img src="assets/school-campus-roadside.png" alt="Six months course"><h3>6 Months Course</h3><p>Duration: 6 Months</p></article>
-<article class="tile"><img src="assets/school-banner-close.png" alt="Final and master art"><h3>Final &amp; Master Art</h3><p>Final / Master Level</p></article>
-<article class="tile"><h3>Typing</h3><p>Coming Soon</p></article></div></section>
-<section class="section alt" id="mission-vision"><div class="cards two"><article class="tile"><span class="eyebrow">OUR MISSION</span><h2>Our Mission</h2><p>Our mission is to develop creativity, confidence and artistic skills in every child. With more than 100 students, we are proud to see our young artists improve, participate in competitions and win prizes. We help every student discover their talent and use it with confidence.</p></article><article class="tile"><span class="eyebrow">OUR VISION</span><h2>Our Vision</h2><p>Our vision is to build a modern learning environment with computer-based learning, online art classes, YouTube and Facebook learning showcases, Spoken English facilities and a coaching system planned for 2027.</p></article></div></section>
-
 <!-- ADMISSION APPLICATION: original PDF artwork retained as the exact page background -->
-<section class="section alt" id="admission">
+<section class="section alt hidden" id="admission">
   <div class="section-head">
     <span class="eyebrow">ADMISSION 2027</span>
     <h2>Online Admission Application Form</h2>
@@ -309,7 +216,7 @@
   </div>
 </section>
 
-<section class="section alt" id="students">
+<section class="section alt hidden" id="students">
   <div class="section-head"><span class="eyebrow">STUDENT SERVICES</span><h2>Students & Parents</h2></div>
   <div class="cards three">
     <a class="tile linktile" href="#portal"><h3>Student / Parent Login</h3><p>Student records and future portal access.</p></a>
@@ -318,9 +225,9 @@
   </div>
 </section>
 
-<section class="section" id="fees">
+<section class="section hidden" id="payment-services">
   <div class="section-head"><span class="eyebrow">PAYMENT</span><h2>Pay Fees</h2><p>পেমেন্ট করার আগে UPI অ্যাপে প্রাপকের নাম যাচাই করে নেবেন।</p></div>
-  <div class="fee-structure"><h3>Class Wise Fee Structure — As per Session 2027–28</h3><div class="table-scroll"><table class="ledger-table" id="publicFeeTable"><thead><tr><th>Class / Course</th><th>New Admission Fee</th><th>Old Student Admission Fee</th><th>Monthly Fee</th><th>Monthly Fee After Discount</th></tr></thead><tbody></tbody></table></div><p class="fee-discount">⭐ RS 50 rupees discount applicable if monthly fee is paid between 1st to 10th of the month.</p></div>
+  <div class="fee-structure"><h3>Class Wise Fee Structure — As per Session 2027–28</h3><div class="table-scroll"><table class="ledger-table" id="legacyFeeTable"><thead><tr><th>Class / Course</th><th>New Admission Fee</th><th>Old Student Admission Fee</th><th>Monthly Fee</th><th>Monthly Fee After Discount</th></tr></thead><tbody></tbody></table></div><p class="fee-discount">⭐ RS 50 rupees discount applicable if monthly fee is paid between 1st to 10th of the month.</p></div>
   <div class="payment-layout">
     <div class="payment-card"><h3>Pay using UPI ID</h3>
       <div class="upi-option"><b>UPI ID 1</b><code>totaartschool2008@ybl</code><button class="copy-btn" data-copy="totaartschool2008@ybl" type="button">Copy</button></div>
@@ -338,7 +245,7 @@
   <p class="note">UTR জমা দিলেই পেমেন্ট নিশ্চিত হয় না। স্কুল যাচাই করার পর স্ট্যাটাস নিশ্চিত হবে।</p></form>
 </section>
 
-<section class="section alt" id="gallery">
+<section class="section alt hidden" id="gallery">
   <div class="section-head"><span class="eyebrow">OUR CAMPUS & CREATIVITY</span><h2>School Gallery</h2><p>আমাদের স্কুলের বাস্তব পরিবেশ ও ক্যাম্পাসের ছবি।</p></div>
   <div class="gallery-grid">
     <figure class="gallery-card"><img src="assets/school-classroom.png" alt="Tota Art School classroom"><figcaption>আমাদের আর্ট ক্লাসরুম</figcaption></figure>
@@ -350,7 +257,7 @@
   </div>
 </section>
 
-<section class="section" id="events">
+<section class="section hidden" id="events">
   <div class="section-head"><span class="eyebrow">WHAT'S NEXT</span><h2>Events & Achievements</h2></div>
   <div class="cards three">
     <article class="tile"><h3>Drawing Competition</h3><p>বিভিন্ন অঙ্কন প্রতিযোগিতায় অংশগ্রহণের সুযোগ।</p></article>
@@ -359,7 +266,7 @@
   </div>
 </section>
 
-<section class="section alt" id="documents">
+<section class="section alt hidden" id="documents">
   <div class="section-head"><span class="eyebrow">DOCUMENT ARCHIVE</span><h2>School Documents</h2><p>প্রতিষ্ঠানের অনুমোদিত ও প্রকাশযোগ্য নথি এখানে যুক্ত করা হবে।</p></div>
   <div class="cards three">
     <article class="tile"><h3>Trade Licence</h3><p>লাইসেন্সের তথ্য ও কপি।</p></article>
@@ -368,7 +275,7 @@
   </div>
 </section>
 
-<section class="section alt" id="portal">
+<section class="section alt hidden" id="portal">
   <div class="section-head"><span class="eyebrow">MANAGEMENT ACCESS</span><h2>Admin & User Portal</h2><p>অনুমোদিত কর্মীদের জন্য সুরক্ষিত লগইন।</p></div>
   <form id="loginForm" class="form-card compact">
     <label>Login Type<select name="login_type" id="loginType"><option value="management">Management / Staff</option><option value="student">Student</option><option value="parent">Parent</option></select></label>
@@ -441,7 +348,7 @@
   <div class="studio-panel hidden" id="studio-settings"><h3>System Settings &amp; Role Permissions</h3><div class="form-card" id="adminFeeEditor"><h4>Class Wise Fee Settings (Admin Only)</h4><p>এখানে Admin প্রতিটি কোর্সের চার ধরনের ফি বসাতে ও আপডেট করতে পারবেন।</p><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Course</th><th>New Admission Fee (₹)</th><th>Old Student Admission Fee (₹)</th><th>Monthly Fee (₹)</th><th>Monthly Fee After Discount (₹)</th></tr></thead><tbody id="adminFeeRows"></tbody></table></div><button class="btn primary" type="button" id="saveAdminFees">Save Fee Structure</button><p id="adminFeeMsg" class="form-message"></p></div><div class="form-card"><h4>School Document Upload (Admin Demo)</h4><label>Document Title<input id="schoolDocTitle" placeholder="Registration Certificate / Trade Licence"></label><label>Upload Document<input id="schoolDocFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></label><button class="btn primary" type="button" id="saveSchoolDoc">Save School Document</button><p id="schoolDocMsg" class="form-message"></p><div id="schoolDocList"></div></div><div class="table-scroll"><table class="ledger-table"><thead><tr><th>Role</th><th>Template Design</th><th>Template Catalog</th><th>Student Entry</th><th>Marks Entry</th><th>Document Entry</th><th>System Settings</th></tr></thead><tbody><tr><th>Admin</th><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td><td>Full</td></tr><tr><th>Manager</th><td>View</td><td>View</td><td>No</td><td>No</td><td>No</td><td>No</td></tr><tr><th>Teacher / Staff</th><td>By Admin</td><td>View</td><td>By Admin</td><td>By Admin</td><td>By Admin</td><td>No</td></tr></tbody></table></div><p class="note">Production permissions must be enforced in Supabase Row Level Security and server routes; hiding a button in the browser is not security.</p></div>
 </section>
 
-<section class="section" id="location">
+<section class="section hidden" id="location">
   <div class="section-head"><span class="eyebrow">FIND US</span><h2>Campus Location</h2>
     <p>Jibantala Bazar, Ghatakpukur Road, Canning-II, South 24 Parganas, West Bengal – 743502</p></div>
   <div class="map-frame"><iframe title="Tota Art School location" loading="lazy" src="https://www.google.com/maps?q=Jibantala+Bazar,+Canning,+West+Bengal&z=14&output=embed"></iframe></div>
