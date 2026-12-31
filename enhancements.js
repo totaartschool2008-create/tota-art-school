@@ -136,11 +136,33 @@
     }
   }catch{}
 
-  $("#loginType")?.addEventListener("change",e=>{
-    $("#loginRole")?.closest("label")?.classList.toggle("hidden",e.target.value!=="management");
-    $("#loginForm [name=email]").placeholder=
-      e.target.value==="management"?"Admin Supabase Email":"Student ID or Roll Number";
-  });
+
+$("#loginType")?.addEventListener("change", e => {
+  const type = e.target.value;
+  const roleSelect = $("#loginRole");
+
+  // Show Management roles only for Management login
+  if (roleSelect) {
+    const roleContainer = roleSelect.closest("label") || roleSelect.parentElement;
+    roleContainer?.classList.toggle("hidden", type !== "management");
+  }
+
+  // Update login ID placeholder
+  const emailInput = $("#loginForm [name=email]");
+  if (emailInput) {
+    if (type === "management") {
+      emailInput.placeholder = "Management Login ID / Email";
+    } else if (type === "student") {
+      emailInput.placeholder = "Student ID or Roll Number";
+    } else if (type === "parent") {
+      emailInput.placeholder = "Parent Login ID";
+    }
+  }
+});
+
+// Apply correct visibility when the page first loads
+$("#loginType")?.dispatchEvent(new Event("change"));
+
 
   $("#loginForm")?.addEventListener("submit",async e=>{
     e.preventDefault();
