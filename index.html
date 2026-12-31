@@ -218,52 +218,87 @@
     <p>Last Date of Submission: 28 January 2027</p>
   </div>
 
-  <form id="admissionForm" class="pdf-admission-form" enctype="multipart/form-data">
-    <div class="pdf-form-sheet" id="admissionFormSheet">
-      <img class="pdf-form-background" src="assets/admission-form-template.png" alt="Original Tota Art School admission application form">
-      <div class="pdf-field" style="left:72.5%;top:13.85%;width:22%;height:2.4%"><input name="application_no_display" value="TAS-Generated after submission" readonly aria-label="Application number"></div>
-      <div class="pdf-field" style="left:83.0%;top:2.9%;width:13.0%;height:10.3%"><input class="file-overlay" type="file" name="student_photo" accept=".jpg,.jpeg,image/jpeg" required aria-label="Upload student passport photo"><span class="upload-hint">Upload Photo *</span></div>
+  <form id="admissionForm" class="admission-form-v2" enctype="multipart/form-data">
+    <div class="admission-paper">
+      <header class="admission-school-head">
+        <div class="admission-logo"><img src="assets/tota-art-school-logo.png" alt="Tota Art School logo"></div>
+        <div class="admission-school-details">
+          <h1>TOTA ART SCHOOL &amp; CULTURAL ACADEMY</h1>
+          <strong>ESTD: 2008</strong>
+          <p>Jibantala Bazar, Ghatakpukur Road, Canning-II, South 24 Parganas – 743502, W.B.</p>
+          <p>CONTACT: 7001959346 · 9609451341 · 9064540748 · 7384461752</p>
+          <b>Tota Art School is an Accredited Creative Institute of<br> Suro Bharati Sangeet Kala Kendra (SBSKK)</b>
+          <p>Recognized by the Ministry of MSME, Government of India &amp; Society Registration, Government of India</p>
+        </div>
+        <label class="admission-photo-box">
+          <span class="photo-placeholder">STUDENT PHOTO<br><small>Click here to upload passport-size photo</small><em>* Mandatory</em></span>
+          <img class="admission-photo-preview" alt="Student photo preview" hidden>
+          <input type="file" name="student_photo" accept=".jpg,.jpeg,image/jpeg" required aria-label="Upload student photo">
+        </label>
+      </header>
+      <div class="admission-form-heading">
+        <strong>ADMISSION APPLICATION FORM</strong>
+        <label>SESSION: <select name="session" required><option value="2026-2027" selected>2026–2027</option><option value="2027-2028">2027–2028</option><option value="2028-2029">2028–2029</option></select></label>
+        <strong>Application No.: <span id="admissionApplicationNo">Generated after submission</span></strong>
+      </div>
 
-      <div class="pdf-field" style="left:15.0%;top:18.1%;width:19.5%;height:2.5%"><input name="student_name" required placeholder="Enter student name" aria-label="Student name"></div>
-      <div class="pdf-field" style="left:47.4%;top:18.1%;width:18.6%;height:2.5%"><input name="dob" type="date" required aria-label="Select date of birth"></div>
-      <div class="pdf-field" style="left:78.0%;top:18.1%;width:18.8%;height:2.5%"><select name="gender" required aria-label="Select gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <section class="admission-box">
+        <h2>1. BASIC INFORMATION</h2>
+        <div class="admission-fields three-col">
+          <label>Student Name *<input name="student_name" required autocomplete="name"></label>
+          <label>Date of Birth *<input name="dob" type="date" required></label>
+          <label>Gender *<select name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+          <label>Blood Group<select name="blood_group"><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></label>
+          <label>Category<select name="category"><option value="">Select category</option><option>General</option><option>SC</option><option>ST</option><option>OBC</option><option>Other</option></select></label>
+          <label>Religion<select name="religion"><option value="">Select religion</option><option>Islam</option><option>Hinduism</option><option>Christianity</option><option>Sikhism</option><option>Buddhism</option><option>Jainism</option><option>Other</option><option>Prefer not to say</option></select></label>
+          <label>WhatsApp Number<input name="whatsapp_number" type="tel" inputmode="tel"></label>
+          <label>Nationality<input name="nationality" value="Indian" readonly></label>
+          <label>Mobile Number *<input name="phone" type="tel" required inputmode="tel"></label>
+          <label>Aadhaar Number<input name="aadhaar_number" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" placeholder="12 digits (optional)"></label>
+          <label class="span-2">Email Address<input name="email" type="email"></label>
+        </div>
+      </section>
 
-      <div class="pdf-field" style="left:15.0%;top:22.8%;width:19.5%;height:2.5%"><select name="blood_group" aria-label="Blood group"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div>
-      <div class="pdf-field" style="left:47.4%;top:22.8%;width:18.6%;height:2.5%"><select name="category" aria-label="Category"><option value="">Select</option><option>General</option><option>SC</option><option>ST</option><option>OBC</option><option>Other</option></select></div>
-      <div class="pdf-field" style="left:78.0%;top:22.8%;width:18.8%;height:2.5%"><input name="religion" aria-label="Religion"></div>
+      <section class="admission-box">
+        <h2>2. EDUCATIONAL INFORMATION</h2>
+        <div class="admission-fields two-col">
+          <label>Desired Class of Admission *<input name="desired_class" required></label>
+          <label>Last Class<input name="last_class"></label>
+          <label>Last School Name<input name="last_school_name"></label>
+        </div>
+      </section>
 
-      <div class="pdf-field" style="left:15.0%;top:27.6%;width:19.5%;height:2.5%"><input name="whatsapp_number" type="tel" aria-label="WhatsApp number"></div>
-      <div class="pdf-field" style="left:47.4%;top:27.6%;width:18.6%;height:2.5%"><input name="nationality" value="Indian" readonly aria-label="Nationality"></div>
-      <div class="pdf-field" style="left:78.0%;top:27.6%;width:18.8%;height:2.5%"><input name="phone" type="tel" required aria-label="Mobile number"></div>
+      <section class="admission-box">
+        <h2>3. ADDRESS INFORMATION</h2>
+        <div class="admission-fields"><label>Full Address *<textarea name="address" rows="2" required></textarea></label></div>
+      </section>
 
-      <div class="pdf-field" style="left:15.0%;top:32.3%;width:19.5%;height:2.5%"><input name="aadhaar_number" inputmode="numeric" maxlength="12" aria-label="Aadhaar number (optional)"></div>
-      <div class="pdf-field" style="left:47.4%;top:32.3%;width:18.6%;height:2.5%"><input name="email" type="email" aria-label="Email address"></div>
-      <div class="pdf-field" style="left:78.0%;top:32.3%;width:18.8%;height:2.5%"><span class="upload-hint">Photo uploaded above</span></div>
+      <section class="admission-box">
+        <h2>4. GUARDIAN INFORMATION</h2>
+        <div class="admission-fields two-col">
+          <label>Father's Name *<input name="father_name" required></label>
+          <label>Mother's Name<input name="mother_name"></label>
+          <label>Guardian Name<input name="guardian_name"></label>
+          <label>Relation with Student<input name="relation"></label>
+          <label>Annual Family Income<input name="annual_income" inputmode="numeric"></label>
+          <label>Guardian Is<select name="guardian_is"><option value="">Select guardian</option><option>Father</option><option>Mother</option><option>Other Guardian</option></select></label>
+          <label class="span-2">Main Subject / Course *<select name="course" id="admissionCourse" required><option value="">Choose subject / course</option><option value="Stage 1 - 3 Years">Stage 1 – 3 Years</option><option value="Stage 2 - 2 Years">Stage 2 – 2 Years</option><option value="Stage 3 - 1 Year">Stage 3 – 1 Year</option><option value="Stage 4 - 6 Months">Stage 4 – 6 Months</option><option value="Final & Master Level - 6 Months">Final &amp; Master Level – 6 Months</option><option value="Typing">Typing</option></select></label>
+        </div>
+      </section>
 
-      <div class="pdf-field" style="left:16.2%;top:32.3%;width:18.0%;height:2.5%"><select name="session" required aria-label="Admission session"><option value="2026-2027">2026–2027</option><option value="2027-2028">2027–2028</option></select></div>
-      <div class="pdf-field" style="left:58.2%;top:32.3%;width:38.6%;height:2.5%"><input name="desired_class" required aria-label="Desired class of admission"></div>
-      <div class="pdf-field" style="left:16.2%;top:35.0%;width:18.0%;height:2.5%"><input name="last_class" aria-label="Last class"></div>
-      <div class="pdf-field" style="left:47.5%;top:35.0%;width:48.0%;height:2.5%"><input name="last_school_name" aria-label="Last school name"></div>
-
-      <div class="pdf-field pdf-textarea" style="left:16.2%;top:40.0%;width:82.0%;height:5.0%"><textarea name="address" aria-label="Full address"></textarea></div>
-
-      <div class="pdf-field" style="left:15.0%;top:47.4%;width:31.4%;height:2.5%"><input name="father_name" required aria-label="Father's name"></div>
-      <div class="pdf-field" style="left:60.0%;top:47.4%;width:35.0%;height:2.5%"><input name="mother_name" aria-label="Mother's name"></div>
-      <div class="pdf-field" style="left:15.0%;top:50.3%;width:31.4%;height:2.5%"><input name="guardian_name" required aria-label="Guardian name"></div>
-      <div class="pdf-field" style="left:60.0%;top:50.3%;width:35.0%;height:2.5%"><input name="relation" aria-label="Relation"></div>
-      <div class="pdf-field" style="left:15.0%;top:53.2%;width:31.4%;height:2.5%"><input name="annual_income" aria-label="Annual income"></div>
-      <div class="pdf-field" style="left:60.0%;top:53.2%;width:35.0%;height:2.5%"><select name="guardian_is" aria-label="Guardian is"><option value="">Select</option><option>Father</option><option>Mother</option><option>Other Guardian</option></select></div>
-      <div class="pdf-field" style="left:15.0%;top:56.1%;width:31.4%;height:2.5%"><input name="guardian_email" type="email" aria-label="Guardian email address"></div>
-      <div class="pdf-field" style="left:60.0%;top:56.1%;width:23.0%;height:2.5%"><select name="course" id="admissionCourse" required aria-label="Main subject or course"><option value="">Choose course</option><option value="Stage 1 - 3 Years">Stage 1 – 3 Years</option><option value="Stage 2 - 2 Years">Stage 2 – 2 Years</option><option value="Stage 3 - 1 Year">Stage 3 – 1 Year</option><option value="Stage 4 - 6 Months">Stage 4 – 6 Months</option><option value="Final & Master Level - 6 Months">Final & Master Level – 6 Months</option></select></div><div class="pdf-field" id="admissionPartWrap" style="left:83.3%;top:56.1%;width:13.3%;height:2.5%;display:none"><select name="course_part" id="admissionPart" aria-label="Course part"><option value="">Part</option></select></div>
-
-      <div class="pdf-field" style="left:3.1%;top:61.7%;width:46.9%;height:6.2%"><input class="file-overlay" type="file" name="guardian_signature" accept=".jpg,.jpeg,image/jpeg" aria-label="Guardian signature optional"></div>
-      <div class="pdf-field" style="left:50.0%;top:61.7%;width:48.3%;height:6.2%"><input class="file-overlay" type="file" name="student_signature" accept=".jpg,.jpeg,image/jpeg" aria-label="Student signature optional"></div>
-
-      <div class="pdf-form-consent"><label><input type="checkbox" name="declaration" value="yes" required> I confirm the information is true and correct.</label></div>
+      <section class="admission-box">
+        <h2>5. NOTE &amp; SIGNATURES</h2>
+        <div class="admission-fields"><label>Note / Additional Information<textarea name="notes" rows="2" placeholder="Write any additional information here"></textarea></label></div>
+        <div class="admission-signature-grid">
+          <label>Guardian Signature<input type="file" name="guardian_signature" accept=".jpg,.jpeg,image/jpeg"></label>
+          <label>Student Signature<input type="file" name="student_signature" accept=".jpg,.jpeg,image/jpeg"></label>
+        </div>
+      </section>
+      <p class="admission-declaration"><label><input type="checkbox" name="declaration" value="yes" required> I confirm that the information provided above is true and correct.</label></p>
+      <p class="admission-form-note">* চিহ্নিত ঘরগুলি পূরণ করা বাধ্যতামূলক। পরিষ্কার ছবি ও সঠিক তথ্য দিন।</p>
+      <div class="admission-submit"><button class="btn primary" type="submit">Submit Admission Application</button></div>
+      <p class="form-message" id="admissionMsg"></p>
     </div>
-    <p class="pdf-form-note">ছবির ফর্মে নির্দিষ্ট ঘরে ক্লিক করে তথ্য লিখুন। Student photo JPG/JPEG (সর্বোচ্চ 2MB) বাধ্যতামূলক। স্বাক্ষর ঐচ্ছিক। Aadhaar ঐচ্ছিক।</p>
-    <button class="btn primary" type="submit">Submit Admission Application</button>
-    <p class="form-message" id="admissionMsg"></p>
   </form>
 
   <div id="admissionSuccess" class="hidden">
@@ -338,9 +373,27 @@
   <div class="section-head"><span class="eyebrow">MANAGEMENT ACCESS</span><h2>Admin & User Portal</h2><p>অনুমোদিত কর্মীদের জন্য সুরক্ষিত লগইন।</p></div>
   <form id="loginForm" class="form-card compact">
     <label>Login Type<select name="login_type" id="loginType"><option value="management">Management / Staff</option><option value="student">Student</option><option value="parent">Parent</option></select></label>
-    <label>Role<select name="role" id="loginRole"><option>Admin</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Joint Secretary</option><option>Accounts Manager</option><option>Social Media Handling & Promotion</option><option>Executive Member 1</option><option>Executive Member 2</option><option>Executive Member 3</option></select></label>
+    <label>Role<select name="role" id="loginRole"><option>Admin</option><option>Manager</option><option>Teacher</option><option>Staff</option><option>President</option><option>Vice President</option><option>Secretary</option><option>Joint Secretary</option><option>Accounts Manager</option><option>Social Media Handling & Promotion</option><option>Executive Member 1</option><option>Executive Member 2</option><option>Executive Member 3</option></select></label>
     <label>Login ID / Student ID / Roll Number<input name="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-    <button class="btn primary" type="submit">Sign In</button><p id="loginMsg" class="form-message"></p>
+    <button class="btn primary" type="submit">Sign In</button>
+    <p class="form-message"><button id="forgotPasswordBtn" class="text-link" type="button">Forgot Password?</button></p>
+    <p id="loginMsg" class="form-message" aria-live="polite"></p>
+  </form>
+  <form id="forgotPasswordForm" class="form-card compact hidden">
+    <h3>Reset Admin Password</h3>
+    <p>আপনার Supabase Admin account-এর registered email দিন। password reset link ইমেইলে পাঠানো হবে।</p>
+    <label>Admin Email Address<input name="email" type="email" autocomplete="email" required></label>
+    <button class="btn primary" type="submit">Send Reset Link</button>
+    <button id="cancelForgotPassword" class="btn secondary" type="button">Back to Login</button>
+    <p id="forgotPasswordMsg" class="form-message" aria-live="polite"></p>
+  </form>
+  <form id="recoveryPasswordForm" class="form-card compact hidden">
+    <h3>Set New Admin Password</h3>
+    <p>নতুন password দিন। কমপক্ষে ১২ অক্ষর ব্যবহার করুন।</p>
+    <label>New Password<input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Confirm New Password<input name="confirm_password" type="password" autocomplete="new-password" minlength="12" required></label>
+    <button class="btn primary" type="submit">Update Password</button>
+    <p id="recoveryPasswordMsg" class="form-message" aria-live="polite"></p>
   </form>
   <form id="firstLoginSetup" class="form-card compact hidden"><h3>Update Demo Login</h3><p>প্রথমবার প্রবেশের পরে নিজের Login ID, Email ও Password সেট করুন।</p><label>Your Name<input name="display_name" required></label><label>Email Address<input name="email" type="email" required></label><label>New Login ID<input name="login_id" required minlength="4"></label><label>New Password<input name="password" type="password" required minlength="8"></label><label>Confirm Password<input name="confirm_password" type="password" required minlength="8"></label><button class="btn primary" type="submit">Save New Login Details</button><p id="setupMsg" class="form-message"></p></form>
   <div id="signedInPanel" class="form-card hidden"><h3 id="signedInTitle">Signed in</h3><p id="signedInInfo"></p><button id="logoutDemo" class="btn secondary" type="button">Sign Out</button></div>

@@ -1078,6 +1078,9 @@
 
   const roleNames = [
     "Admin",
+    "Manager",
+    "Teacher",
+    "Staff",
     "President",
     "Vice President",
     "Secretary",
@@ -1165,6 +1168,104 @@
 
   updateLoginType();
 
+  // =====================================================
+  // SUPABASE ADMIN PASSWORD RECOVERY
+  // Demo Staff / Student / Parent credentials are browser-local
+  // and cannot be securely reset by email. Only Supabase Admin
+  // accounts use the recovery email flow below.
+  // =====================================================
+
+  const forgotForm = $("#forgotPasswordForm");
+  const recoveryForm = $("#recoveryPasswordForm");
+  const loginForm = $("#loginForm");
+
+  $("#forgotPasswordBtn")?.addEventListener("click", () => {
+    const type = $("#loginType")?.value;
+    const role = $("#loginRole")?.value;
+    if (type !== "management" || role !== "Admin") {
+      $("#loginMsg").textContent =
+        "এই Forgot Password সুবিধাটি Supabase Admin account-এর জন্য। Staff / Teacher / Manager / Student account reset করতে school administrator-এর সঙ্গে যোগাযোগ করুন।";
+      return;
+    }
+    loginForm?.classList.add("hidden");
+    forgotForm?.classList.remove("hidden");
+    const loginEmail = loginForm?.elements.email?.value?.trim();
+    if (loginEmail && forgotForm?.elements.email) {
+      forgotForm.elements.email.value = loginEmail;
+    }
+    $("#forgotPasswordMsg").textContent = "";
+  });
+
+  $("#cancelForgotPassword")?.addEventListener("click", () => {
+    forgotForm?.classList.add("hidden");
+    loginForm?.classList.remove("hidden");
+  });
+
+  forgotForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const email = String(new FormData(forgotForm).get("email") || "").trim();
+    const db = window.TAS_SUPABASE;
+    if (!db) {
+      $("#forgotPasswordMsg").textContent = "Supabase সংযোগ পাওয়া যাচ্ছে না। config.js এবং internet connection পরীক্ষা করুন।";
+      return;
+    }
+    const button = forgotForm.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    $("#forgotPasswordMsg").textContent = "Reset email পাঠানো হচ্ছে...";
+    try {
+      const redirectTo = new URL(window.location.pathname, window.location.origin).toString();
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      $("#forgotPasswordMsg").textContent = "যদি এই email-টি Supabase Admin account-এর সঙ্গে যুক্ত থাকে, password reset link পাঠানো হয়েছে। Inbox ও Spam folder দেখুন।";
+    } catch (error) {
+      $("#forgotPasswordMsg").textContent = "Reset email পাঠানো যায়নি: " + (error?.message || "আবার চেষ্টা করুন।");
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  recoveryForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(recoveryForm));
+    if (data.password !== data.confirm_password) {
+      $("#recoveryPasswordMsg").textContent = "দুটি password এক হয়নি।";
+      return;
+    }
+    if (String(data.password).length < 12) {
+      $("#recoveryPasswordMsg").textContent = "কমপক্ষে ১২ অক্ষরের password দিন।";
+      return;
+    }
+    const db = window.TAS_SUPABASE;
+    if (!db) {
+      $("#recoveryPasswordMsg").textContent = "Supabase সংযোগ পাওয়া যাচ্ছে না।";
+      return;
+    }
+    const button = recoveryForm.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+      const { error } = await db.auth.updateUser({ password: data.password });
+      if (error) throw error;
+      $("#recoveryPasswordMsg").textContent = "Password সফলভাবে পরিবর্তন হয়েছে। এখন নতুন password দিয়ে Login করুন।";
+      await db.auth.signOut();
+      recoveryForm.classList.add("hidden");
+      loginForm?.classList.remove("hidden");
+      loginForm?.reset();
+      updateLoginType();
+    } catch (error) {
+      $("#recoveryPasswordMsg").textContent = "Password পরিবর্তন হয়নি: " + (error?.message || "আবার চেষ্টা করুন।");
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  window.TAS_SUPABASE?.auth.onAuthStateChange(event => {
+    if (event === "PASSWORD_RECOVERY") {
+      loginForm?.classList.add("hidden");
+      forgotForm?.classList.add("hidden");
+      recoveryForm?.classList.remove("hidden");
+      $("#recoveryPasswordMsg").textContent = "নতুন password সেট করুন।";
+    }
+  });
 
   // =====================================================
   // ADMIN SESSION VERIFICATION

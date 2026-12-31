@@ -63,3 +63,12 @@ UPDATE v6 – ADMISSION / ADMIN STUDIO / STUDENT FLOW
 - Admin can upload Principal, Secretary and Affiliated Authority signatures once; generated documents reuse the saved signatures automatically.
 - All local demo data, uploaded signature images and template backgrounds remain in browser localStorage. This is not central secure storage or production authentication. Supabase / secure backend integration is still required for shared multi-device records and production privacy.
 - Browser interactive end-to-end test was not completed; JavaScript syntax and static HTML checks passed.
+
+
+--- UPDATE v7 – LOGIN / FORGOT PASSWORD ---
+- Login role list now includes Admin, Manager, Teacher and Staff; previous committee-role choices remain available.
+- Added Forgot Password email request for the Supabase-authenticated Admin account.
+- Added password recovery screen to set a new Admin password after opening the email link.
+- The recovery redirect uses the current website origin/path. Add the deployed Netlify URL (and preview URL if needed) to Supabase Authentication → URL Configuration → Redirect URLs.
+- Manager / Teacher / Staff and Student / Parent accounts in this static ZIP remain browser-local demo credentials. They do not have secure email-based password reset; contact the school administrator to reset/re-provision them. Do not use this demo login for real student data.
+- Checks performed: JavaScript syntax check passed for app.js and enhancements.js; HTML parser check passed. No live Supabase credentials or deployed-site end-to-end login test was available, so email delivery and actual login are not claimed as verified.

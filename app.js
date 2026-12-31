@@ -245,27 +245,32 @@
 
   function admissionPreviewHTML(d) {
     const esc = escapeHtml;
-    const positions = {
-      student_name:[15.0,18.1,19.5,2.5], dob:[47.4,18.1,18.6,2.5], gender:[78.0,18.1,18.8,2.5],
-      blood_group:[15.0,22.8,19.5,2.5], category:[47.4,22.8,18.6,2.5], religion:[78.0,22.8,18.8,2.5],
-      whatsapp_number:[15.0,27.6,19.5,2.5], nationality:[47.4,27.6,18.6,2.5], phone:[78.0,27.6,18.8,2.5],
-      aadhaar_number:[15.0,32.3,19.5,2.5], email:[47.4,32.3,18.6,2.5], session:[16.2,32.3,18,2.5],
-      desired_class:[58.2,32.3,38.6,2.5], last_class:[16.2,35.0,18,2.5], last_school_name:[47.5,35.0,48,2.5],
-      address:[16.2,40.0,82,5], father_name:[15,47.4,31.4,2.5], mother_name:[60,47.4,35,2.5],
-      guardian_name:[15,50.3,31.4,2.5], relation:[60,50.3,35,2.5], annual_income:[15,53.2,31.4,2.5],
-      guardian_is:[60,53.2,35,2.5], guardian_email:[15,56.1,31.4,2.5], course:[60,56.1,23,2.5], course_part:[83.3,56.1,13.3,2.5]
-    };
-    const fields = Object.entries(positions).map(([key,p]) => {
-      const value = d[key] || '';
-      if (!value) return '';
-      const [l,t,w,h] = p;
-      return `<div class="pdf-printed-value ${key==='address'?'multiline':''}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">${esc(value)}</div>`;
-    }).join('');
-    const photo = d.studentPhotoData ? `<img class="pdf-preview-photo" src="${d.studentPhotoData}" alt="Student photo">` : '';
-    const gs = d.guardianSignatureData ? `<img class="pdf-preview-signature guardian" src="${d.guardianSignatureData}" alt="Guardian signature">` : '';
-    const ss = d.studentSignatureData ? `<img class="pdf-preview-signature student" src="${d.studentSignatureData}" alt="Student signature">` : '';
-    const admissionArtwork = new URL("assets/admission-form-template.png", window.location.href).href;
-    return `<div class="pdf-preview-sheet"><img class="pdf-form-background" src="${admissionArtwork}" alt="Original admission form design">${fields}<div class="pdf-printed-value pdf-app-ref" style="left:72.5%;top:13.85%;width:22%;height:2.4%">${esc(d.application_ref)}</div><div class="pdf-printed-value" style="left:3%;top:91%;width:94%;height:2.2%;font-weight:bold">Student ID: ${esc(d.student_id||"Pending")} · Roll: ${esc(d.roll_number||"Pending")} · Registration: ${esc(d.registration_number||d.application_ref)}</div>${photo}${gs}${ss}</div>`;
+    const row = (label, value) => `<div class="admission-print-cell"><b>${label}</b><span>${esc(value || "—")}</span></div>`;
+    const photo = d.studentPhotoData ? `<img class="admission-print-photo" src="${d.studentPhotoData}" alt="Student photo">` : "";
+    const guardian = d.guardianSignatureData ? `<img class="admission-print-sign" src="${d.guardianSignatureData}" alt="Guardian signature">` : "";
+    const student = d.studentSignatureData ? `<img class="admission-print-sign" src="${d.studentSignatureData}" alt="Student signature">` : "";
+    return `<div class="pdf-preview-sheet admission-print-sheet">
+      <header class="admission-print-head"><img src="assets/tota-art-school-logo.png" alt="Tota Art School logo">
+      <div><h1>TOTA ART SCHOOL &amp; CULTURAL ACADEMY</h1><b>ESTD: 2008</b>
+      <p>Jibantala Bazar, Ghatakpukur Road, Canning-II, South 24 Parganas – 743502, W.B.</p>
+      <p>CONTACT: 7001959346 · 9609451341 · 9064540748 · 7384461752</p>
+      <b>Tota Art School is an Accredited Creative Institute of Suro Bharati Sangeet Kala Kendra (SBSKK)</b>
+      <p>Recognized by the Ministry of MSME, Government of India &amp; Society Registration, Government of India</p></div>${photo}</header>
+      <div class="admission-print-title"><b>ADMISSION APPLICATION FORM</b><b>SESSION: ${esc(d.session)}</b><b>Application No.: ${esc(d.application_ref)}</b></div>
+      <section><h2>1. BASIC INFORMATION</h2><div class="admission-print-grid three">
+      ${row("Student Name",d.student_name)}${row("Date of Birth",d.dob)}${row("Gender",d.gender)}
+      ${row("Blood Group",d.blood_group)}${row("Category",d.category)}${row("Religion",d.religion)}
+      ${row("WhatsApp Number",d.whatsapp_number)}${row("Nationality",d.nationality)}${row("Mobile Number",d.phone)}
+      ${row("Aadhaar Number",d.aadhaar_number)}${row("Email Address",d.email)}</div></section>
+      <section><h2>2. EDUCATIONAL INFORMATION</h2><div class="admission-print-grid two">
+      ${row("Desired Class of Admission",d.desired_class)}${row("Last Class",d.last_class)}${row("Last School Name",d.last_school_name)}</div></section>
+      <section><h2>3. ADDRESS INFORMATION</h2><div class="admission-print-grid">${row("Full Address",d.address)}</div></section>
+      <section><h2>4. GUARDIAN INFORMATION</h2><div class="admission-print-grid two">
+      ${row("Father's Name",d.father_name)}${row("Mother's Name",d.mother_name)}${row("Guardian Name",d.guardian_name)}${row("Relation",d.relation)}${row("Annual Income",d.annual_income)}${row("Guardian Is",d.guardian_is)}${row("Main Subject / Course",d.course)}</div></section>
+      <section><h2>5. NOTE &amp; SIGNATURES</h2><div class="admission-print-note">${esc(d.notes || "—")}</div>
+      <div class="admission-print-signatures"><div><b>GUARDIAN SIGNATURE</b>${guardian}</div><div><b>STUDENT SIGNATURE</b>${student}</div></div></section>
+      <div class="admission-print-footer">Student ID: ${esc(d.student_id||"Pending")} · Roll: ${esc(d.roll_number||"Pending")} · Registration: ${esc(d.registration_number||d.application_ref)}</div>
+    </div>`;
   }
 
   // ---------- PRINT / PDF ----------
@@ -278,12 +283,10 @@
     const watermarkUrl = new URL("assets/tota-art-school-logo.png", window.location.href).href;
     printWindow.document.open();
     printWindow.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Tota Art School Admission Application</title><style>
-      @page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;width:210mm;height:297mm;background:#fff}
-      .pdf-preview-sheet{position:relative;width:210mm;height:297mm;overflow:hidden}.pdf-preview-sheet:after{content:"";position:absolute;z-index:1;inset:18%;background:url("${watermarkUrl}") center/contain no-repeat;opacity:.055;pointer-events:none}.pdf-form-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-      .pdf-printed-value{position:absolute;display:flex;align-items:center;overflow:hidden;padding:0 1mm;font:9pt Arial,sans-serif;color:#111;white-space:nowrap}
-      .pdf-printed-value.multiline{white-space:pre-wrap;align-items:flex-start;font-size:8pt}.pdf-app-ref{font-size:8pt;font-weight:bold}
-      .pdf-preview-photo{position:absolute;left:83%;top:2.9%;width:13%;height:10.3%;object-fit:cover}
-      .pdf-preview-signature{position:absolute;top:63.8%;width:43%;height:6%;object-fit:contain}.pdf-preview-signature.guardian{left:4%}.pdf-preview-signature.student{left:51%}
+      @page{size:A4 portrait;margin:8mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;font:8pt Arial,sans-serif;color:#17294c}
+      .pdf-preview-sheet{width:194mm;min-height:281mm;overflow:hidden}.admission-print-head{display:grid;grid-template-columns:27mm 1fr 25mm;gap:3mm;align-items:center;border-bottom:2px solid #142b58;padding-bottom:2mm;text-align:center}
+      .admission-print-head>img:first-child{width:26mm;height:25mm;object-fit:contain}.admission-print-head h1{font-size:13pt;margin:0 0 1mm}.admission-print-head p{font-size:6.5pt;margin:1mm 0}.admission-print-head b{font-size:7pt}.admission-print-photo{width:24mm;height:27mm;object-fit:cover;border:1px solid #142b58}
+      .admission-print-title{display:grid;grid-template-columns:1.2fr .8fr 1fr;background:#edf1f7;border:1px solid #8793a7;margin:2mm 0;text-align:center}.admission-print-title b{padding:2mm 1mm;border-right:1px solid #8793a7;font-size:7pt}.admission-print-sheet section{border:1px solid #9ba8bb;margin-top:2mm;break-inside:avoid}.admission-print-sheet h2{background:#142b58;color:white;margin:0;padding:1.5mm 2mm;font-size:7pt}.admission-print-grid{display:grid;grid-template-columns:1fr}.admission-print-grid.two{grid-template-columns:1fr 1fr}.admission-print-grid.three{grid-template-columns:1fr 1fr 1fr}.admission-print-cell{padding:1.5mm 2mm;border-right:1px solid #d1d7e1;border-bottom:1px solid #d1d7e1;min-height:10mm;display:flex;flex-direction:column;gap:1mm;overflow-wrap:anywhere}.admission-print-cell b{font-size:6.5pt;color:#34425a}.admission-print-cell span{font-size:8pt;color:#111}.admission-print-note{padding:2mm;min-height:10mm;white-space:pre-wrap}.admission-print-signatures{display:grid;grid-template-columns:1fr 1fr}.admission-print-signatures>div{height:22mm;border-top:1px solid #ccd2dd;padding:2mm;display:flex;flex-direction:column;gap:2mm}.admission-print-sign{max-width:40mm;max-height:12mm;object-fit:contain}.admission-print-footer{margin-top:3mm;padding-top:2mm;border-top:1px solid #ccd2dd;text-align:center;font-weight:bold}
     </style></head><body>${html}<script>window.onload=()=>setTimeout(()=>window.print(),400);<\/script></body></html>`);
     printWindow.document.close();
   }
@@ -320,6 +323,16 @@
   // ==========================================
 
   const admissionForm = $("#admissionForm");
+  admissionForm?.querySelector('[name="student_photo"]')?.addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    const preview = admissionForm.querySelector(".admission-photo-preview");
+    const placeholder = admissionForm.querySelector(".photo-placeholder");
+    if (!file || !preview) return;
+    if (!file.type.startsWith("image/")) { event.target.value = ""; toast("Please choose an image file."); return; }
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    if (placeholder) placeholder.hidden = true;
+  });
 
   admissionForm?.addEventListener("submit", async event => {
     event.preventDefault();
@@ -362,6 +375,8 @@
       }
 
       const applicationRef = makeReference();
+      const applicationNo = document.querySelector("#admissionApplicationNo");
+      if (applicationNo) applicationNo.textContent = applicationRef;
 
       setMessage(
         "#admissionMsg",
