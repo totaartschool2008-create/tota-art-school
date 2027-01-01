@@ -73,7 +73,7 @@
   const routeIds = [
     "home", "about", "recognition", "academics", "admission",
     "students", "fees", "gallery", "events", "documents",
-    "studio", "portal", "location", "contact"
+    "studio", "portal", "location", "contact", "mission-vision"
   ];
 
   const sessionKey = "tas_demo_session_v2";
@@ -92,12 +92,13 @@
     document.body.classList.add("route-mode");
     document.body.classList.toggle("home-route", id === "home");
 
+    const homeSections = new Set(["home", "fees", "academics", "mission-vision"]);
     routeIds.forEach(r => {
       const el = document.getElementById(r);
-
       if (el) {
-        el.classList.toggle("route-active", r === id);
-        el.setAttribute("aria-hidden", r === id ? "false" : "true");
+        const visible = id === "home" ? homeSections.has(r) : r === id;
+        el.classList.toggle("route-active", visible);
+        el.setAttribute("aria-hidden", visible ? "false" : "true");
       }
     });
 
