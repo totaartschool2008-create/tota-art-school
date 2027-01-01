@@ -670,6 +670,41 @@
   }
 
   // ==========================================
+  // PUBLIC CONTENT PUBLISHED FROM ADMIN CONTROL CENTER
+  // ==========================================
+  async function loadAdminPublishedContent() {
+    if (!db) return;
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    try {
+      const [{ data: content, error: contentError }, { data: media, error: mediaError }] = await Promise.all([
+        db.from("site_content").select("category,title,body,image_url,sort_order").eq("published", true).order("sort_order"),
+        db.from("site_media").select("caption,media_type,media_url,sort_order").eq("published", true).order("sort_order")
+      ]);
+      if (!contentError && Array.isArray(content)) {
+        const events = content.filter(x => ["activities","workshop","exhibition","competition","notices"].includes(x.category));
+        const academics = content.filter(x => ["courses","admission_process"].includes(x.category));
+        const academicGrid = document.getElementById("publicAcademicsGrid");
+        if (academicGrid && academics.length) academicGrid.innerHTML = academics.map(x => `<article class="tile">${x.image_url ? `<img src="${safe(x.image_url)}" alt="" loading="lazy">` : ""}<h3>${safe(x.title)}</h3><p>${safe(x.body)}</p></article>`).join("");
+        const grid = document.getElementById("publicEventsGrid");
+        if (grid && events.length) grid.innerHTML = events.map(x => `<article class="tile">${x.image_url ? `<img src="${safe(x.image_url)}" alt="" loading="lazy">` : ""}<h3>${safe(x.title)}</h3><p>${safe(x.body)}</p><small>${safe(x.category)}</small></article>`).join("");
+        const docs = content.filter(x => x.category === "documents");
+        const docGrid = document.getElementById("publicDocumentsGrid");
+        if (docGrid && docs.length) docGrid.innerHTML = docs.map(x => `<article class="tile"><h3>${safe(x.title)}</h3><p>${safe(x.body)}</p>${x.image_url ? `<a href="${safe(x.image_url)}" target="_blank" rel="noopener">View document</a>` : ""}</article>`).join("");
+      }
+      if (!mediaError && Array.isArray(media)) {
+        const gallery = document.getElementById("publicGalleryGrid");
+        if (gallery && media.length) gallery.innerHTML = media.map(x => `<figure class="gallery-card">${x.media_type === "video" ? `<a href="${safe(x.media_url)}" target="_blank" rel="noopener">▶ Watch video</a>` : `<img src="${safe(x.media_url)}" alt="${safe(x.caption)}" loading="lazy">`}<figcaption>${safe(x.caption)}</figcaption></figure>`).join("");
+      }
+      const { data: team, error: teamError } = await db.from("management_profiles_public").select("designation,full_name,photo_url,personal_details");
+      if (!teamError && Array.isArray(team) && team.length) {
+        const grid = document.querySelector(".management-grid");
+        if (grid) grid.innerHTML = team.map(x => `<article class="member-card">${x.photo_url ? `<img src="${safe(x.photo_url)}" alt="${safe(x.full_name)}">` : ""}<b>${safe(x.full_name)}</b><small>${safe(x.designation)}</small>${x.personal_details ? `<p>${safe(x.personal_details)}</p>` : ""}</article>`).join("");
+      }
+    } catch (error) { console.warn("Published homepage content could not be loaded:", error); }
+  }
+  loadAdminPublishedContent();
+
+  // ==========================================
   // CONNECTION STATUS
   // ==========================================
 

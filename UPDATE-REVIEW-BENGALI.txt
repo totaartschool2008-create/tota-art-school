@@ -65,3 +65,11 @@ Supabase schema ও RLS তৈরি করে students, student_documents, exam
 templates, template_fields, management_profiles এবং role_permissions যুক্ত করতে হবে;
 তারপর frontend-কে secure API-র সঙ্গে সংযুক্ত করতে হবে। Cashfree integration এবং
 webhook verification আলাদা server-side ধাপে করতে হবে।
+
+UPDATE 2027-01-01 — ADMIN CONTROL CENTER
+- Replaced dashboard side-menu links that previously sent Admin users to public index.html anchors with in-dashboard module navigation.
+- Added dedicated workspaces for Management Profiles (13 designations), Student Register, Admission Applications, Admission Criteria, Courses & Examinations, Fees & Accounts, Documents, Gallery, Activities, Workshops, Exhibitions, Competitions, Reports and Settings.
+- Added Admin SQL migration 004_admin_control_center.sql for site content, gallery media, student register, payment reference review, fee structure and secure Admin RLS policies.
+- Added public homepage data loading for published management profiles, course/admission information, events, documents and gallery media; fee table/session reads the Supabase fee records.
+- Admin actions require the existing Supabase Admin/Super Admin role. Run migration 004 in Supabase before deploying this version.
+- Static syntax/HTML parsing checks passed. Live Supabase migration, RLS, upload, login and public publishing tests are not claimed as completed.
