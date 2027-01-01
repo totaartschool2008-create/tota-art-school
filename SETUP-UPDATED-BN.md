@@ -94,3 +94,7 @@ Next.js backend deploy করলে Node.js host ব্যবহার করু
 Student Ledger / Document Generator-এর আগের browser-local prototype-কে এই আপডেটে Supabase student database হিসেবে রূপান্তর করা হয়নি। Student records, document templates, signatures ও related local demo data এখনো সম্পূর্ণ central secure database-backed নয়। Admin Dashboard-এর Staff profile metadata ও Fee Structure database-backed; কিন্তু Auth user creation/email synchronization/password reset-এর পূর্ণ Admin UI এখনও আলাদা secure server-side function চায়।
 
 বাস্তব শিক্ষার্থীর সংবেদনশীল তথ্য ব্যবহার করার আগে পূর্ণ RLS audit, server-side role enforcement, private file access, backup এবং end-to-end testing সম্পন্ন করুন।
+
+## গুরুত্বপূর্ণ: আগে থেকেই Supabase Database থাকলে
+
+যদি আপনার Supabase-এ আগে থেকেই `students`, `user_roles` বা `staff_profiles`-এর মতো Table থাকে, তাহলে পুরোনো `001` থেকে `004` Migration অন্ধভাবে আবার চালাবেন না। আগে Database backup/export নিন। এই প্যাকেজে `backend-nextjs/supabase/migrations/005_existing_supabase_compatibility.sql` নামে একটি additive compatibility migration যোগ করা হয়েছে। এটি পুরোনো Table মুছে না দিয়ে অনুপস্থিত Column/Table যোগ করার জন্য তৈরি। তবুও আপনার প্রকৃত Schema-এর সঙ্গে মিলিয়ে Admin SQL Editor-এ চালানোর আগে পর্যালোচনা আবশ্যক। এটি চালালেই পুরো অ্যাপ বা Cashfree payment production-ready হয়ে যায় না; API, RLS, role mapping এবং sandbox end-to-end test করতে হবে।

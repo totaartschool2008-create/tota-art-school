@@ -1,0 +1,26 @@
+TOTA ART SCHOOL — NEW MODULE ADDITIONS (2027-01-01)
+=====================================================
+
+Added to backend-nextjs:
+1. Admin Student & Document Management Studio (/admin/studio)
+2. Student ledger create/update/search by Student ID, Roll Number and Registration Number
+3. Management profiles (9 slots) and Teaching Staff (3 Assistant Teacher slots), Admin upload/edit/publish
+4. Document template settings and uploaded logo, seal, signatures and UPI QR
+5. Student ID, Management ID, Registration Certificate, Admit Card, Certificate-cum-Mark Sheet and Diploma Certificate record/print preview
+6. Print / Save as PDF through browser print
+7. Public published-only staff profiles, registration documents, document archive, events, affiliate institutes and diploma examination information
+8. Institute affiliation application form
+9. Course-wise fee structure settings and public display
+10. Cashfree server-side order creation, payment API verification and signed webhook processing
+11. Admin Cashfree payment records
+12. Root Netlify configuration for the Next.js server-connected application
+
+Setup required:
+- Run backend-nextjs/supabase/migrations/004_student_studio_public_cms_cashfree.sql after migrations 001–003.
+- Configure backend-nextjs/.env.example values in the hosting provider.
+- Add actual verified staff details and school identity assets from Admin.
+- Add Cashfree merchant credentials and webhook secret from the school's own Cashfree account.
+- Deploy with Netlify using the root netlify.toml.
+
+No real staff names, credentials, school QR, signatures or Cashfree secrets have been invented.
+The live Supabase and Cashfree account flows require owner credentials and a production test.
