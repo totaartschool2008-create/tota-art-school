@@ -1,3 +1,0 @@
-"use client";
-import {useEffect,useState} from "react";
-export default function PaymentReturnStatus({orderId}:{orderId:string}){const [status,S]=useState("Checking payment status securely…");useEffect(()=>{if(!orderId){S("No payment reference was returned.");return;}fetch(`/api/payments/cashfree/verify?order_id=${encodeURIComponent(orderId)}`).then(r=>r.json()).then(j=>S(j.verified?"Payment confirmed by Cashfree.":j.error||"Payment is not yet confirmed. The signed webhook may still be processing.")).catch(()=>S("Payment verification is temporarily unavailable. Please contact the school office with the order reference."))},[orderId]);return <p className="notice">{status}</p>}

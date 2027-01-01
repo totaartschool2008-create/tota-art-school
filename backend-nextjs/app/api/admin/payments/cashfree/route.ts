@@ -1,2 +1,0 @@
-import {NextResponse} from "next/server";import {supabaseAdmin} from "@/lib/supabase-admin";import {getSessionUser} from "@/lib/session";
-export async function GET(){const u=await getSessionUser();if(!u||!["admin","ceo","cashier"].includes(u.role))return NextResponse.json({error:"Forbidden"},{status:403});const {data,error}=await supabaseAdmin().from("fee_payments_cashfree").select("*").order("created_at",{ascending:false}).limit(500);if(error)return NextResponse.json({error:error.message},{status:500});return NextResponse.json({data});}

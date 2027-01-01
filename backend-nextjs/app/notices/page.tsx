@@ -1,4 +1,0 @@
-import Link from "next/link";
-import {supabaseAdmin} from "@/lib/supabase-admin";
-export const dynamic="force-dynamic";
-export default async function Notices(){let events:any[]=[];try{const {data}=await supabaseAdmin().from("school_events").select("*").eq("published",true).order("event_date");events=data||[]}catch{}return <main><section className="section"><div className="section-head"><small>UPDATES</small><h1>Notices & Upcoming Events</h1><p>Official updates published by the school administration.</p></div>{events.length?<div className="grid three">{events.map(e=><article className="tile" key={e.id}><h3>{e.title}</h3><p>{e.event_date||"Date to be announced"} · {e.venue||"Tota Art School"}</p><p>{e.details}</p></article>)}</div>:<p className="notice">No upcoming events have been published yet.</p>}<Link href="/">← Homepage</Link></section></main>}

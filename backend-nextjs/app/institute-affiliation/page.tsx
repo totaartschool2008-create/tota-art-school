@@ -1,2 +1,0 @@
-import Link from "next/link";import AffiliationForm from "./AffiliationForm";
-export default function InstituteAffiliation(){return <main><section className="section"><div className="section-head"><small>INSTITUTIONAL PARTNERSHIP</small><h1>Institute Affiliation Application</h1><p>Submit institute details for review by Tota Art School. Submission does not guarantee approval or affiliation.</p></div><AffiliationForm/><Link href="/">← Homepage</Link></section></main>}
