@@ -1,0 +1,4 @@
+import Link from "next/link";
+import {supabaseAdmin} from "@/lib/supabase-admin";
+export const dynamic="force-dynamic";
+export default async function DocumentArchive(){let docs:any[]=[];try{const {data}=await supabaseAdmin().from("school_documents").select("*").eq("published",true).order("created_at",{ascending:false});docs=data||[]}catch{}return <main><section className="section"><div className="section-head"><small>PUBLIC DOCUMENTS</small><h1>Document Archive</h1><p>Published institutional registration, trade licence, society and other approved records.</p></div>{docs.length?<div className="grid three">{docs.map(d=><article className="tile" key={d.id}><h3>{d.title}</h3><p>{d.category}</p>{d.description&&<p>{d.description}</p>}<a href={d.file_url} target="_blank" rel="noreferrer">View / Download Document →</a></article>)}</div>:<p className="notice">No documents have been published by Admin yet.</p>}<Link href="/">← Homepage</Link></section></main>}
