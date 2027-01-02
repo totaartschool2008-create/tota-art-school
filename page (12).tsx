@@ -1,0 +1,3 @@
+import Link from "next/link";
+const labels:Record<string,string>={"green-campus":"Green Campus","smoke-free-zone":"Smoke-Free Zone","ragging-free-campus":"Ragging-Free Campus","plastic-free-zone":"Plastic-Free Zone","parking-zone":"Parking Zone","washroom-zone":"Washroom Zone","shoe-zone":"Shoe Zone","main-road-direction":"Main Road Direction"};
+export default async function Facility({params}:{params:Promise<{slug:string}>}){const {slug}=await params;return <main><section className="form-wrap"><Link href="/#facilities">← Campus Facilities</Link><h1>{labels[slug]||"Campus Facility"}</h1><p>Facility information will be published after the school confirms the details.</p></section></main>}

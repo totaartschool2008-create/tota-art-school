@@ -1,0 +1,2 @@
+import { PaymentForm } from "../components";
+export default function Payment(){return <main><div className="form-wrap"><a href="/">← Home</a><h1>Online Fees Payment</h1><p>Monthly fee and other approved school fees.</p><PaymentForm purpose="School Fee" amount="" /></div></main>}

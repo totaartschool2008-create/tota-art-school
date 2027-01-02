@@ -1,0 +1,2 @@
+import { PaymentForm } from "../components";
+export default function StudentID(){return <main><div className="form-wrap"><a href="/">← Home</a><h1>Student ID Card Application</h1><div className="notice">ID Card fee is not yet confirmed. The amount will be set by the school administrator before accepting payment.</div><PaymentForm purpose="Student ID Card Fee" amount="" /></div></main>}

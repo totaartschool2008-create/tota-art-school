@@ -1,0 +1,7 @@
+Supplied school photos mapping:
+1.webp -> homepage-main.webp : Homepage hero banner
+2.webp -> campus-front-1.webp : School gallery exterior
+3.webp -> campus-front-2.webp : School gallery exterior
+4.webp -> campus-front-3.webp : School gallery exterior/signage
+5.webp -> campus-approach.webp : School approach road/exterior
+6.webp -> classroom.webp : Art classroom interior
