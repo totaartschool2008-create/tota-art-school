@@ -1,0 +1,82 @@
+TOTA ART SCHOOL — VERIFIED ENHANCEMENT PACKAGE
+============================================
+
+Confirmed values applied
+------------------------
+- Secondary contact number: 9609451341
+- PIN: 743502
+- Secretary: Iqbal Hossain Tarafdar
+- Student Ledger: digital student database concept
+
+Changes in this package
+-----------------------
+1. Homepage hero now uses a full-bleed background image slideshow using the supplied school images. The school name is displayed in English with Bengali below it.
+2. Main navigation now switches between page sections and no longer scrolls the long one-page layout to the clicked section.
+3. Pay Fees is removed from the top action bar; it remains accessible through the site navigation.
+4. Management list has the confirmed role order and profile placeholders, including two additional member slots.
+5. Academic stages and course parts are displayed. Admission course selection reveals D1/D2/D3 for Stage 1 and A1/A2 for Stage 2.
+6. Admission PDF overlay positions for the basic-information row have been aligned to the supplied admission-form artwork.
+7. Added a browser-based Student Entry / Ledger, document preview generator (ID, Admit, Marksheet), print/PDF actions, template style controls, draggable dynamic-field palette, and slideshow image upload.
+
+Important production limitations — read before deployment
+---------------------------------------------------------
+- Student records, uploaded images, slideshow choices and template settings in enhancements.js are currently stored in the browser's localStorage. They are not a shared or secure school database. Clearing browser data can remove them. Do not enter sensitive real student records into this prototype for production use.
+- The existing Supabase project configuration is retained. The static app's current app.js and the Next.js backend starter still use different data models. This package does NOT claim that the new ledger, roles, template editor, signatures, document records or permissions are integrated with Supabase.
+- The current document generator produces client-side previews and PDF/print output. It is not a centrally managed, audited certificate issuance system.
+- The template editor currently saves style settings and accepts dynamic fields in a preview drop zone. Full freeform drag/resize canvas, template catalogue CRUD, duplicate/delete/default operations and server-side template persistence remain to be implemented.
+- Role permissions are shown as a proposed matrix only. Production access control must be enforced by authenticated server APIs and Supabase Row Level Security, not browser UI.
+- Cashfree live checkout is NOT enabled by this package. A secure Cashfree integration requires merchant credentials stored server-side, order creation, signed webhook verification and payment status reconciliation. The existing UPI reference form must not be treated as verified payment.
+- No production Next.js build, live Supabase test, RLS audit, Cashfree test transaction, or Netlify deployment test is claimed.
+
+Deployment
+----------
+For the existing static Netlify site, publish the folder containing index.html, app.js, enhancements.js, config.js, styles.css and assets. Keep the existing Netlify publish-directory settings. Make a GitHub backup/branch before replacing files.
+
+Next production phase
+---------------------
+Implement and test the Supabase schema + RLS for students, student_documents, marks, exam_records, templates, template_fields, management_profiles and role_permissions; connect the frontend to those APIs; then configure Cashfree in the server environment and verify webhooks. Do not expose service-role or Cashfree secret keys in config.js.
+
+--- UPDATE v5: DEMO STUDENT / DOCUMENT / LOGIN WORKFLOWS ---
+- Admission form remains A4 and now has a subtle school-logo watermark layer behind the fields and print preview.
+- After a successful admission database insert, the front-end creates demo Student ID, Roll Number and Registration Number and hands the student/photo/course/session details to the local Student Ledger.
+- Student Ledger search accepts Student ID, Roll Number and Registration Number and shows the matching student details/photo. Document Generator lookup accepts Student ID or Roll Number and fills the selected student record automatically.
+- Student ID card uses Principal and Secretary signatures only. Admit Card and Marksheet retain three signature upload slots.
+- Admin Studio has separate ID Card, Admit Card and Marksheet background-image upload controls, plus a school-document upload prototype.
+- Marksheet percentage is calculated from total/obtained marks. Provisional raw-mark grade bands are A++ >=190, A+ >=180, B >=170, C >=150, D <150 for a 200-mark example; owner confirmation is still required before official use.
+- Print opens a dedicated A4 print window for the generated document rather than printing the whole website page.
+- Demo management login: choose a management role, ID TOTA2026, password TOTA@1234. Each role is seeded separately and prompts for a new name, email, login ID and password on first sign-in.
+- Student and Parent demo login: Student ID or Roll Number, password TAS@1234; first login prompts for new email/login ID/password.
+
+CRITICAL DEMO LIMITATIONS:
+- These new ledger records, role credentials, student/parent credentials, uploaded document backgrounds, school documents and template settings are stored in the current browser localStorage. They do not synchronize between devices and are not secure authentication or a production database.
+- Admission application itself still depends on the configured Supabase admission_enquiries table and storage bucket. Student ID/Roll/Registration creation is currently a browser-side demo hand-off after successful Supabase admission insert; it is not yet an atomic database transaction or central student record.
+- Never store real student personal data or use these demo passwords in a public production environment. Production needs Supabase tables, server-side authentication, RLS, secure file storage and audited role permissions.
+
+
+UPDATE v6 – ADMISSION / ADMIN STUDIO / STUDENT FLOW
+- Admission A4 overlay fields repositioned to match the actual blank cells in the supplied background: name, DOB, gender, blood group, category, religion, WhatsApp, nationality, mobile, education, address and guardian details.
+- Nationality is fixed to Indian and read-only; DOB uses date selection; gender and blood group use dropdowns.
+- Admission submission now supports a browser-demo fallback when Supabase is not configured. Demo admissions and student data remain in the current browser only.
+- Student & Document Management Studio is hidden from public navigation and only shown after the Admin demo role signs in.
+- Student Entry starts with entry purpose/template selection and Student ID lookup; student details are auto-loaded from the admission-created local record, with optional photo replacement.
+- Document Generator supports Monthly, Half-Yearly and Annual Examination, date, Tota Art School or other centre, auto-filled subject/course, total/obtained marks, percentage and grade.
+- Admin can upload Principal, Secretary and Affiliated Authority signatures once; generated documents reuse the saved signatures automatically.
+- All local demo data, uploaded signature images and template backgrounds remain in browser localStorage. This is not central secure storage or production authentication. Supabase / secure backend integration is still required for shared multi-device records and production privacy.
+- Browser interactive end-to-end test was not completed; JavaScript syntax and static HTML checks passed.
+
+
+--- UPDATE v7 – LOGIN / FORGOT PASSWORD ---
+- Login role list now includes Admin, Manager, Teacher and Staff; previous committee-role choices remain available.
+- Added Forgot Password email request for the Supabase-authenticated Admin account.
+- Added password recovery screen to set a new Admin password after opening the email link.
+- The recovery redirect uses the current website origin/path. Add the deployed Netlify URL (and preview URL if needed) to Supabase Authentication → URL Configuration → Redirect URLs.
+- Manager / Teacher / Staff and Student / Parent accounts in this static ZIP remain browser-local demo credentials. They do not have secure email-based password reset; contact the school administrator to reset/re-provision them. Do not use this demo login for real student data.
+- Checks performed: JavaScript syntax check passed for app.js and enhancements.js; HTML parser check passed. No live Supabase credentials or deployed-site end-to-end login test was available, so email delivery and actual login are not claimed as verified.
+
+UPDATE 2026-12-31 — HERO + 13 MANAGEMENT AUTH FOUNDATION
+- Homepage hero typography and contrast updated with responsive desktop/mobile sizing.
+- The 13 Management designations now use Supabase Auth sign-in and active role-row verification; browser-local demo credentials for Management have been removed.
+- Admin/Super Admin dashboard includes a Management account creation form backed by the `manage-management-user` Supabase Edge Function.
+- Added `supabase/migrations/003_management_auth_13_roles.sql` and Edge Function source.
+- IMPORTANT: SQL migration and Edge Function must be deployed in the user's Supabase project. The 13 real accounts must then be created by Admin. Live Supabase/Netlify authentication and email delivery have not been tested from this build environment.
+- Individual module-level permission matrix, account edit/deactivation, and full staff operational dashboards remain future work; do not treat these as complete.

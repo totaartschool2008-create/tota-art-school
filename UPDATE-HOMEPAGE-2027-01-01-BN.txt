@@ -1,0 +1,19 @@
+TOTA ART SCHOOL — HOME PAGE UPDATE
+তারিখ: ১ জানুয়ারি ২০২৭
+
+এই আপডেটে যা করা হয়েছে:
+1. Header-এর ডানদিকে Admin Login লিংক যোগ করা হয়েছে। ছোট স্ক্রিনেও Admin Login বোতাম সরাসরি দেখা যাবে।
+2. Home route-এ Hero, Class-wise Fee Structure, School Classes এবং Our Mission & Our Vision একসঙ্গে লম্বা scrollable homepage হিসেবে দেখানো হবে।
+3. বাকি About, Admission, Gallery, Portal, Admin Studio ইত্যাদি route আলাদা পেজ/ভিউ হিসেবে আগের routing অনুযায়ী রাখা হয়েছে।
+4. নতুন Landscape classroom ছবি দিয়ে আগের classroom image asset প্রতিস্থাপন করা হয়েছে এবং Gallery-তে landscape ছবিটি ব্যবহার করা হয়েছে।
+5. নতুন লাল স্কুল স্ট্যাম্প লোগোর কালো ব্যাকগ্রাউন্ড স্বচ্ছ করে Admission Application Form-এ বড় watermark হিসেবে বসানো হয়েছে।
+6. আগের school logo ফাইল অপরিবর্তিত রাখা হয়েছে; Admission Form-এর উপরের লোগোও অপরিবর্তিত।
+7. Service worker cache version বাড়ানো হয়েছে যাতে নতুন CSS/ছবি পুরোনো cache থেকে না আসে।
+
+পরীক্ষা:
+- app.js, enhancements.js, fee-structure.js এবং sw.js-এর JavaScript syntax check সফল।
+- HTML-এ Admin Login, homepage section, admission watermark এবং landscape image path যাচাই করা হয়েছে।
+
+গুরুত্বপূর্ণ:
+- এই ZIP-এ source files update করা হয়েছে। Netlify-তে deploy না করা পর্যন্ত লাইভ সাইটে পরিবর্তন দেখা যাবে না।
+- Supabase credentials, production auth, backend configuration এই কাজের অংশ হিসেবে পরিবর্তন করা হয়নি।

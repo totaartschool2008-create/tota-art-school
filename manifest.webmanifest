@@ -1,0 +1,15 @@
+{
+  "name": "Tota Art School & Cultural Academy",
+  "short_name": "Tota Art School",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101c42",
+  "theme_color": "#101c42",
+  "icons": [
+    {
+      "src": "assets/tota-art-school-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
